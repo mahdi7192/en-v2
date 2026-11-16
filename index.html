@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آموزش مکالمه انگلیسی — روزی ۱۵ دقیقه (MVP 1)</title>
+  <title>آموزش مکالمه انگلیسی — روزی ۱۵ دقیقه</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -254,6 +254,34 @@
       width: 84px;
       background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
       border-bottom-color: var(--royal-600);
+    }
+
+    .stone-btn.is-locked {
+      background: linear-gradient(180deg, #273c63 0%, #1c2c4a 100%);
+      border-bottom-color: #0f1a30;
+      color: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      opacity: 0.85;
+    }
+
+    .stone-btn.is-locked::before { opacity: 0.12; }
+    .stone-btn.is-locked:hover { filter: none; }
+    .stone-btn.is-locked:active { transform: none; border-bottom-width: 7px; }
+
+    .stone-caption.is-locked {
+      opacity: 0.65;
+    }
+
+    .lock-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 8px;
+      border-radius: 999px;
     }
 
     .stone-caption {
@@ -757,7 +785,7 @@
         <div class="brand-badge">EN</div>
         <span>آموزش مکالمه انگلیسی • روزی ۱۵ دقیقه</span>
       </div>
-      <div class="score-pill" id="doneSummaryPill">⭐ ۰ از ۸ درس</div>
+      <div class="score-pill">🎯 ۴۰ فعالیت روزمره</div>
     </div>
   </header>
 
@@ -974,11 +1002,12 @@
     const WAIT_SECONDS = 5;
     const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
 
+    const isNodeLocked = n => n.kind === "book" || (n.unitNum && n.unitNum > 4);
+
     const app = {
-      done: new Set(),
-      currentId: "u1",
       node: null,
       directMode: false,
+      pushedHistory: false,
       finishedDirect: false,
       idx: 0,
       subIdx: 0,
@@ -1055,9 +1084,6 @@
     }
 
     function renderRoadmap() {
-      const doneMain = [...app.done].filter(id => id.startsWith("u")).length;
-      document.getElementById("doneSummaryPill").textContent = `⭐ ${faDigits(doneMain)} از ۸ درس`;
-
       roadmapRoot.innerHTML = SECTIONS.map(sec => `
         <section>
           <div class="unit-banner ${sec.optional ? 'optional-banner' : ''}">
@@ -1067,20 +1093,18 @@
           </div>
           <div class="stones-list">
             ${sec.nodes.map((n, i) => {
-              const isDone = app.done.has(n.id);
-              const isCur = app.currentId === n.id;
+              const locked = isNodeLocked(n);
               return `
                 <div class="stone-item" data-shift="${n.shift}">
-                  ${isCur ? `<div class="start-bubble">شروع کن!</div>` : ""}
-                  <div class="stone-ring ${isCur ? 'is-current' : ''}">
-                    <button type="button" class="stone-btn ${n.kind === 'book' ? 'is-book' : ''} ${isDone ? 'is-done' : ''}" data-open="${n.id}" aria-label="${n.title}">
-                      <span>${isDone ? "✓" : n.icon}</span>
+                  <div class="stone-ring ${!locked && n.id === 'u1' ? 'is-current' : ''}">
+                    <button type="button" class="stone-btn ${n.kind === 'book' ? 'is-book' : ''} ${locked ? 'is-locked' : ''}" ${locked ? "disabled" : `data-open="${n.id}"`} aria-label="${n.title}${locked ? ' (قفل)' : ''}">
+                      <span>${locked ? "🔒" : n.icon}</span>
                     </button>
                   </div>
-                  <div class="stone-caption">
+                  <div class="stone-caption ${locked ? 'is-locked' : ''}">
                     <strong>${n.title}</strong>
                     <span class="en" dir="ltr">${n.enSub}</span>
-                    <a class="stone-link" href="?lesson=${n.id}" data-copy-link="${n.id}">🔗 لینک مستقیم</a>
+                    ${locked ? `<span class="lock-badge">به زودی</span>` : ""}
                   </div>
                   ${i < sec.nodes.length - 1 ? `<div class="stone-trail" aria-hidden="true"></div>` : ""}
                 </div>
@@ -1093,26 +1117,12 @@
       roadmapRoot.querySelectorAll("[data-open]").forEach(btn => {
         btn.onclick = () => {
           const found = ALL_NODES.find(x => x.id === btn.dataset.open);
-          if (found) openLesson(found, false);
-        };
-      });
-
-      roadmapRoot.querySelectorAll("[data-copy-link]").forEach(link => {
-        link.onclick = e => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-          e.preventDefault();
-          const url = new URL(window.location.href);
-          url.hash = "";
-          url.searchParams.set("lesson", link.dataset.copyLink);
-          navigator.clipboard?.writeText(url.toString()).catch(() => {});
-          const prev = link.textContent;
-          link.textContent = "✓ لینک کپی شد";
-          setTimeout(() => { link.textContent = prev; }, 1500);
+          if (found && !isNodeLocked(found)) openLesson(found, false, false);
         };
       });
     }
 
-    function openLesson(node, isDirect = false) {
+    function openLesson(node, isDirect = false, skipPush = false) {
       stopTimers();
       app.node = node;
       app.directMode = isDirect;
@@ -1121,6 +1131,12 @@
       app.subIdx = 0;
       app.showFa = false;
       app.revealed = node.kind === "vocab";
+      if (!isDirect && !skipPush) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lesson", node.id);
+        history.pushState({ lesson: node.id }, "", url.toString());
+        app.pushedHistory = true;
+      }
       document.getElementById("lessonScreenTitle").textContent = node.title;
       document.getElementById("exitLessonBtn").style.display = isDirect ? "none" : "";
       if (!screenEl.open) screenEl.showModal();
@@ -1384,16 +1400,21 @@
           app.finishedDirect = true;
           renderStage();
         } else {
-          app.done.add(app.node.id);
-          const pos = ALL_NODES.findIndex(x => x.id === app.node.id);
-          if (pos >= 0 && pos + 1 < ALL_NODES.length) app.currentId = ALL_NODES[pos + 1].id;
-          screenEl.close();
-          renderRoadmap();
+          exitToRoadmap();
         }
       };
     }
 
-    document.getElementById("exitLessonBtn").onclick = () => screenEl.close();
+    function exitToRoadmap() {
+      if (app.pushedHistory && new URLSearchParams(window.location.search).has("lesson")) {
+        app.pushedHistory = false;
+        history.back();
+        return;
+      }
+      if (screenEl.open) screenEl.close();
+    }
+
+    document.getElementById("exitLessonBtn").onclick = () => exitToRoadmap();
     screenEl.addEventListener("cancel", e => {
       if (app.directMode) e.preventDefault();
     });
@@ -1401,6 +1422,24 @@
       stopTimers();
       stopAudio();
       screenEl.returnValue = "";
+      if (!app.directMode && new URLSearchParams(window.location.search).has("lesson")) {
+        const clean = new URL(window.location.href);
+        clean.searchParams.delete("lesson");
+        history.replaceState({}, "", clean.toString());
+        app.pushedHistory = false;
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      if (app.directMode) return;
+      const raw = new URLSearchParams(window.location.search).get("lesson");
+      if (!raw) {
+        app.pushedHistory = false;
+        if (screenEl.open) screenEl.close();
+      } else {
+        const target = ALL_NODES.find(x => x.id === raw);
+        if (target && !isNodeLocked(target)) openLesson(target, false, true);
+      }
     });
 
     window.addEventListener("keydown", e => {
@@ -1455,7 +1494,7 @@
       const raw = params.get("lesson") || window.location.hash.replace(/^#(?:lesson=)?/, "");
       if (!raw) return;
       const target = ALL_NODES.find(x => x.id === raw);
-      if (target) openLesson(target, true);
+      if (target && !isNodeLocked(target)) openLesson(target, true, true);
     })();
   </script>
 </body>
