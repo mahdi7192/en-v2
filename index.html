@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آموزش مکالمه انگلیسی — روزی ۱۵ دقیقه (MVP 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #081836;
+      --bg-surface: #0e244d;
+      --bg-card: #122d5e;
+      --border-soft: rgba(148, 197, 255, 0.16);
+      --blue-400: #38bdf8;
+      --blue-500: #1cb0f6;
+      --blue-600: #1185be;
+      --royal-500: #2563eb;
+      --royal-600: #1d4ed8;
+      --teal-500: #0ea5e9;
+      --teal-600: #0284c7;
+      --gold-400: #fbbf24;
+      --gold-500: #f59e0b;
+      --gold-600: #cc7a00;
+      --green-400: #4ade80;
+      --text-main: #f8fafc;
+      --text-muted: #93b4db;
+      --font-fa: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-en: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-fa);
+      background: radial-gradient(circle at 50% 0%, #13346e 0%, #091b3d 52%, #061229 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    .en {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Compact Sticky Header (<12% viewport height) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 60px;
+      background: rgba(8, 24, 54, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+    }
+
+    .top-bar-inner {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--blue-500);
+      border-bottom: 3px solid var(--blue-600);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-en);
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(28, 176, 246, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Duolingo-Style Centered Roadmap Column */
+    .roadmap-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px 16px 88px;
+    }
+
+    .unit-banner {
+      background: linear-gradient(135deg, #1cb0f6 0%, #1678c2 100%);
+      border-bottom: 5px solid #0d5994;
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 34px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .unit-banner.optional-banner {
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      border-bottom-color: #172e7c;
+      margin-top: 46px;
+    }
+
+    .unit-banner-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 2px;
+    }
+
+    .unit-banner-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .unit-banner-desc {
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 3px;
+    }
+    /* Stepping Stones Path */
+    .stones-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .stone-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .start-bubble {
+      background: #ffffff;
+      color: #0e7490;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 5px 15px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      animation: bobbing 1.7s ease-in-out infinite;
+    }
+
+    .start-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent;
+    }
+
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .stone-ring {
+      padding: 7px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .stone-ring.is-current {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(28, 176, 246, 0.12);
+    }
+
+    .stone-btn {
+      width: 78px;
+      height: 72px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(180deg, #29bdfd 0%, #1cb0f6 100%);
+      border-bottom: 7px solid var(--blue-600);
+      color: #fff;
+      font-size: 1.65rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s ease, filter 0.15s ease;
+      position: relative;
+    }
+
+    .stone-btn::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 16px;
+      width: 24px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      transform: rotate(-18deg);
+    }
+
+    .stone-btn:hover { filter: brightness(1.07); }
+    .stone-btn:active {
+      transform: translateY(4px);
+      border-bottom-width: 3px;
+    }
+
+    .stone-btn.is-done {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border-bottom-color: var(--gold-600);
+    }
+
+    .stone-btn.is-book {
+      border-radius: 22px;
+      width: 84px;
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      border-bottom-color: var(--royal-600);
+    }
+
+    .stone-caption {
+      margin-top: 7px;
+      text-align: center;
+      background: rgba(14, 36, 77, 0.78);
+      border: 1px solid var(--border-soft);
+      padding: 5px 14px;
+      border-radius: 14px;
+      min-width: 175px;
+    }
+
+    .stone-caption strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #f1f5f9;
+    }
+
+    .stone-caption .en {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-top: 1px;
+    }
+
+    .stone-link {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #93c5fd;
+      text-decoration: none;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 197, 255, 0.18);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .stone-link:hover {
+      background: rgba(28, 176, 246, 0.22);
+      color: #ffffff;
+    }
+
+    .direct-done-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 440px;
+      padding: 26px 22px;
+      background: rgba(14, 36, 77, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .direct-done-icon {
+      font-size: 3.2rem;
+      line-height: 1;
+    }
+
+    .direct-done-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .direct-done-sub {
+      font-size: 0.9rem;
+      color: #bae6fd;
+    }
+
+    .stone-trail {
+      width: 4px;
+      height: 20px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.25);
+      margin-top: 8px;
+    }
+    /* Full-Screen Focused Lesson View (Mobile & Desktop) */
+    dialog#lessonScreen {
+      border: none;
+      padding: 0;
+      margin: 0;
+      width: 100vw;
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+      background: radial-gradient(circle at 50% 38%, #133876 0%, #091e46 56%, #051026 100%);
+      color: #ffffff;
+    }
+
+    dialog#lessonScreen[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: #051026;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .fs-progress-edge {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .fs-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #1cb0f6);
+      transition: width 0.3s ease;
+    }
+
+    .fs-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px 0;
+      flex-shrink: 0;
+    }
+
+    .fs-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: rgba(186, 230, 253, 0.78);
+    }
+
+    .fs-exit-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: var(--font-fa);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .fs-exit-btn:hover { background: rgba(255, 255, 255, 0.15); }
+
+    .fs-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px 28px;
+      overflow-y: auto;
+      text-align: center;
+      gap: 16px;
+    }
+
+    /* Centered White-Framed Card (Matches Reference) */
+    .card-photo-box {
+      position: relative;
+      width: min(74vw, 290px);
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      padding: 9px;
+      border-radius: 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48);
+      flex-shrink: 0;
+    }
+
+    .card-photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #eef6ff;
+    }
+
+    .card-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .photo-audio-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.55);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .photo-audio-btn:hover { background: #1d4ed8; transform: scale(1.06); }
+
+    .photo-clock-tag {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background: rgba(8, 24, 54, 0.85);
+      color: #f8fafc;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 0.84rem;
+      direction: ltr;
+    }
+    .vocab-word {
+      font-family: var(--font-en);
+      direction: ltr;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--gold-400);
+      letter-spacing: 0.01em;
+      margin-top: 4px;
+    }
+
+    .qa-focus-wrap {
+      width: min(92vw, 560px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-step-dots {
+      display: flex;
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .q-step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: none;
+      cursor: pointer;
+    }
+
+    .q-step-dot.active {
+      width: 22px;
+      border-radius: 99px;
+      background: var(--blue-400);
+    }
+
+    .question-line {
+      font-family: var(--font-en);
+      direction: ltr;
+      font-size: clamp(1.25rem, 3.4vw, 1.62rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .wait-bar-wrap {
+      width: min(80vw, 320px);
+      cursor: pointer;
+      padding: 6px 0;
+    }
+
+    .wait-caption {
+      font-size: 0.8rem;
+      color: #93c5fd;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .wait-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    .wait-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+      transition: width 0.1s linear;
+    }
+
+    .answer-line {
+      font-family: var(--font-en);
+      direction: ltr;
+      font-size: clamp(1.22rem, 3.2vw, 1.52rem);
+      font-weight: 800;
+      color: var(--gold-400);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mini-audio-inline {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .fa-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: var(--font-fa);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .fa-pill-btn:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+
+    .fa-meaning-box {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #bae6fd;
+      background: rgba(14, 36, 77, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 18px;
+      border-radius: 14px;
+      max-width: min(90vw, 480px);
+    }
+
+    /* Bottom Prev / Counter / Next Pills (Matches Reference) */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 6px;
+      direction: ltr;
+    }
+
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f1f5f9;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-family: var(--font-fa);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .nav-pill:hover:not(:disabled) { background: rgba(28, 176, 246, 0.28); border-color: #38bdf8; }
+    .nav-pill:disabled { opacity: 0.35; cursor: default; }
+
+    .nav-counter {
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      min-width: 56px;
+      text-align: center;
+    }
+
+    .story-paragraph {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 14px 18px;
+      width: min(92vw, 520px);
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.75;
+      color: #f8fafc;
+    }
+
+    /* Layout Wrapper for Center Card + Side/Bottom Common Phrases */
+    .stage-layout {
+      width: min(96vw, 1020px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .stage-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      flex: 1;
+      max-width: 560px;
+    }
+
+    .common-panel {
+      width: 285px;
+      flex-shrink: 0;
+      background: rgba(12, 31, 68, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 20px;
+      padding: 14px 15px;
+      text-align: right;
+      max-height: 74vh;
+      overflow-y: auto;
+    }
+
+    .common-group + .common-group {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 197, 255, 0.18);
+    }
+
+    .common-heading {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold-400);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .common-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .common-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 197, 255, 0.2);
+      border-radius: 10px;
+      padding: 5px 9px;
+      color: #f1f5f9;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .common-chip:hover {
+      background: rgba(28, 176, 246, 0.22);
+      border-color: #38bdf8;
+    }
+
+    .common-chip .en-phrase {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .common-chip .fa-phrase {
+      font-family: var(--font-fa);
+      font-size: 0.74rem;
+      color: #bae6fd;
+    }
+
+    @media (max-width: 920px) {
+      .fs-stage { justify-content: flex-start; padding-top: 12px; }
+      .stage-layout { flex-direction: column; gap: 18px; }
+      .common-panel { width: min(92vw, 500px); max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-badge">EN</div>
+        <span>آموزش مکالمه انگلیسی • روزی ۱۵ دقیقه</span>
+      </div>
+      <div class="score-pill" id="doneSummaryPill">⭐ ۰ از ۸ درس</div>
+    </div>
+  </header>
+
+  <main class="roadmap-shell" id="roadmapRoot"></main>
+
+  <dialog id="lessonScreen" aria-labelledby="lessonScreenTitle">
+    <div class="fs-progress-edge"><div class="fs-progress-fill" id="fsProgressFill" style="width:0%"></div></div>
+    <div class="fs-topbar">
+      <h2 class="fs-title" id="lessonScreenTitle"></h2>
+      <button type="button" class="fs-exit-btn" id="exitLessonBtn">✕ بازگشت به مسیر</button>
+    </div>
+    <div class="fs-stage" id="fsStage"></div>
+  </dialog>
+  <script>
+    const ACTIVITIES = [
+      { id: 1,  img: "01_Get_up.jpg", base: "Get up", iForm: "get up", youForm: "get up", ingYou: "getting up", heIng: "He is getting up.", fa: "بیدار شدن / برخاستن از خواب", time: "6:00 AM", shortTime: "6:00", place: "at home", placeFa: "در خانه", adv: "slowly", advFa: "آهسته", why: "because I want to go to work", whyFa: "چون می‌خواهم سر کار بروم" },
+      { id: 2,  img: "02_Work_hard.jpg", base: "Work hard", iForm: "work hard", youForm: "work hard", ingYou: "working hard", heIng: "He is working hard.", fa: "سخت کار کردن / تلاش زیاد", time: "8:00 AM", shortTime: "8:00", place: "in the office", placeFa: "در دفتر کار", adv: "seriously", advFa: "با جدیت", why: "because I want to earn money", whyFa: "چون می‌خواهم کسب درآمد کنم" },
+      { id: 3,  img: "03_Wash_my_face.jpg", base: "Wash my face", iForm: "wash my face", youForm: "wash your face", ingYou: "washing your face", heIng: "He is washing his face.", fa: "شستن دست و صورت", time: "6:15 AM", shortTime: "6:15", place: "in the bathroom", placeFa: "در سرویس بهداشتی", adv: "carefully", advFa: "با دقت", why: "because I want to feel fresh", whyFa: "چون می‌خواهم سرحال شوم" },
+      { id: 4,  img: "04_Think_about_something.jpg", base: "Think about something", iForm: "think about something", youForm: "think about something", ingYou: "thinking about something", heIng: "He is thinking about something.", fa: "فکر کردن به چیزی", time: "10:30 AM", shortTime: "10:30", place: "at home", placeFa: "در خانه", adv: "quietly", advFa: "به آرامی", why: "because I want to plan my day", whyFa: "چون می‌خواهم برای روزم برنامه‌ریزی کنم" },
+      { id: 5,  img: "05_Eat_breakfast.jpg", base: "Eat breakfast", iForm: "eat breakfast", youForm: "eat breakfast", ingYou: "eating breakfast", heIng: "He is eating breakfast.", fa: "صبحانه خوردن", time: "7:00 AM", shortTime: "7:00", place: "in the kitchen", placeFa: "در آشپزخانه", adv: "happily", advFa: "با خوشحالی", why: "because I am hungry", whyFa: "چون گرسنه هستم" },
+      { id: 6,  img: "06_Open_the_door.jpg", base: "Open the door", iForm: "open the door", youForm: "open the door", ingYou: "opening the door", heIng: "He is opening the door.", fa: "باز کردن در", time: "7:45 AM", shortTime: "7:45", place: "at home", placeFa: "در خانه", adv: "quietly", advFa: "آرام", why: "because someone is knocking", whyFa: "چون کسی در می‌زند" },
+      { id: 7,  img: "07_Get_dressed.jpg", base: "Get dressed", iForm: "get dressed", youForm: "get dressed", ingYou: "getting dressed", heIng: "He is getting dressed.", fa: "لباس پوشیدن", time: "6:30 AM", shortTime: "6:30", place: "at home", placeFa: "در خانه", adv: "quickly", advFa: "به سرعت", why: "because I have to go out", whyFa: "چون باید بیرون بروم" },
+      { id: 8,  img: "08_Answer_the_phone.jpg", base: "Answer the phone", iForm: "answer the phone", youForm: "answer the phone", ingYou: "answering the phone", heIng: "He is answering the phone.", fa: "پاسخ دادن به تلفن", time: "11:00 AM", shortTime: "11:00", place: "in the office", placeFa: "در دفتر کار", adv: "politely", advFa: "مؤدبانه", why: "because someone is calling me", whyFa: "چون کسی با من تماس می‌گیرد" },
+      { id: 9,  img: "09_Drive_my_car.jpg", base: "Drive my car", iForm: "drive my car", youForm: "drive your car", ingYou: "driving your car", heIng: "He is driving his car.", fa: "رانندگی کردن", time: "8:30 AM", shortTime: "8:30", place: "in the city", placeFa: "در شهر", adv: "carefully", advFa: "با دقت", why: "because I want to go to work", whyFa: "چون می‌خواهم سر کار بروم" },
+      { id: 10, img: "10_Paint_my_room.jpg", base: "Paint my room", iForm: "paint my room", youForm: "paint your room", ingYou: "painting your room", heIng: "He is painting his room.", fa: "رنگ‌آمیزی اتاق", time: "4:00 AM", shortTime: "4:00", place: "at home", placeFa: "در خانه", adv: "carefully", advFa: "با دقت", why: "because I want to make it look nicer", whyFa: "چون می‌خواهم زیباترش کنم" },
+      { id: 11, img: "11_Drink_tea.jpg", base: "Drink tea", iForm: "drink tea", youForm: "drink tea", ingYou: "drinking tea", heIng: "He is drinking tea.", fa: "چای نوشیدن", time: "9:00 AM", shortTime: "9:00", place: "in the kitchen", placeFa: "در آشپزخانه", adv: "slowly", advFa: "آهسته", why: "because I am thirsty", whyFa: "چون تشنه هستم" },
+      { id: 12, img: "12_Ride_a_bicycle.jpg", base: "Ride a bicycle", iForm: "ride a bicycle", youForm: "ride a bicycle", ingYou: "riding a bicycle", heIng: "He is riding a bicycle.", fa: "دوچرخه‌سواری کردن", time: "5:00 AM", shortTime: "5:00", place: "in the park", placeFa: "در پارک", adv: "fast", advFa: "سریع", why: "because I want to get some exercise", whyFa: "چون می‌خواهم کمی ورزش کنم" },
+      { id: 13, img: "13_Read_a_book.jpg", base: "Read a book", iForm: "read a book", youForm: "read a book", ingYou: "reading a book", heIng: "He is reading a book.", fa: "کتاب خواندن", time: "9:30 AM", shortTime: "9:30", place: "at home", placeFa: "در خانه", adv: "quietly", advFa: "به آرامی", why: "because I want to learn something new", whyFa: "چون می‌خواهم چیز جدیدی یاد بگیرم" },
+      { id: 14, img: "14_Vacuum_the_house.jpg", base: "Vacuum the house", iForm: "vacuum the house", youForm: "vacuum the house", ingYou: "vacuuming the house", heIng: "He is vacuuming the house.", fa: "جاروبرقی کشیدن خانه", time: "10:00 AM", shortTime: "10:00", place: "at home", placeFa: "در خانه", adv: "quickly", advFa: "به سرعت", why: "because it is dirty", whyFa: "چون خانه کثیف است" },
+      { id: 15, img: "15_Brush_my_teeth.jpg", base: "Brush my teeth", iForm: "brush my teeth", youForm: "brush your teeth", ingYou: "brushing your teeth", heIng: "He is brushing his teeth.", fa: "مسواک زدن دندان‌ها", time: "7:30 AM", shortTime: "7:30", place: "in the bathroom", placeFa: "در حمام / دستشویی", adv: "carefully", advFa: "با دقت", why: "because I want to keep them healthy", whyFa: "چون می‌خواهم دندان‌هایم سالم بمانند" },
+      { id: 16, img: "16_Sleep.jpg", base: "Sleep", iForm: "sleep", youForm: "sleep", ingYou: "sleeping", heIng: "He is sleeping.", fa: "خوابیدن", time: "11:30 AM", shortTime: "11:30", place: "at home", placeFa: "در خانه", adv: "quietly", advFa: "آرام", why: "because I am tired", whyFa: "چون خسته هستم" },
+      { id: 17, img: "17_Help_my_father.jpg", base: "Help my father", iForm: "help my father", youForm: "help your father", ingYou: "helping your father", heIng: "He is helping his father.", fa: "کمک کردن به پدر", time: "12:30 PM", shortTime: "12:30", place: "at home", placeFa: "در خانه", adv: "happily", advFa: "با خوشحالی", why: "because I want to make him happy", whyFa: "چون می‌خواهم خوشحالش کنم" },
+      { id: 18, img: "18_Cook_lunch.jpg", base: "Cook lunch", iForm: "cook lunch", youForm: "cook lunch", ingYou: "cooking lunch", heIng: "He is cooking lunch.", fa: "پختن ناهار", time: "12:00 PM", shortTime: "12:00", place: "in the kitchen", placeFa: "در آشپزخانه", adv: "well", advFa: "به خوبی", why: "because my family is hungry", whyFa: "چون خانواده‌ام گرسنه هستند" },
+      { id: 19, img: "19_Clean_my_room.jpg", base: "Clean my room", iForm: "clean my room", youForm: "clean your room", ingYou: "cleaning your room", heIng: "He is cleaning his room.", fa: "تمیز کردن اتاق", time: "4:30 AM", shortTime: "4:30", place: "at home", placeFa: "در خانه", adv: "carefully", advFa: "با دقت", why: "because it is messy", whyFa: "چون اتاق به‌هم‌ریخته است" },
+      { id: 20, img: "20_Perform_ablution.jpg", base: "Perform ablution", iForm: "perform ablution", youForm: "perform ablution", ingYou: "performing ablution", heIng: "He is performing ablution.", fa: "وضو گرفتن", time: "5:30 AM", shortTime: "5:30", place: "at home", placeFa: "در خانه", adv: "carefully", advFa: "با دقت", why: "because I want to pray", whyFa: "چون می‌خواهم نماز بخوانم" },
+      { id: 21, img: "21_Watch_TV.jpg", base: "Watch TV", iForm: "watch TV", youForm: "watch TV", ingYou: "watching TV", heIng: "He is watching TV.", fa: "تماشای تلویزیون", time: "8:15 AM", shortTime: "8:15", place: "at home", placeFa: "در خانه", adv: "quietly", advFa: "به آرامی", why: "because I want to relax", whyFa: "چون می‌خواهم استراحت کنم" },
+      { id: 22, img: "22_Meet_a_friend.jpg", base: "Meet a friend", iForm: "meet a friend", youForm: "meet a friend", ingYou: "meeting a friend", heIng: "He is meeting a friend.", fa: "دیدار با یک دوست", time: "6:45 AM", shortTime: "6:45", place: "in the park", placeFa: "در پارک", adv: "happily", advFa: "با خوشحالی", why: "because I want to have fun", whyFa: "چون می‌خواهم خوش بگذرانم" },
+      { id: 23, img: "23_Listen_to_music.jpg", base: "Listen to music", iForm: "listen to music", youForm: "listen to music", ingYou: "listening to music", heIng: "He is listening to music.", fa: "گوش دادن به موسیقی", time: "9:15 AM", shortTime: "9:15", place: "at home", placeFa: "در خانه", adv: "quietly", advFa: "آرام", why: "because I like it", whyFa: "چون دوستش دارم" },
+      { id: 24, img: "24_Exercise.jpg", base: "Exercise", iForm: "exercise", youForm: "exercise", ingYou: "exercising", heIng: "He is exercising.", fa: "ورزش کردن", time: "5:15 AM", shortTime: "5:15", place: "in the park", placeFa: "در پارک", adv: "hard", advFa: "سخت و جدی", why: "because I want to stay healthy", whyFa: "چون می‌خواهم سالم بمانم" },
+      { id: 25, img: "25_Go_to_the_park.jpg", base: "Go to the park", iForm: "go to the park", youForm: "go to the park", ingYou: "going to the park", heIng: "He is going to the park.", fa: "رفتن به پارک", time: "4:15 AM", shortTime: "4:15", place: "in my neighborhood", placeFa: "در محله‌ام", adv: "happily", advFa: "با خوشحالی", why: "because I want to get some fresh air", whyFa: "چون می‌خواهم هوای تازه بخورم" },
+      { id: 26, img: "26_Make_tea.jpg", base: "Make tea", iForm: "make tea", youForm: "make tea", ingYou: "making tea", heIng: "He is making tea.", fa: "چای دم کردن / چای درست کردن", time: "9:45 AM", shortTime: "9:45", place: "in the kitchen", placeFa: "در آشپزخانه", adv: "easily", advFa: "به راحتی", why: "because I am thirsty", whyFa: "چون تشنه هستم" },
+      { id: 27, img: "27_Buy_bread.jpg", base: "Buy bread", iForm: "buy bread", youForm: "buy bread", ingYou: "buying bread", heIng: "He is buying bread.", fa: "نان خریدن", time: "7:15 AM", shortTime: "7:15", place: "at the market", placeFa: "در بازار / نانوایی", adv: "quickly", advFa: "به سرعت", why: "because we need it at home", whyFa: "چون در خانه به آن نیاز داریم" },
+      { id: 28, img: "28_Speak_to_my_friend.jpg", base: "Speak to my friend", iForm: "speak to my friend", youForm: "speak to your friend", ingYou: "speaking to your friend", heIng: "He is speaking to his friend.", fa: "صحبت کردن با دوست", time: "1:30 AM", shortTime: "1:30", place: "at school", placeFa: "در مدرسه / دانشگاه", adv: "happily", advFa: "با خوشحالی", why: "because I want to share some news", whyFa: "چون می‌خواهم خبری را بگویم" },
+      { id: 29, img: "29_Take_a_shower.jpg", base: "Take a shower", iForm: "take a shower", youForm: "take a shower", ingYou: "taking a shower", heIng: "He is taking a shower.", fa: "دوش گرفتن", time: "10:45 AM", shortTime: "10:45", place: "in the bathroom", placeFa: "در حمام", adv: "quickly", advFa: "سریع", why: "because I want to be clean", whyFa: "چون می‌خواهم تمیز باشم" },
+      { id: 30, img: "30_Go_shopping.jpg", base: "Go shopping", iForm: "go shopping", youForm: "go shopping", ingYou: "going shopping", heIng: "He is going shopping.", fa: "خرید رفتن", time: "3:00 AM", shortTime: "3:00", place: "at the market", placeFa: "در بازار", adv: "carefully", advFa: "با دقت", why: "because we need food", whyFa: "چون به مواد غذایی نیاز داریم" },
+      { id: 31, img: "31_Pray.jpg", base: "Pray", iForm: "pray", youForm: "pray", ingYou: "praying", heIng: "He is praying.", fa: "نماز خواندن / دعا کردن", time: "5:45 AM", shortTime: "5:45", place: "at home", placeFa: "در خانه", adv: "quietly", advFa: "با آرامش", why: "because I want to thank God", whyFa: "چون می‌خواهم شکرگزاری کنم" },
+      { id: 32, img: "32_Visit_my_grandpa.jpg", base: "Visit my grandpa", iForm: "visit my grandpa", youForm: "visit your grandpa", ingYou: "visiting your grandpa", heIng: "He is visiting his grandpa.", fa: "دیدار / سر زدن به پدربزرگ", time: "3:30 AM", shortTime: "3:30", place: "at his house", placeFa: "در خانه ایشان", adv: "happily", advFa: "با خوشحالی", why: "because I want to see him", whyFa: "چون می‌خواهم او را ببینم" },
+      { id: 33, img: "33_Call_my_friend.jpg", base: "Call my friend", iForm: "call my friend", youForm: "call your friend", ingYou: "calling your friend", heIng: "He is calling his friend.", fa: "تماس گرفتن با دوست", time: "8:45 AM", shortTime: "8:45", place: "at home", placeFa: "در خانه", adv: "happily", advFa: "با خوشحالی", why: "because I want to ask how he is", whyFa: "چون می‌خواهم حالش را بپرسم" },
+      { id: 34, img: "34_Take_a_nap.jpg", base: "Take a nap", iForm: "take a nap", youForm: "take a nap", ingYou: "taking a nap", heIng: "He is taking a nap.", fa: "چرت زدن / استراحت کوتاه", time: "2:00 AM", shortTime: "2:00", place: "at home", placeFa: "در خانه", adv: "quietly", advFa: "آرام", why: "because I am tired", whyFa: "چون خسته هستم" },
+      { id: 35, img: "35_Write_a_letter.jpg", base: "Write a letter", iForm: "write a letter", youForm: "write a letter", ingYou: "writing a letter", heIng: "He is writing a letter.", fa: "نامه نوشتن", time: "10:15 AM", shortTime: "10:15", place: "at home", placeFa: "در خانه", adv: "carefully", advFa: "با دقت", why: "because I want to tell my family about my life", whyFa: "چون می‌خواهم برای خانواده‌ام از زندگی‌ام بنویسم" },
+      { id: 36, img: "36_Make_a_pilgrimage.jpg", base: "Make a pilgrimage", iForm: "make a pilgrimage to Imam Reza", youForm: "make a pilgrimage to Imam Reza", ingYou: "making a pilgrimage to Imam Reza", heIng: "He is making a pilgrimage to Imam Reza.", fa: "زیارت حرم امام رضا (ع)", time: "3:45 AM", shortTime: "3:45", place: "at the shrine", placeFa: "در حرم مطهر", adv: "respectfully", advFa: "با احترام", why: "because I love Imam Reza", whyFa: "چون امام رضا (ع) را دوست دارم" },
+      { id: 37, img: "37_Study_hard.jpg", base: "Study hard", iForm: "study hard", youForm: "study hard", ingYou: "studying hard", heIng: "He is studying hard.", fa: "سخت درس خواندن / مطالعه جدی", time: "2:45 AM", shortTime: "2:45", place: "at school", placeFa: "در مدرسه / کتابخانه", adv: "seriously", advFa: "با جدیت", why: "because I want to pass my exam", whyFa: "چون می‌خواهم در امتحانم قبول شوم" },
+      { id: 38, img: "38_Learn_English.jpg", base: "Learn English", iForm: "learn English", youForm: "learn English", ingYou: "learning English", heIng: "He is learning English.", fa: "یادگیری زبان انگلیسی", time: "11:45 AM", shortTime: "11:45", place: "at school", placeFa: "در کلاس درس", adv: "well", advFa: "به خوبی", why: "because I want to speak fluently", whyFa: "چون می‌خواهم روان صحبت کنم" },
+      { id: 39, img: "39_Practice_English.jpg", base: "Practice English", iForm: "practice English", youForm: "practice English", ingYou: "practicing English", heIng: "He is practicing English.", fa: "تمرین زبان انگلیسی", time: "12:45 PM", shortTime: "12:45", place: "at home", placeFa: "در خانه", adv: "easily", advFa: "به راحتی", why: "because I want to speak fluently", whyFa: "چون می‌خواهم روان صحبت کنم" },
+      { id: 40, img: "40_Swim_in_the_pool.jpg", base: "Swim in the pool", iForm: "swim in the pool", youForm: "swim in the pool", ingYou: "swimming in the pool", heIng: "He is swimming in the pool.", fa: "شنا کردن در استخر", time: "2:15 PM", shortTime: "2:15", place: "in the pool", placeFa: "در استخر", adv: "fast", advFa: "سریع", why: "because it is hot", whyFa: "چون هوا گرم است" }
+    ];
+    const SECTIONS = [
+      {
+        optional: false,
+        kicker: "مسیر اصلی مکالمه • ۴۰ فعالیت ثابت",
+        title: "تسلط پله‌پله بر حال ساده و استمراری (۸ درس)",
+        desc: "روی هر درس کلیک کنید؛ هر درس شامل ۴۰ کارت متمرکز با مکث ۵ ثانیه‌ای پاسخ‌گویی است.",
+        nodes: [
+          { id: "u1", kind: "vocab", unitNum: 1, icon: "⭐", shift: 0,  title: "درس ۱: فعالیت‌های روزمره", enSub: "Everyday Activities" },
+          { id: "u2", kind: "qa",    unitNum: 2, icon: "🕒", shift: -1, title: "درس ۲: چه ساعتی؟",       enSub: "What do you do at...?" },
+          { id: "u3", kind: "qa",    unitNum: 3, icon: "🗓️", shift: -2, title: "درس ۳: هر روز؟ چه زمانی؟", enSub: "Do you...? / When...?" },
+          { id: "u4", kind: "qa",    unitNum: 4, icon: "📍", shift: -1, title: "درس ۴: کجا انجام می‌دهی؟", enSub: "Where do you...?" },
+          { id: "u5", kind: "qa",    unitNum: 5, icon: "⚡", shift: 0,  title: "درس ۵: چطور انجام می‌دهی؟", enSub: "How do you...?" },
+          { id: "u6", kind: "qa",    unitNum: 6, icon: "💡", shift: 1,  title: "درس ۶: چرا انجام می‌دهی؟", enSub: "Why do you...?" },
+          { id: "u7", kind: "qa",    unitNum: 7, icon: "🎬", shift: 2,  title: "درس ۷: الان چه کار می‌کند؟", enSub: "What is he doing now?" },
+          { id: "u8", kind: "qa",    unitNum: 8, icon: "🏆", shift: 0,  title: "درس ۸: الان یا هر روز؟",   enSub: "Are you ...ing? / Do you...?" }
+        ]
+      },
+      {
+        optional: true,
+        kicker: "بخش تکمیلی • پس از اتمام ۸ درس",
+        title: "ریدینگ کوتاه و کتاب‌داستان ساده",
+        desc: "تثبیت همان ساختارهای حال ساده و استمراری در قالب متن و داستان همراه با سوال و جواب",
+        nodes: [
+          { id: "b1", kind: "book", icon: "📖", shift: -1, title: "ریدینگ کوتاه: صبح زود علی", enSub: "Short Reading + Q&A" },
+          { id: "b2", kind: "book", icon: "📚", shift: 0,  title: "کتاب‌داستان ۱: جمعه پرانرژی رضا", enSub: "Simple Storybook" }
+        ]
+      }
+    ];
+
+    const BOOKS_DATA = {
+      b1: [
+        { type: "text", img: "01_Get_up.jpg", en: "Ali gets up at 6:00 every day. He washes his face at 7:00 and eats breakfast in the kitchen at 8:00. Then he drives his car carefully to the office.", fa: "علی هر روز ساعت ۶:۰۰ بیدار می‌شود. ساعت ۷:۰۰ دست و صورتش را می‌شوید و ساعت ۸:۰۰ در آشپزخانه صبحانه می‌خورد. سپس با دقت به سمت دفتر کار رانندگی می‌کند." },
+        { type: "qa", img: "01_Get_up.jpg", time: "6:00", q: "When does Ali get up every day?", qFa: "علی هر روز چه ساعتی بیدار می‌شود؟", a: "He gets up at 6:00 every day.", aFa: "او هر روز ساعت ۶:۰۰ بیدار می‌شود." },
+        { type: "qa", img: "05_Eat_breakfast.jpg", time: "8:00", q: "Where does he eat breakfast?", qFa: "او کجا صبحانه می‌خورد؟", a: "He eats breakfast in the kitchen.", aFa: "او در آشپزخانه صبحانه می‌خورد." }
+      ],
+      b2: [
+        { type: "text", img: "20_Perform_ablution.jpg", en: "It is Friday morning. Reza gets up happily at 6:00 at home. He performs ablution carefully and prays quietly. At 7:00, he buys bread at the market because his family needs it.", fa: "صبح جمعه است. رضا ساعت ۶:۰۰ در خانه با خوشحالی بیدار می‌شود. او با دقت وضو می‌گیرد و آرام نماز می‌خواند. ساعت ۷:۰۰ از بازار نان می‌خرد چون خانواده‌اش به آن نیاز دارند." },
+        { type: "qa", img: "27_Buy_bread.jpg", time: "7:00", q: "Why does Reza buy bread at 7:00?", qFa: "چرا رضا ساعت ۷:۰۰ نان می‌خرد؟", a: "Because his family needs it.", aFa: "چون خانواده‌اش به آن نیاز دارند." },
+        { type: "text", img: "32_Visit_my_grandpa.jpg", en: "At 9:30, Reza visits his grandpa. Look! His grandpa is making tea in the kitchen right now. In the evening, Reza is not watching TV; he is practicing English!", fa: "ساعت ۹:۳۰ رضا به دیدن پدربزرگش می‌رود. نگاه کن! پدربزرگش همین الان در آشپزخانه مشغول دم کردن چای است. عصر، رضا تلویزیون تماشا نمی‌کند؛ او مشغول تمرین زبان انگلیسی است!" },
+        { type: "qa", img: "26_Make_tea.jpg", time: "", q: "What is his grandpa doing right now?", qFa: "پدربزرگش همین الان دارد چه کار می‌کند؟", a: "He is making tea in the kitchen.", aFa: "او در آشپزخانه مشغول دم کردن چای است." },
+        { type: "qa", img: "39_Practice_English.jpg", time: "", q: "Is Reza watching TV in the evening?", qFa: "آیا رضا عصر مشغول تماشای تلویزیون است؟", a: "No, he is not. He is practicing English.", aFa: "نه، او در حال تمرین زبان انگلیسی است." }
+      ]
+    };
+
+    function getUnitPairs(unitNum, item) {
+      if (unitNum === 2) {
+        return [{ q: `What do you do at ${item.time} every day?`, qFa: `هر روز ساعت ${item.time} چه کار می‌کنی؟`, a: `I ${item.iForm} at ${item.shortTime} every day.`, aFa: `هر روز ساعت ${item.shortTime} (${item.fa}).` }];
+      }
+      if (unitNum === 3) {
+        return [
+          { q: `Do you ${item.youForm} every day?`, qFa: `آیا هر روز (${item.fa}) انجام می‌دهی؟`, a: "Yes, I do.", aFa: "بله، انجام می‌دهم." },
+          { q: `When do you ${item.youForm}?`, qFa: `چه ساعتی (${item.fa})؟`, a: `I ${item.iForm} at ${item.time}.`, aFa: `ساعت ${item.time}.` }
+        ];
+      }
+      if (unitNum === 4) {
+        return [
+          { q: `Do you ${item.youForm} every day?`, qFa: `آیا هر روز (${item.fa}) انجام می‌دهی؟`, a: "Yes, I do.", aFa: "بله، انجام می‌دهم." },
+          { q: `When do you ${item.youForm}?`, qFa: `چه ساعتی؟`, a: `I ${item.iForm} at ${item.time}.`, aFa: `ساعت ${item.time}.` },
+          { q: `Where do you ${item.youForm}?`, qFa: `کجا (${item.fa})؟`, a: `I ${item.iForm} ${item.place}.`, aFa: `${item.placeFa}.` }
+        ];
+      }
+      if (unitNum === 5) {
+        return [
+          { q: `Do you ${item.youForm} every day?`, qFa: `آیا هر روز انجامش می‌دهی؟`, a: "Yes, I do.", aFa: "بله." },
+          { q: `When do you ${item.youForm}?`, qFa: `چه ساعتی؟`, a: `I ${item.iForm} at ${item.time}.`, aFa: `ساعت ${item.time}.` },
+          { q: `Where do you ${item.youForm}?`, qFa: `کجا؟`, a: `I ${item.iForm} ${item.place}.`, aFa: `${item.placeFa}.` },
+          { q: `How do you ${item.youForm}?`, qFa: `چطور / چگونه (${item.fa})؟`, a: `I ${item.iForm} ${item.adv}.`, aFa: `${item.advFa}.` }
+        ];
+      }
+      if (unitNum === 6) {
+        return [
+          { q: `Do you ${item.youForm} every day?`, qFa: `آیا هر روز انجامش می‌دهی؟`, a: "Yes, I do.", aFa: "بله." },
+          { q: `When do you ${item.youForm}?`, qFa: `چه ساعتی؟`, a: `I ${item.iForm} at ${item.time}.`, aFa: `ساعت ${item.time}.` },
+          { q: `Where do you ${item.youForm}?`, qFa: `کجا؟`, a: `I ${item.iForm} ${item.place}.`, aFa: `${item.placeFa}.` },
+          { q: `How do you ${item.youForm}?`, qFa: `چطور؟`, a: `I ${item.iForm} ${item.adv}.`, aFa: `${item.advFa}.` },
+          { q: `Why do you ${item.youForm}?`, qFa: `چرا (${item.fa})؟`, a: `I ${item.iForm} ${item.why}.`, aFa: `${item.whyFa}.` }
+        ];
+      }
+      if (unitNum === 7) {
+        return [{ q: "What is he doing now?", qFa: "او همین الان دارد چه کار می‌کند؟", a: item.heIng, aFa: `او در حالِ «${item.fa}» است.` }];
+      }
+      return [
+        { q: `Are you ${item.ingYou} now?`, qFa: `آیا تو همین الان مشغول «${item.fa}» هستی؟`, a: "No, I am not.", aFa: "نه، الان نیستم." },
+        { q: `Do you ${item.youForm} every day?`, qFa: `آیا هر روز انجامش می‌دهی؟`, a: "Yes, I do.", aFa: "بله، هر روز." },
+        { q: `When do you ${item.youForm}?`, qFa: `چه ساعتی؟`, a: `I ${item.iForm} at ${item.time}.`, aFa: `ساعت ${item.time}.` },
+        { q: `Where do you ${item.youForm}?`, qFa: `کجا؟`, a: `I ${item.iForm} ${item.place}.`, aFa: `${item.placeFa}.` },
+        { q: `How do you ${item.youForm}?`, qFa: `چطور؟`, a: `I ${item.iForm} ${item.adv}.`, aFa: `${item.advFa}.` },
+        { q: `Why do you ${item.youForm}?`, qFa: `چرا؟`, a: `I ${item.iForm} ${item.why}.`, aFa: `${item.whyFa}.` }
+      ];
+    }
+    const COMMON_PLACES = [
+      { en: "At home", fa: "در خانه" },
+      { en: "In the office", fa: "در دفتر کار" },
+      { en: "In the park", fa: "در پارک" },
+      { en: "At school", fa: "در مدرسه" },
+      { en: "In the kitchen", fa: "در آشپزخانه" },
+      { en: "At the market", fa: "در بازار" },
+      { en: "In the bathroom", fa: "در حمام" },
+      { en: "At the hospital", fa: "در بیمارستان" }
+    ];
+
+    const COMMON_ADVERBS = [
+      { en: "Well", fa: "خوب" },
+      { en: "Fast", fa: "سریع" },
+      { en: "Slowly", fa: "آهسته" },
+      { en: "Carefully", fa: "با دقت" },
+      { en: "Happily", fa: "با خوشحالی" },
+      { en: "Quickly", fa: "به سرعت" },
+      { en: "Easily", fa: "به راحتی" },
+      { en: "Quietly", fa: "آرام" },
+      { en: "Badly", fa: "بد" },
+      { en: "Hard", fa: "سخت" }
+    ];
+
+    const COMMON_REASONS = [
+      { en: "Because I am tired", fa: "چون خسته‌ام" },
+      { en: "Because I am hungry", fa: "چون گرسنه‌ام" },
+      { en: "Because I am late", fa: "چون دیرم شده" },
+      { en: "Because I am bored", fa: "چون حوصله‌ام سر رفته" },
+      { en: "I want to relax", fa: "می‌خواهم استراحت کنم" },
+      { en: "I want to stay healthy", fa: "می‌خواهم سالم بمانم" },
+      { en: "I want to learn", fa: "می‌خواهم یاد بگیرم" },
+      { en: "I want to earn money", fa: "می‌خواهم کسب درآمد کنم" },
+      { en: "I want to have fun", fa: "می‌خواهم خوش بگذرانم" },
+      { en: "I want to help others", fa: "می‌خواهم کمک کنم" }
+    ];
+
+    const UNIT_COMMON_GROUPS = {
+      2: [{ title: "🕒 عبارات زمانی (Time Phrases)", items: [
+        { en: "Every day", fa: "هر روز" }, { en: "At 6 o'clock", fa: "ساعت ۶" },
+        { en: "At 7:30", fa: "ساعت ۷:۳۰" }, { en: "In the morning", fa: "در صبح" }
+      ]}],
+      3: [{ title: "🗓️ پاسخ و زمان (Yes/No & When)", items: [
+        { en: "Yes, I do.", fa: "بله، انجام می‌دهم" }, { en: "No, I don't.", fa: "نه، انجام نمی‌دهم" },
+        { en: "In the morning", fa: "صبح‌ها" }, { en: "In the evening", fa: "عصرها" }, { en: "At night", fa: "شب‌ها" }
+      ]}],
+      4: [{ title: "📍 مکان‌های پرکاربرد (Common Places)", items: COMMON_PLACES }],
+      5: [
+        { title: "⚡ قیدهای حالت (Manner Adverbs)", items: COMMON_ADVERBS },
+        { title: "📍 مکان‌های پرکاربرد (Common Places)", items: COMMON_PLACES }
+      ],
+      6: [
+        { title: "💡 بیان دلیل (Because / I want to)", items: COMMON_REASONS },
+        { title: "⚡ قیدهای حالت", items: COMMON_ADVERBS.slice(0, 6) },
+        { title: "📍 مکان‌ها", items: COMMON_PLACES.slice(0, 5) }
+      ],
+      7: [{ title: "🎬 قیدهای زمان حال استمراری", items: [
+        { en: "Now", fa: "الان" }, { en: "Right now", fa: "همین الان" }, { en: "At the moment", fa: "در این لحظه" }
+      ]}],
+      8: [
+        { title: "💡 بیان دلیل (Because / I want to)", items: COMMON_REASONS.slice(0, 6) },
+        { title: "⚡ قیدهای حالت (Adverbs)", items: COMMON_ADVERBS.slice(0, 6) },
+        { title: "📍 مکان‌ها (Places)", items: COMMON_PLACES.slice(0, 6) }
+      ]
+    };
+
+    const ALL_NODES = SECTIONS.flatMap(s => s.nodes);
+    const WAIT_SECONDS = 5;
+    const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+
+    const app = {
+      done: new Set(),
+      currentId: "u1",
+      node: null,
+      directMode: false,
+      finishedDirect: false,
+      idx: 0,
+      subIdx: 0,
+      revealed: false,
+      showFa: false,
+      intervalId: null,
+      chainTimeoutId: null
+    };
+
+    const screenEl = document.getElementById("lessonScreen");
+    const stageEl = document.getElementById("fsStage");
+    const roadmapRoot = document.getElementById("roadmapRoot");
+
+    function faDigits(n) {
+      return String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    }
+
+    let currentAudio = null;
+
+    function audioFileSlug(text) {
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const hex = (h >>> 0).toString(16).padStart(8, "0");
+      const clean = text.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 36);
+      return `${clean}_${hex}.mp3`;
+    }
+
+    function speakFallbackTTS(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.94;
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => v.name.includes("Google US English"))
+        || voices.find(v => v.lang === "en-US" && (v.name.includes("Natural") || v.name.includes("Premium") || v.name.includes("Enhanced") || v.name.includes("Ava")))
+        || voices.find(v => v.lang === "en-US");
+      if (preferred) u.voice = preferred;
+      window.speechSynthesis.speak(u);
+    }
+
+    function stopAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speak(text) {
+      if (!text) return;
+      stopAudio();
+      const audio = new Audio(`./audio/${audioFileSlug(text)}`);
+      currentAudio = audio;
+      audio.onerror = () => {
+        if (currentAudio === audio) speakFallbackTTS(text);
+      };
+      audio.play().catch(() => {
+        if (currentAudio === audio) speakFallbackTTS(text);
+      });
+    }
+
+    function stopTimers() {
+      if (app.intervalId) { clearInterval(app.intervalId); app.intervalId = null; }
+      if (app.chainTimeoutId) { clearTimeout(app.chainTimeoutId); app.chainTimeoutId = null; }
+    }
+
+    function renderRoadmap() {
+      const doneMain = [...app.done].filter(id => id.startsWith("u")).length;
+      document.getElementById("doneSummaryPill").textContent = `⭐ ${faDigits(doneMain)} از ۸ درس`;
+
+      roadmapRoot.innerHTML = SECTIONS.map(sec => `
+        <section>
+          <div class="unit-banner ${sec.optional ? 'optional-banner' : ''}">
+            <div class="unit-banner-kicker">${sec.kicker}</div>
+            <div class="unit-banner-title">${sec.title}</div>
+            <div class="unit-banner-desc">${sec.desc}</div>
+          </div>
+          <div class="stones-list">
+            ${sec.nodes.map((n, i) => {
+              const isDone = app.done.has(n.id);
+              const isCur = app.currentId === n.id;
+              return `
+                <div class="stone-item" data-shift="${n.shift}">
+                  ${isCur ? `<div class="start-bubble">شروع کن!</div>` : ""}
+                  <div class="stone-ring ${isCur ? 'is-current' : ''}">
+                    <button type="button" class="stone-btn ${n.kind === 'book' ? 'is-book' : ''} ${isDone ? 'is-done' : ''}" data-open="${n.id}" aria-label="${n.title}">
+                      <span>${isDone ? "✓" : n.icon}</span>
+                    </button>
+                  </div>
+                  <div class="stone-caption">
+                    <strong>${n.title}</strong>
+                    <span class="en" dir="ltr">${n.enSub}</span>
+                    <a class="stone-link" href="?lesson=${n.id}" data-copy-link="${n.id}">🔗 لینک مستقیم</a>
+                  </div>
+                  ${i < sec.nodes.length - 1 ? `<div class="stone-trail" aria-hidden="true"></div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `).join("");
+
+      roadmapRoot.querySelectorAll("[data-open]").forEach(btn => {
+        btn.onclick = () => {
+          const found = ALL_NODES.find(x => x.id === btn.dataset.open);
+          if (found) openLesson(found, false);
+        };
+      });
+
+      roadmapRoot.querySelectorAll("[data-copy-link]").forEach(link => {
+        link.onclick = e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          const url = new URL(window.location.href);
+          url.hash = "";
+          url.searchParams.set("lesson", link.dataset.copyLink);
+          navigator.clipboard?.writeText(url.toString()).catch(() => {});
+          const prev = link.textContent;
+          link.textContent = "✓ لینک کپی شد";
+          setTimeout(() => { link.textContent = prev; }, 1500);
+        };
+      });
+    }
+
+    function openLesson(node, isDirect = false) {
+      stopTimers();
+      app.node = node;
+      app.directMode = isDirect;
+      app.finishedDirect = false;
+      app.idx = 0;
+      app.subIdx = 0;
+      app.showFa = false;
+      app.revealed = node.kind === "vocab";
+      document.getElementById("lessonScreenTitle").textContent = node.title;
+      document.getElementById("exitLessonBtn").style.display = isDirect ? "none" : "";
+      if (!screenEl.open) screenEl.showModal();
+      syncCard(true);
+    }
+
+    function startFiveSecWait(pairsCount, answerToSpeak) {
+      stopTimers();
+      const totalTicks = WAIT_SECONDS * 20;
+      let tick = 0;
+      app.intervalId = setInterval(() => {
+        tick++;
+        const fill = document.getElementById("waitFillBar");
+        const cap = document.getElementById("waitCaptionText");
+        const secLeft = Math.max(1, Math.ceil((totalTicks - tick) / 20));
+        if (fill) fill.style.width = `${Math.min(100, (tick / totalTicks) * 100)}%`;
+        if (cap) cap.textContent = `${faDigits(secLeft)} ثانیه تا نمایش پاسخ...`;
+        if (tick >= totalTicks) {
+          revealCurrentAnswer(pairsCount, answerToSpeak);
+        }
+      }, 50);
+    }
+
+    function revealCurrentAnswer(pairsCount, answerToSpeak) {
+      stopTimers();
+      app.revealed = true;
+      renderStage();
+      speak(answerToSpeak);
+      if (app.subIdx + 1 < pairsCount) {
+        app.chainTimeoutId = setTimeout(() => {
+          app.subIdx++;
+          app.revealed = false;
+          syncCard(true);
+        }, 2300);
+      }
+    }
+
+    function syncCard(autoSpeak) {
+      stopTimers();
+      renderStage();
+      const n = app.node;
+      if (!n) return;
+      if (n.kind === "vocab") {
+        if (autoSpeak) speak(ACTIVITIES[app.idx].base);
+      } else if (n.kind === "qa") {
+        const pairs = getUnitPairs(n.unitNum, ACTIVITIES[app.idx]);
+        const cur = pairs[app.subIdx];
+        if (autoSpeak) speak(cur.q);
+        if (!app.revealed) startFiveSecWait(pairs.length, cur.a);
+      } else {
+        const step = BOOKS_DATA[n.id][app.idx];
+        if (step.type === "qa") {
+          if (autoSpeak) speak(step.q);
+          if (!app.revealed) startFiveSecWait(1, step.a);
+        }
+      }
+    }
+
+    function renderStage() {
+      const n = app.node;
+      const total = n.kind === "book" ? BOOKS_DATA[n.id].length : ACTIVITIES.length;
+      document.getElementById("fsProgressFill").style.width = `${((app.idx + 1) / total) * 100}%`;
+
+      if (app.finishedDirect) {
+        document.getElementById("fsProgressFill").style.width = "100%";
+        stageEl.innerHTML = `
+          <div class="direct-done-box">
+            <div class="direct-done-icon">🏆</div>
+            <div class="direct-done-title">آفرین! «${n.title}» کامل شد</div>
+            <div class="direct-done-sub">تمام مراحل این درس را با موفقیت گذراندید. برای تثبیت بیشتر می‌توانید دوباره مرور کنید.</div>
+            <button type="button" class="nav-pill" id="restartDirectBtn">🔄 مرور مجدد همین درس</button>
+          </div>
+        `;
+        document.getElementById("restartDirectBtn").onclick = () => openLesson(n, true);
+        return;
+      }
+
+      const navHtml = `
+        <div class="nav-row">
+          <button type="button" class="nav-pill" id="prevBtn" ${app.idx === 0 ? "disabled" : ""}>‹ قبلی</button>
+          <span class="nav-counter">${app.idx + 1} / ${total}</span>
+          <button type="button" class="nav-pill" id="nextBtn">${app.idx + 1 === total ? "پایان درس ✓" : "بعدی ›"}</button>
+        </div>
+      `;
+
+      if (n.kind === "vocab") {
+        const item = ACTIVITIES[app.idx];
+        stageEl.innerHTML = `
+          <div class="card-photo-box">
+            <div class="card-photo-inner">
+              <img src="./images/${item.img}" alt="${esc(item.base)}" width="280" height="280" />
+              <button type="button" class="photo-audio-btn" data-speak="${esc(item.base)}" aria-label="پخش تلفظ">${SPEAKER_SVG}</button>
+            </div>
+          </div>
+          <div class="vocab-word">${item.base}</div>
+          <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
+          ${app.showFa ? `<div class="fa-meaning-box">${item.fa}</div>` : ""}
+          ${navHtml}
+        `;
+      } else if (n.kind === "qa") {
+        const item = ACTIVITIES[app.idx];
+        const pairs = getUnitPairs(n.unitNum, item);
+        const cur = pairs[app.subIdx];
+        const showClock = n.unitNum !== 7;
+        const groups = UNIT_COMMON_GROUPS[n.unitNum] || [];
+
+        const commonHtml = groups.length ? `
+          <aside class="common-panel" aria-label="عبارات پرکاربرد این درس">
+            ${groups.map(g => `
+              <div class="common-group">
+                <div class="common-heading"><span>${g.title}</span><small style="opacity:0.7">🔊 کلیک</small></div>
+                <div class="common-chips">
+                  ${g.items.map(ph => `
+                    <button type="button" class="common-chip" data-speak="${esc(ph.en)}">
+                      <span class="en-phrase">${ph.en}</span>
+                      <span class="fa-phrase">${ph.fa}</span>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </aside>
+        ` : "";
+
+        stageEl.innerHTML = `
+          <div class="stage-layout">
+            <div class="stage-main">
+              <div class="card-photo-box">
+                <div class="card-photo-inner">
+                  <img src="./images/${item.img}" alt="${esc(item.base)}" width="280" height="280" />
+                  ${showClock ? `<span class="photo-clock-tag">🕒 ${item.time}</span>` : ""}
+                  <button type="button" class="photo-audio-btn" data-speak="${esc(cur.q)}" aria-label="پخش سوال">${SPEAKER_SVG}</button>
+                </div>
+              </div>
+
+              <div class="qa-focus-wrap">
+                ${pairs.length > 1 ? `
+                  <div class="q-step-dots">
+                    ${pairs.map((_, i) => `<button type="button" class="q-step-dot ${i === app.subIdx ? 'active' : ''}" data-sub="${i}" aria-label="سوال ${i + 1}"></button>`).join("")}
+                  </div>
+                ` : ""}
+                <div class="question-line">${cur.q}</div>
+
+                ${!app.revealed ? `
+                  <div class="wait-bar-wrap" id="skipWaitBox" title="کلیک برای نمایش فوری پاسخ">
+                    <div class="wait-caption" id="waitCaptionText">${faDigits(WAIT_SECONDS)} ثانیه تا نمایش پاسخ...</div>
+                    <div class="wait-track"><div class="wait-fill" id="waitFillBar" style="width:0%"></div></div>
+                  </div>
+                ` : `
+                  <div class="answer-line">
+                    <span>${cur.a}</span>
+                    <button type="button" class="mini-audio-inline" data-speak="${esc(cur.a)}" aria-label="پخش پاسخ">🔊</button>
+                  </div>
+                `}
+              </div>
+
+              <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
+              ${app.showFa ? `<div class="fa-meaning-box">${cur.qFa}${app.revealed ? ` — <strong>${cur.aFa}</strong>` : ""}</div>` : ""}
+              ${navHtml}
+            </div>
+            ${commonHtml}
+          </div>
+        `;
+      } else {
+        const step = BOOKS_DATA[n.id][app.idx];
+        if (step.type === "text") {
+          stageEl.innerHTML = `
+            <div class="card-photo-box" style="width:min(62vw, 220px);">
+              <div class="card-photo-inner">
+                <img src="./images/${step.img}" alt="" width="220" height="220" />
+                <button type="button" class="photo-audio-btn" data-speak="${esc(step.en)}" aria-label="پخش متن">${SPEAKER_SVG}</button>
+              </div>
+            </div>
+            <div class="story-paragraph">${step.en}</div>
+            <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
+            ${app.showFa ? `<div class="fa-meaning-box">${step.fa}</div>` : ""}
+            ${navHtml}
+          `;
+        } else {
+          stageEl.innerHTML = `
+            <div class="card-photo-box">
+              <div class="card-photo-inner">
+                <img src="./images/${step.img}" alt="" width="280" height="280" />
+                ${step.time ? `<span class="photo-clock-tag">🕒 ${step.time}</span>` : ""}
+                <button type="button" class="photo-audio-btn" data-speak="${esc(step.q)}" aria-label="پخش سوال">${SPEAKER_SVG}</button>
+              </div>
+            </div>
+            <div class="qa-focus-wrap">
+              <div class="question-line">${step.q}</div>
+              ${!app.revealed ? `
+                <div class="wait-bar-wrap" id="skipWaitBox">
+                  <div class="wait-caption" id="waitCaptionText">${faDigits(WAIT_SECONDS)} ثانیه تا نمایش پاسخ...</div>
+                  <div class="wait-track"><div class="wait-fill" id="waitFillBar" style="width:0%"></div></div>
+                </div>
+              ` : `
+                <div class="answer-line">
+                  <span>${step.a}</span>
+                  <button type="button" class="mini-audio-inline" data-speak="${esc(step.a)}" aria-label="پخش پاسخ">🔊</button>
+                </div>
+              `}
+            </div>
+            <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
+            ${app.showFa ? `<div class="fa-meaning-box">${step.qFa}${app.revealed ? ` — <strong>${step.aFa}</strong>` : ""}</div>` : ""}
+            ${navHtml}
+          `;
+        }
+      }
+
+      bindStageEvents(total);
+    }
+
+    function bindStageEvents(total) {
+      stageEl.querySelectorAll("[data-speak]").forEach(b => {
+        b.onclick = () => speak(b.getAttribute("data-speak"));
+      });
+      stageEl.querySelectorAll("[data-sub]").forEach(dot => {
+        dot.onclick = () => {
+          app.subIdx = Number(dot.getAttribute("data-sub"));
+          app.revealed = false;
+          syncCard(true);
+        };
+      });
+      const faBtn = document.getElementById("faToggleBtn");
+      if (faBtn) {
+        faBtn.onclick = () => {
+          app.showFa = !app.showFa;
+          renderStage();
+        };
+      }
+      const skipBox = document.getElementById("skipWaitBox");
+      if (skipBox) {
+        skipBox.onclick = () => {
+          if (app.node.kind === "qa") {
+            const pairs = getUnitPairs(app.node.unitNum, ACTIVITIES[app.idx]);
+            revealCurrentAnswer(pairs.length, pairs[app.subIdx].a);
+          } else {
+            const step = BOOKS_DATA[app.node.id][app.idx];
+            revealCurrentAnswer(1, step.a);
+          }
+        };
+      }
+      document.getElementById("prevBtn").onclick = () => {
+        if (app.idx > 0) {
+          app.idx--;
+          app.subIdx = 0;
+          app.showFa = false;
+          app.revealed = app.node.kind === "vocab";
+          syncCard(true);
+        }
+      };
+      document.getElementById("nextBtn").onclick = () => {
+        if (app.idx + 1 < total) {
+          app.idx++;
+          app.subIdx = 0;
+          app.showFa = false;
+          app.revealed = app.node.kind === "vocab";
+          syncCard(true);
+        } else if (app.directMode) {
+          stopTimers();
+          stopAudio();
+          app.finishedDirect = true;
+          renderStage();
+        } else {
+          app.done.add(app.node.id);
+          const pos = ALL_NODES.findIndex(x => x.id === app.node.id);
+          if (pos >= 0 && pos + 1 < ALL_NODES.length) app.currentId = ALL_NODES[pos + 1].id;
+          screenEl.close();
+          renderRoadmap();
+        }
+      };
+    }
+
+    document.getElementById("exitLessonBtn").onclick = () => screenEl.close();
+    screenEl.addEventListener("cancel", e => {
+      if (app.directMode) e.preventDefault();
+    });
+    screenEl.addEventListener("close", () => {
+      stopTimers();
+      stopAudio();
+      screenEl.returnValue = "";
+    });
+
+    window.addEventListener("keydown", e => {
+      if (!screenEl.open) return;
+      if (e.key === "ArrowRight") document.getElementById("nextBtn")?.click();
+      if (e.key === "ArrowLeft") document.getElementById("prevBtn")?.click();
+    });
+
+    renderRoadmap();
+
+    (function checkDirectLessonParam() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("lesson") || window.location.hash.replace(/^#(?:lesson=)?/, "");
+      if (!raw) return;
+      const target = ALL_NODES.find(x => x.id === raw);
+      if (target) openLesson(target, true);
+    })();
+  </script>
+</body>
+</html>
