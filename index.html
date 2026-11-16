@@ -847,7 +847,7 @@
         optional: false,
         kicker: "مسیر اصلی مکالمه • ۴۰ فعالیت ثابت",
         title: "تسلط پله‌پله بر حال ساده و استمراری (۸ درس)",
-        desc: "روی هر درس کلیک کنید؛ هر درس شامل ۴۰ کارت متمرکز با مکث ۵ ثانیه‌ای پاسخ‌گویی است.",
+        desc: "روی هر درس کلیک کنید؛ هر درس شامل ۴۰ کارت متمرکز با مکث ۳ ثانیه‌ای پاسخ‌گویی است.",
         nodes: [
           { id: "u1", kind: "vocab", unitNum: 1, icon: "⭐", shift: 0,  title: "درس ۱: فعالیت‌های روزمره", enSub: "Everyday Activities" },
           { id: "u2", kind: "qa",    unitNum: 2, icon: "🕒", shift: -1, title: "درس ۲: چه ساعتی؟",       enSub: "What do you do at...?" },
@@ -999,7 +999,7 @@
     };
 
     const ALL_NODES = SECTIONS.flatMap(s => s.nodes);
-    const WAIT_SECONDS = 5;
+    const WAIT_SECONDS = 3;
     const MEDIA_VER = "20261116-2";
     const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
 
@@ -1043,8 +1043,11 @@
       return `${clean}_${hex}.mp3`;
     }
 
-    function speakFallbackTTS(text) {
-      if (!("speechSynthesis" in window)) return;
+    function speakFallbackTTS(text, onDone) {
+      if (!("speechSynthesis" in window)) {
+        if (onDone) onDone();
+        return;
+      }
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-US";
@@ -1054,11 +1057,23 @@
         || voices.find(v => v.lang === "en-US" && (v.name.includes("Natural") || v.name.includes("Premium") || v.name.includes("Enhanced") || v.name.includes("Ava")))
         || voices.find(v => v.lang === "en-US");
       if (preferred) u.voice = preferred;
+      let finished = false;
+      const doneOnce = () => {
+        if (finished) return;
+        finished = true;
+        if (onDone) onDone();
+      };
+      u.onend = doneOnce;
+      u.onerror = doneOnce;
       window.speechSynthesis.speak(u);
+      // Safety timeout in case speechSynthesis is blocked or stalls
+      setTimeout(doneOnce, Math.max(1800, text.length * 85));
     }
 
     function stopAudio() {
       if (currentAudio) {
+        currentAudio.onended = null;
+        currentAudio.onerror = null;
         currentAudio.pause();
         currentAudio.currentTime = 0;
         currentAudio = null;
@@ -1066,16 +1081,26 @@
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
 
-    function speak(text) {
-      if (!text) return;
+    function speak(text, onDone) {
+      if (!text) {
+        if (onDone) onDone();
+        return;
+      }
       stopAudio();
       const audio = new Audio(`./audio/${audioFileSlug(text)}?v=${MEDIA_VER}`);
       currentAudio = audio;
+      let settled = false;
+      const doneOnce = () => {
+        if (settled) return;
+        settled = true;
+        if (currentAudio === audio && onDone) onDone();
+      };
+      audio.onended = doneOnce;
       audio.onerror = () => {
-        if (currentAudio === audio) speakFallbackTTS(text);
+        if (currentAudio === audio) speakFallbackTTS(text, onDone);
       };
       audio.play().catch(() => {
-        if (currentAudio === audio) speakFallbackTTS(text);
+        if (currentAudio === audio) speakFallbackTTS(text, onDone);
       });
     }
 
@@ -1144,35 +1169,37 @@
       syncCard(true);
     }
 
-    function startFiveSecWait(pairsCount, answerToSpeak) {
+    function startWaitTimer(pairsCount, answerToSpeak) {
       stopTimers();
-      const totalTicks = WAIT_SECONDS * 20;
-      let tick = 0;
+      const durationMs = WAIT_SECONDS * 1000;
+      const startTime = performance.now();
       app.intervalId = setInterval(() => {
-        tick++;
+        const elapsed = performance.now() - startTime;
+        const remainMs = Math.max(0, durationMs - elapsed);
         const fill = document.getElementById("waitFillBar");
         const cap = document.getElementById("waitCaptionText");
-        const secLeft = Math.max(1, Math.ceil((totalTicks - tick) / 20));
-        if (fill) fill.style.width = `${Math.min(100, (tick / totalTicks) * 100)}%`;
+        const secLeft = Math.max(1, Math.ceil(remainMs / 1000));
+        if (fill) fill.style.width = `${Math.min(100, (elapsed / durationMs) * 100)}%`;
         if (cap) cap.textContent = `${faDigits(secLeft)} ثانیه تا نمایش پاسخ...`;
-        if (tick >= totalTicks) {
+        if (elapsed >= durationMs) {
           revealCurrentAnswer(pairsCount, answerToSpeak);
         }
-      }, 50);
+      }, 40);
     }
 
     function revealCurrentAnswer(pairsCount, answerToSpeak) {
       stopTimers();
       app.revealed = true;
       renderStage();
-      speak(answerToSpeak);
-      if (app.subIdx + 1 < pairsCount) {
-        app.chainTimeoutId = setTimeout(() => {
-          app.subIdx++;
-          app.revealed = false;
-          syncCard(true);
-        }, 2300);
-      }
+      speak(answerToSpeak, () => {
+        if (app.subIdx + 1 < pairsCount) {
+          app.chainTimeoutId = setTimeout(() => {
+            app.subIdx++;
+            app.revealed = false;
+            syncCard(true);
+          }, 1000);
+        }
+      });
     }
 
     function syncCard(autoSpeak) {
@@ -1185,13 +1212,23 @@
       } else if (n.kind === "qa") {
         const pairs = getUnitPairs(n.unitNum, ACTIVITIES[app.idx]);
         const cur = pairs[app.subIdx];
-        if (autoSpeak) speak(cur.q);
-        if (!app.revealed) startFiveSecWait(pairs.length, cur.a);
+        if (autoSpeak) {
+          speak(cur.q, () => {
+            if (!app.revealed) startWaitTimer(pairs.length, cur.a);
+          });
+        } else if (!app.revealed) {
+          startWaitTimer(pairs.length, cur.a);
+        }
       } else {
         const step = BOOKS_DATA[n.id][app.idx];
         if (step.type === "qa") {
-          if (autoSpeak) speak(step.q);
-          if (!app.revealed) startFiveSecWait(1, step.a);
+          if (autoSpeak) {
+            speak(step.q, () => {
+              if (!app.revealed) startWaitTimer(1, step.a);
+            });
+          } else if (!app.revealed) {
+            startWaitTimer(1, step.a);
+          }
         }
       }
     }
