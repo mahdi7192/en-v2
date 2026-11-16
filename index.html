@@ -1457,10 +1457,14 @@
       if (app.directMode) e.preventDefault();
     });
     screenEl.addEventListener("close", () => {
+      if (app.directMode) {
+        if (!screenEl.open) screenEl.showModal();
+        return;
+      }
       stopTimers();
       stopAudio();
       screenEl.returnValue = "";
-      if (!app.directMode && new URLSearchParams(window.location.search).has("lesson")) {
+      if (new URLSearchParams(window.location.search).has("lesson")) {
         const clean = new URL(window.location.href);
         clean.searchParams.delete("lesson");
         history.replaceState({}, "", clean.toString());
@@ -1526,16 +1530,24 @@
         .catch(() => {});
     }
 
-    renderRoadmap();
-    preloadUpcomingAndAll(0);
-
-    (function checkDirectLessonParam() {
+    function getDirectLessonTarget() {
       const params = new URLSearchParams(window.location.search);
       const raw = params.get("lesson") || window.location.hash.replace(/^#(?:lesson=)?/, "");
-      if (!raw) return;
+      if (!raw) return null;
       const target = ALL_NODES.find(x => x.id === raw);
-      if (target && !isNodeLocked(target)) openLesson(target, true, true);
-    })();
+      return target && !isNodeLocked(target) ? target : null;
+    }
+
+    const directTarget = getDirectLessonTarget();
+    if (directTarget) {
+      document.querySelector(".top-bar")?.setAttribute("hidden", "");
+      roadmapRoot.setAttribute("hidden", "");
+      preloadUpcomingAndAll(0);
+      openLesson(directTarget, true, true);
+    } else {
+      renderRoadmap();
+      preloadUpcomingAndAll(0);
+    }
   </script>
 </body>
 </html>
