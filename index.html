@@ -687,6 +687,19 @@
       color: #f8fafc;
     }
 
+    .reading-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(28, 176, 246, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #bae6fd;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
     /* Layout Wrapper for Center Card + Side/Bottom Common Phrases */
     .stage-layout {
       width: min(96vw, 1020px);
@@ -852,11 +865,12 @@
           { id: "u1", kind: "vocab", unitNum: 1, icon: "⭐", shift: 0,  title: "درس ۱: فعالیت‌های روزمره", enSub: "Everyday Activities" },
           { id: "u2", kind: "qa",    unitNum: 2, icon: "🕒", shift: -1, title: "درس ۲: چه ساعتی؟",       enSub: "What do you do at...?" },
           { id: "u3", kind: "qa",    unitNum: 3, icon: "🗓️", shift: -2, title: "درس ۳: هر روز؟ چه زمانی؟", enSub: "Do you...? / When...?" },
-          { id: "u4", kind: "qa",    unitNum: 4, icon: "📍", shift: -1, title: "درس ۴: کجا انجام می‌دهی؟", enSub: "Where do you...?" },
-          { id: "u5", kind: "qa",    unitNum: 5, icon: "⚡", shift: 0,  title: "درس ۵: چطور انجام می‌دهی؟", enSub: "How do you...?" },
-          { id: "u6", kind: "qa",    unitNum: 6, icon: "💡", shift: 1,  title: "درس ۶: چرا انجام می‌دهی؟", enSub: "Why do you...?" },
-          { id: "u7", kind: "qa",    unitNum: 7, icon: "🎬", shift: 2,  title: "درس ۷: الان چه کار می‌کند؟", enSub: "What is he doing now?" },
-          { id: "u8", kind: "qa",    unitNum: 8, icon: "🏆", shift: 0,  title: "درس ۸: الان یا هر روز؟",   enSub: "Are you ...ing? / Do you...?" }
+          { id: "u4", kind: "qa",      unitNum: 4, icon: "📍", shift: -1, title: "درس ۴: کجا انجام می‌دهی؟", enSub: "Where do you...?" },
+          { id: "r1", kind: "reading",             icon: "📖", shift: 0,  title: "ریدینگ ۱: یک روز معمولی", enSub: "A Typical Day • What / When / Where" },
+          { id: "u5", kind: "qa",      unitNum: 5, icon: "⚡", shift: 0,  title: "درس ۵: چطور انجام می‌دهی؟", enSub: "How do you...?" },
+          { id: "u6", kind: "qa",      unitNum: 6, icon: "💡", shift: 1,  title: "درس ۶: چرا انجام می‌دهی؟", enSub: "Why do you...?" },
+          { id: "u7", kind: "qa",      unitNum: 7, icon: "🎬", shift: 2,  title: "درس ۷: الان چه کار می‌کند؟", enSub: "What is he doing now?" },
+          { id: "u8", kind: "qa",      unitNum: 8, icon: "🏆", shift: 0,  title: "درس ۸: الان یا هر روز؟",   enSub: "Are you ...ing? / Do you...?" }
         ]
       },
       {
@@ -872,6 +886,119 @@
     ];
 
     const BOOKS_DATA = {
+      r1: [
+        {
+          type: "text",
+          part: "بخش ۱ از ۳ • صبح و مدرسه",
+          img: "r1_teach_english.jpg",
+          en: "Every day, I get up at 5:00. Then, I perform ablution and pray. After that, I go to the park and exercise for an hour. At 6:30, I come back home and have breakfast. At 7:30, I get dressed and go to work. I have a car, so I drive to work. I am a teacher, and I work in a big school. In class, I speak to my students and teach English. At 9:00, I go to the teachers' room and relax.",
+          fa: "هر روز ساعت ۵:۰۰ بیدار می‌شوم. سپس وضو می‌گیرم و نماز می‌خوانم. بعد از آن به پارک می‌روم و به مدت یک ساعت ورزش می‌کنم. ساعت ۶:۳۰ به خانه برمی‌گردم و صبحانه می‌خورم. ساعت ۷:۳۰ لباس می‌پوشم و سر کار می‌روم. من ماشین دارم، بنابراین با ماشین به سر کار می‌روم. من معلم هستم و در یک مدرسه بزرگ کار می‌کنم. در کلاس با دانش‌آموزانم صحبت می‌کنم و انگلیسی تدریس می‌کنم. ساعت ۹:۰۰ به اتاق معلمان می‌روم و استراحت می‌کنم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۱ • سوال What",
+          img: "r1_teach_english.jpg",
+          time: "",
+          q: "What does he do in class?",
+          qFa: "او در کلاس چه کار می‌کند؟",
+          a: "He speaks to his students and teaches English.",
+          aFa: "او با دانش‌آموزانش صحبت می‌کند و انگلیسی تدریس می‌کند."
+        },
+        {
+          type: "qa",
+          part: "بخش ۱ • سوال When",
+          img: "05_Eat_breakfast.jpg",
+          time: "6:30",
+          q: "When does he come back home and have breakfast?",
+          qFa: "او چه ساعتی به خانه برمی‌گردد و صبحانه می‌خورد؟",
+          a: "He comes back home and has breakfast at 6:30.",
+          aFa: "او ساعت ۶:۳۰ به خانه برمی‌گردد و صبحانه می‌خورد."
+        },
+        {
+          type: "qa",
+          part: "بخش ۱ • سوال Where",
+          img: "r1_teachers_room.jpg",
+          time: "9:00",
+          q: "Where does he go at 9:00 to relax?",
+          qFa: "او ساعت ۹:۰۰ برای استراحت به کجا می‌رود؟",
+          a: "He goes to the teachers' room.",
+          aFa: "او به اتاق معلمان می‌رود."
+        },
+        {
+          type: "text",
+          part: "بخش ۲ از ۳ • ظهر و عصر",
+          img: "r1_read_newspaper.jpg",
+          en: "At 12:00, I finish my work at school and drive home. At 1:00 in the afternoon, I watch television or read some newspapers. At 2:00, we eat lunch. After lunch, I take a 20-minute nap. I usually get up at 4:00 and call my friends. At 6:00, I meet my friend, and we go to the swimming pool; next, we take a shower.",
+          fa: "ساعت ۱۲:۰۰ کارم را در مدرسه تمام می‌کنم و با ماشین به خانه می‌روم. ساعت ۱:۰۰ بعدازظهر تلویزیون تماشا می‌کنم یا روزنامه می‌خوانم. ساعت ۲:۰۰ ناهار می‌خوریم. بعد از ناهار یک چرت ۲۰ دقیقه‌ای می‌زنم. معمولاً ساعت ۴:۰۰ بیدار می‌شوم و به دوستانم زنگ می‌زنم. ساعت ۶:۰۰ دوستم را می‌بینم و به استخر می‌رویم؛ سپس دوش می‌گیریم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۲ • سوال What",
+          img: "r1_read_newspaper.jpg",
+          time: "1:00 PM",
+          q: "What does he do at 1:00 in the afternoon?",
+          qFa: "او ساعت ۱:۰۰ بعدازظهر چه کار می‌کند؟",
+          a: "He watches television or reads some newspapers.",
+          aFa: "او تلویزیون تماشا می‌کند یا روزنامه می‌خواند."
+        },
+        {
+          type: "qa",
+          part: "بخش ۲ • سوال When",
+          img: "r1_family_lunch.jpg",
+          time: "2:00 PM",
+          q: "When do they eat lunch?",
+          qFa: "آن‌ها چه ساعتی ناهار می‌خورند؟",
+          a: "They eat lunch at 2:00.",
+          aFa: "آن‌ها ساعت ۲:۰۰ ناهار می‌خورند."
+        },
+        {
+          type: "qa",
+          part: "بخش ۲ • سوال Where",
+          img: "40_Swim_in_the_pool.jpg",
+          time: "6:00 PM",
+          q: "Where does he go with his friend at 6:00?",
+          qFa: "او ساعت ۶:۰۰ با دوستش به کجا می‌رود؟",
+          a: "They go to the swimming pool.",
+          aFa: "آن‌ها به استخر می‌روند."
+        },
+        {
+          type: "text",
+          part: "بخش ۳ از ۳ • شب",
+          img: "r1_family_dinner.jpg",
+          en: "At 8:00, I go shopping, buy some bread and fruit, and go home. At 9:00, we watch television and listen to the news. At 10:00, we eat dinner in the kitchen. After dinner, I play with my children, and sometimes I read a book. At 11:00, I brush my teeth and go to bed.",
+          fa: "ساعت ۸:۰۰ به خرید می‌روم، مقداری نان و میوه می‌خرم و به خانه برمی‌گردم. ساعت ۹:۰۰ تلویزیون تماشا می‌کنیم و به اخبار گوش می‌دهیم. ساعت ۱۰:۰۰ در آشپزخانه شام می‌خوریم. بعد از شام با فرزندانم بازی می‌کنم و گاهی کتاب می‌خوانم. ساعت ۱۱:۰۰ مسواک می‌زنم و به رختخواب می‌روم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۳ • سوال What",
+          img: "r1_play_children.jpg",
+          time: "",
+          q: "What does he do after dinner?",
+          qFa: "او بعد از شام چه کار می‌کند؟",
+          a: "He plays with his children, and sometimes he reads a book.",
+          aFa: "او با فرزندانش بازی می‌کند و گاهی کتاب می‌خواند."
+        },
+        {
+          type: "qa",
+          part: "بخش ۳ • سوال When",
+          img: "15_Brush_my_teeth.jpg",
+          time: "11:00 PM",
+          q: "When does he brush his teeth and go to bed?",
+          qFa: "او چه ساعتی مسواک می‌زند و به رختخواب می‌رود؟",
+          a: "He brushes his teeth and goes to bed at 11:00.",
+          aFa: "او ساعت ۱۱:۰۰ مسواک می‌زند و به رختخواب می‌رود."
+        },
+        {
+          type: "qa",
+          part: "بخش ۳ • سوال Where",
+          img: "r1_family_dinner.jpg",
+          time: "10:00 PM",
+          q: "Where do they eat dinner at 10:00?",
+          qFa: "آن‌ها ساعت ۱۰:۰۰ کجا شام می‌خورند؟",
+          a: "They eat dinner in the kitchen.",
+          aFa: "آن‌ها در آشپزخانه شام می‌خورند."
+        }
+      ],
       b1: [
         { type: "text", img: "01_Get_up.jpg", en: "Ali gets up at 6:00 every day. He washes his face at 7:00 and eats breakfast in the kitchen at 8:00. Then he drives his car carefully to the office.", fa: "علی هر روز ساعت ۶:۰۰ بیدار می‌شود. ساعت ۷:۰۰ دست و صورتش را می‌شوید و ساعت ۸:۰۰ در آشپزخانه صبحانه می‌خورد. سپس با دقت به سمت دفتر کار رانندگی می‌کند." },
         { type: "qa", img: "01_Get_up.jpg", time: "6:00", q: "When does Ali get up every day?", qFa: "علی هر روز چه ساعتی بیدار می‌شود؟", a: "He gets up at 6:00 every day.", aFa: "او هر روز ساعت ۶:۰۰ بیدار می‌شود." },
@@ -1000,7 +1127,7 @@
 
     const ALL_NODES = SECTIONS.flatMap(s => s.nodes);
     const WAIT_SECONDS = 3;
-    const MEDIA_VER = "20261116-2";
+    const MEDIA_VER = "20261120-1";
     const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
 
     const isNodeLocked = n => n.kind === "book" || (n.unitNum && n.unitNum > 4);
@@ -1123,7 +1250,7 @@
               return `
                 <div class="stone-item" data-shift="${n.shift}">
                   <div class="stone-ring ${!locked && n.id === 'u1' ? 'is-current' : ''}">
-                    <button type="button" class="stone-btn ${n.kind === 'book' ? 'is-book' : ''} ${locked ? 'is-locked' : ''}" ${locked ? "disabled" : `data-open="${n.id}"`} aria-label="${n.title}${locked ? ' (قفل)' : ''}">
+                    <button type="button" class="stone-btn ${n.kind === 'book' || n.kind === 'reading' ? 'is-book' : ''} ${locked ? 'is-locked' : ''}" ${locked ? "disabled" : `data-open="${n.id}"`} aria-label="${n.title}${locked ? ' (قفل)' : ''}">
                       <span>${locked ? "🔒" : n.icon}</span>
                     </button>
                   </div>
@@ -1221,7 +1348,9 @@
         }
       } else {
         const step = BOOKS_DATA[n.id][app.idx];
-        if (step.type === "qa") {
+        if (step.type === "text") {
+          if (autoSpeak) speak(step.en);
+        } else if (step.type === "qa") {
           if (autoSpeak) {
             speak(step.q, () => {
               if (!app.revealed) startWaitTimer(1, step.a);
@@ -1235,7 +1364,7 @@
 
     function renderStage() {
       const n = app.node;
-      const total = n.kind === "book" ? BOOKS_DATA[n.id].length : ACTIVITIES.length;
+      const total = (n.kind === "book" || n.kind === "reading") ? BOOKS_DATA[n.id].length : ACTIVITIES.length;
       document.getElementById("fsProgressFill").style.width = `${((app.idx + 1) / total) * 100}%`;
 
       if (app.finishedDirect) {
@@ -1340,11 +1469,13 @@
         `;
       } else {
         const step = BOOKS_DATA[n.id][app.idx];
+        const partHtml = step.part ? `<div class="reading-badge">${step.part}</div>` : "";
         if (step.type === "text") {
           stageEl.innerHTML = `
+            ${partHtml}
             <div class="card-photo-box" style="width:min(62vw, 220px);">
               <div class="card-photo-inner">
-                <img src="./images/${step.img}" alt="" width="220" height="220" />
+                <img src="./images/${step.img}?v=${MEDIA_VER}" alt="" width="300" height="400" decoding="async" fetchpriority="high" />
                 <button type="button" class="photo-audio-btn" data-speak="${esc(step.en)}" aria-label="پخش متن">${SPEAKER_SVG}</button>
               </div>
             </div>
@@ -1355,9 +1486,10 @@
           `;
         } else {
           stageEl.innerHTML = `
+            ${partHtml}
             <div class="card-photo-box">
               <div class="card-photo-inner">
-                <img src="./images/${step.img}" alt="" width="280" height="280" />
+                <img src="./images/${step.img}?v=${MEDIA_VER}" alt="" width="300" height="400" decoding="async" fetchpriority="high" />
                 ${step.time ? `<span class="photo-clock-tag">🕒 ${step.time}</span>` : ""}
                 <button type="button" class="photo-audio-btn" data-speak="${esc(step.q)}" aria-label="پخش سوال">${SPEAKER_SVG}</button>
               </div>
@@ -1365,7 +1497,7 @@
             <div class="qa-focus-wrap">
               <div class="question-line">${step.q}</div>
               ${!app.revealed ? `
-                <div class="wait-bar-wrap" id="skipWaitBox">
+                <div class="wait-bar-wrap" id="skipWaitBox" title="کلیک برای نمایش فوری پاسخ">
                   <div class="wait-caption" id="waitCaptionText">${faDigits(WAIT_SECONDS)} ثانیه تا نمایش پاسخ...</div>
                   <div class="wait-track"><div class="wait-fill" id="waitFillBar" style="width:0%"></div></div>
                 </div>
@@ -1513,6 +1645,7 @@
       for (let i = 0; i < ACTIVITIES.length; i++) {
         ordered.push(ACTIVITIES[(startIdx + i) % ACTIVITIES.length].img);
       }
+      BOOKS_DATA.r1.forEach(s => { if (s.img) ordered.push(s.img); });
       ordered.slice(0, 4).forEach(warmImage);
       let cursor = 4;
       function nextBatch() {

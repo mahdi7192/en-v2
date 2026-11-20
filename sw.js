@@ -1,4 +1,4 @@
-const CACHE_NAME = "en-v2-media-v2";
+const CACHE_NAME = "en-v2-media-v3";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
