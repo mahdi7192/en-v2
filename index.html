@@ -1183,7 +1183,7 @@
       subIdx: 0,
       revealed: false,
       showFa: false,
-      readingRate: 0.75,
+      readingRate: 0.9,
       intervalId: null,
       chainTimeoutId: null
     };
@@ -1523,7 +1523,7 @@
         const speedHtml = n.kind === "reading" ? `
           <div class="speed-bar" aria-label="سرعت پخش صدا">
             <span class="speed-label">سرعت صدا:</span>
-            ${[0.5, 0.75, 1].map(r => `<button type="button" class="speed-btn ${app.readingRate === r ? 'active' : ''}" data-rate="${r}">${r}x</button>`).join("")}
+            ${[0.8, 0.9, 1].map(r => `<button type="button" class="speed-btn ${app.readingRate === r ? 'active' : ''}" data-rate="${r}">${r}x</button>`).join("")}
           </div>
         ` : "";
         if (step.type === "text") {
