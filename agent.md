@@ -14,7 +14,7 @@ This repository hosts the **15-Minute Daily Conversational English** (`خودآ�
 | Path | Purpose |
 | :--- | :--- |
 | `index.html` | Entire application: UI, Duolingo-inspired blue theme, 40-activity dataset (`ACTIVITIES`), 8-unit curriculum (`SECTIONS`), storybooks (`BOOKS_DATA`), 5-second drill engine, direct-link mode, and background image preloader. |
-| `sw.js` | Service Worker (`CACHE_NAME = "en-v2-media-v1"`) providing `Cache-First` caching for `images/` and `audio/`, and `Network-First` for HTML navigation. |
+| `sw.js` | Cleanup-only Service Worker that clears any previously stored caches and unregisters itself (caching disabled). |
 | `images/` | 40 borderless portrait JPEG illustrations (`01_Get_up.jpg` … `40_Swim_in_the_pool.jpg`), max width `400px` (`~902 KB` total). |
 | `audio/` | Pre-synthesized neural AI MP3 files (`en-US-AvaNeural` via `edge-tts`) for all phrases, questions, answers, common phrases, and stories. |
 | `.gitignore` | Excludes `.DS_Store`, `old data/` (source `.pptx` files), and `Archive.zip`. |
@@ -55,8 +55,7 @@ This repository hosts the **15-Minute Daily Conversational English** (`خودآ�
   - `speak(text)` looks up `./audio/<slug>_<fnv1a32_hex>.mp3` and falls back to `window.speechSynthesis` (`speakFallbackTTS`) if a file is missing or offline-uncached.
   - **Important:** Whenever you add or modify any English string in `ACTIVITIES`, `UNIT_COMMON_GROUPS`, `BOOKS_DATA`, or `getUnitPairs`, generate the corresponding MP3 using the exact same `audioFileSlug(text)` hash (FNV-1a 32-bit + first 36 sanitized chars) with `edge-tts` (`en-US-AvaNeural`, `rate="-4%"`).
 - **Service Worker (`sw.js`):**
-  - Registered only when `window.location.protocol.startsWith("http")` so `file://` testing works without errors.
-  - If you overwrite existing images/audio in-place, increment `CACHE_NAME` in `sw.js` so clients refresh their cache.
+  - Caching is disabled. `index.html` unregisters any previously registered Service Workers and clears `caches` on load, and `sw.js` acts as a self-unregistering cleanup script for returning clients.
 
 ---
 
