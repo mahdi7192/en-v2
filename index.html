@@ -700,6 +700,48 @@
       font-weight: 800;
     }
 
+    .speed-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 197, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px 6px;
+      font-size: 0.78rem;
+      color: #bae6fd;
+    }
+
+    .speed-label {
+      padding: 0 6px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .speed-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      direction: ltr;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .speed-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .speed-btn.active {
+      background: var(--blue-500);
+      color: #ffffff;
+    }
+
     /* Layout Wrapper for Center Card + Side/Bottom Common Phrases */
     .stage-layout {
       width: min(96vw, 1020px);
@@ -899,30 +941,30 @@
           part: "بخش ۱ • سوال What",
           img: "r1_teach_english.jpg",
           time: "",
-          q: "What does he do in class?",
-          qFa: "او در کلاس چه کار می‌کند؟",
-          a: "He speaks to his students and teaches English.",
-          aFa: "او با دانش‌آموزانش صحبت می‌کند و انگلیسی تدریس می‌کند."
+          q: "What do you do in class?",
+          qFa: "در کلاس چه کار می‌کنی؟",
+          a: "I speak to my students and teach English.",
+          aFa: "با دانش‌آموزانم صحبت می‌کنم و انگلیسی تدریس می‌کنم."
         },
         {
           type: "qa",
           part: "بخش ۱ • سوال When",
           img: "05_Eat_breakfast.jpg",
           time: "6:30",
-          q: "When does he come back home and have breakfast?",
-          qFa: "او چه ساعتی به خانه برمی‌گردد و صبحانه می‌خورد؟",
-          a: "He comes back home and has breakfast at 6:30.",
-          aFa: "او ساعت ۶:۳۰ به خانه برمی‌گردد و صبحانه می‌خورد."
+          q: "When do you come back home and have breakfast?",
+          qFa: "چه ساعتی به خانه برمی‌گردی و صبحانه می‌خوری؟",
+          a: "I come back home and have breakfast at 6:30.",
+          aFa: "ساعت ۶:۳۰ به خانه برمی‌گردم و صبحانه می‌خورم."
         },
         {
           type: "qa",
           part: "بخش ۱ • سوال Where",
           img: "r1_teachers_room.jpg",
           time: "9:00",
-          q: "Where does he go at 9:00 to relax?",
-          qFa: "او ساعت ۹:۰۰ برای استراحت به کجا می‌رود؟",
-          a: "He goes to the teachers' room.",
-          aFa: "او به اتاق معلمان می‌رود."
+          q: "Where do you go at 9:00 to relax?",
+          qFa: "ساعت ۹:۰۰ برای استراحت به کجا می‌روی؟",
+          a: "I go to the teachers' room.",
+          aFa: "به اتاق معلمان می‌روم."
         },
         {
           type: "text",
@@ -936,30 +978,30 @@
           part: "بخش ۲ • سوال What",
           img: "r1_read_newspaper.jpg",
           time: "1:00 PM",
-          q: "What does he do at 1:00 in the afternoon?",
-          qFa: "او ساعت ۱:۰۰ بعدازظهر چه کار می‌کند؟",
-          a: "He watches television or reads some newspapers.",
-          aFa: "او تلویزیون تماشا می‌کند یا روزنامه می‌خواند."
+          q: "What do you do at 1:00 in the afternoon?",
+          qFa: "ساعت ۱:۰۰ بعدازظهر چه کار می‌کنی؟",
+          a: "I watch television or read some newspapers.",
+          aFa: "تلویزیون تماشا می‌کنم یا روزنامه می‌خوانم."
         },
         {
           type: "qa",
           part: "بخش ۲ • سوال When",
           img: "r1_family_lunch.jpg",
           time: "2:00 PM",
-          q: "When do they eat lunch?",
-          qFa: "آن‌ها چه ساعتی ناهار می‌خورند؟",
-          a: "They eat lunch at 2:00.",
-          aFa: "آن‌ها ساعت ۲:۰۰ ناهار می‌خورند."
+          q: "When do you eat lunch?",
+          qFa: "چه ساعتی ناهار می‌خورید؟",
+          a: "We eat lunch at 2:00.",
+          aFa: "ساعت ۲:۰۰ ناهار می‌خوریم."
         },
         {
           type: "qa",
           part: "بخش ۲ • سوال Where",
           img: "40_Swim_in_the_pool.jpg",
           time: "6:00 PM",
-          q: "Where does he go with his friend at 6:00?",
-          qFa: "او ساعت ۶:۰۰ با دوستش به کجا می‌رود؟",
-          a: "They go to the swimming pool.",
-          aFa: "آن‌ها به استخر می‌روند."
+          q: "Where do you go with your friend at 6:00?",
+          qFa: "ساعت ۶:۰۰ با دوستت به کجا می‌روی؟",
+          a: "We go to the swimming pool.",
+          aFa: "به استخر می‌رویم."
         },
         {
           type: "text",
@@ -973,30 +1015,30 @@
           part: "بخش ۳ • سوال What",
           img: "r1_play_children.jpg",
           time: "",
-          q: "What does he do after dinner?",
-          qFa: "او بعد از شام چه کار می‌کند؟",
-          a: "He plays with his children, and sometimes he reads a book.",
-          aFa: "او با فرزندانش بازی می‌کند و گاهی کتاب می‌خواند."
+          q: "What do you do after dinner?",
+          qFa: "بعد از شام چه کار می‌کنی؟",
+          a: "I play with my children, and sometimes I read a book.",
+          aFa: "با فرزندانم بازی می‌کنم و گاهی کتاب می‌خوانم."
         },
         {
           type: "qa",
           part: "بخش ۳ • سوال When",
           img: "15_Brush_my_teeth.jpg",
           time: "11:00 PM",
-          q: "When does he brush his teeth and go to bed?",
-          qFa: "او چه ساعتی مسواک می‌زند و به رختخواب می‌رود؟",
-          a: "He brushes his teeth and goes to bed at 11:00.",
-          aFa: "او ساعت ۱۱:۰۰ مسواک می‌زند و به رختخواب می‌رود."
+          q: "When do you brush your teeth and go to bed?",
+          qFa: "چه ساعتی مسواک می‌زنی و به رختخواب می‌روی؟",
+          a: "I brush my teeth and go to bed at 11:00.",
+          aFa: "ساعت ۱۱:۰۰ مسواک می‌زنم و به رختخواب می‌روم."
         },
         {
           type: "qa",
           part: "بخش ۳ • سوال Where",
           img: "r1_family_dinner.jpg",
           time: "10:00 PM",
-          q: "Where do they eat dinner at 10:00?",
-          qFa: "آن‌ها ساعت ۱۰:۰۰ کجا شام می‌خورند؟",
-          a: "They eat dinner in the kitchen.",
-          aFa: "آن‌ها در آشپزخانه شام می‌خورند."
+          q: "Where do you eat dinner at 10:00?",
+          qFa: "ساعت ۱۰:۰۰ کجا شام می‌خورید؟",
+          a: "We eat dinner in the kitchen.",
+          aFa: "در آشپزخانه شام می‌خوریم."
         }
       ],
       b1: [
@@ -1141,6 +1183,7 @@
       subIdx: 0,
       revealed: false,
       showFa: false,
+      readingRate: 0.75,
       intervalId: null,
       chainTimeoutId: null
     };
@@ -1158,6 +1201,10 @@
     }
 
     let currentAudio = null;
+
+    function getActiveRate() {
+      return app.node?.kind === "reading" ? app.readingRate : 1;
+    }
 
     function audioFileSlug(text) {
       let h = 2166136261;
@@ -1178,7 +1225,8 @@
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-US";
-      u.rate = 0.94;
+      const rate = getActiveRate();
+      u.rate = 0.94 * rate;
       const voices = window.speechSynthesis.getVoices();
       const preferred = voices.find(v => v.name.includes("Google US English"))
         || voices.find(v => v.lang === "en-US" && (v.name.includes("Natural") || v.name.includes("Premium") || v.name.includes("Enhanced") || v.name.includes("Ava")))
@@ -1194,7 +1242,7 @@
       u.onerror = doneOnce;
       window.speechSynthesis.speak(u);
       // Safety timeout in case speechSynthesis is blocked or stalls
-      setTimeout(doneOnce, Math.max(1800, text.length * 85));
+      setTimeout(doneOnce, Math.max(1800, (text.length * 85) / rate));
     }
 
     function stopAudio() {
@@ -1215,6 +1263,8 @@
       }
       stopAudio();
       const audio = new Audio(`./audio/${audioFileSlug(text)}?v=${MEDIA_VER}`);
+      audio.preservesPitch = true;
+      audio.playbackRate = getActiveRate();
       currentAudio = audio;
       let settled = false;
       const doneOnce = () => {
@@ -1470,6 +1520,12 @@
       } else {
         const step = BOOKS_DATA[n.id][app.idx];
         const partHtml = step.part ? `<div class="reading-badge">${step.part}</div>` : "";
+        const speedHtml = n.kind === "reading" ? `
+          <div class="speed-bar" aria-label="سرعت پخش صدا">
+            <span class="speed-label">سرعت صدا:</span>
+            ${[0.5, 0.75, 1].map(r => `<button type="button" class="speed-btn ${app.readingRate === r ? 'active' : ''}" data-rate="${r}">${r}x</button>`).join("")}
+          </div>
+        ` : "";
         if (step.type === "text") {
           stageEl.innerHTML = `
             ${partHtml}
@@ -1480,6 +1536,7 @@
               </div>
             </div>
             <div class="story-paragraph">${step.en}</div>
+            ${speedHtml}
             <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
             ${app.showFa ? `<div class="fa-meaning-box">${step.fa}</div>` : ""}
             ${navHtml}
@@ -1508,6 +1565,7 @@
                 </div>
               `}
             </div>
+            ${speedHtml}
             <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
             ${app.showFa ? `<div class="fa-meaning-box">${step.qFa}${app.revealed ? ` — <strong>${step.aFa}</strong>` : ""}</div>` : ""}
             ${navHtml}
@@ -1521,6 +1579,15 @@
     function bindStageEvents(total) {
       stageEl.querySelectorAll("[data-speak]").forEach(b => {
         b.onclick = () => speak(b.getAttribute("data-speak"));
+      });
+      stageEl.querySelectorAll("[data-rate]").forEach(b => {
+        b.onclick = () => {
+          app.readingRate = Number(b.getAttribute("data-rate"));
+          stageEl.querySelectorAll("[data-rate]").forEach(x => {
+            x.classList.toggle("active", Number(x.getAttribute("data-rate")) === app.readingRate);
+          });
+          if (currentAudio) currentAudio.playbackRate = app.readingRate;
+        };
       });
       stageEl.querySelectorAll("[data-sub]").forEach(dot => {
         dot.onclick = () => {
