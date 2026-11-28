@@ -284,6 +284,24 @@
       border-radius: 999px;
     }
 
+    .node-tag-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #bae6fd;
+      background: rgba(28, 176, 246, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      padding: 1px 9px;
+      border-radius: 999px;
+    }
+
+    .roadmap-speed-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
     .stone-caption {
       margin-top: 7px;
       text-align: center;
@@ -411,6 +429,16 @@
       justify-content: space-between;
       padding: 14px 22px 0;
       flex-shrink: 0;
+    }
+
+    .fs-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fs-title-wrap .node-tag-badge {
+      margin-top: 0;
     }
 
     .fs-title {
@@ -849,7 +877,10 @@
   <dialog id="lessonScreen" aria-labelledby="lessonScreenTitle">
     <div class="fs-progress-edge"><div class="fs-progress-fill" id="fsProgressFill" style="width:0%"></div></div>
     <div class="fs-topbar">
-      <h2 class="fs-title" id="lessonScreenTitle"></h2>
+      <div class="fs-title-wrap">
+        <h2 class="fs-title" id="lessonScreenTitle"></h2>
+        <span class="node-tag-badge" id="lessonScreenTag" hidden></span>
+      </div>
       <button type="button" class="fs-exit-btn" id="exitLessonBtn">✕ بازگشت به مسیر</button>
     </div>
     <div class="fs-stage" id="fsStage"></div>
@@ -901,23 +932,23 @@
       {
         optional: false,
         kicker: "مسیر اصلی مکالمه • ۴۰ فعالیت ثابت",
-        title: "تسلط پله‌پله بر حال ساده و استمراری (۸ درس)",
+        title: "تسلط پله‌پله بر حال ساده و استمراری (۹ درس)",
         desc: "روی هر درس کلیک کنید؛ هر درس شامل ۴۰ کارت متمرکز با مکث ۳ ثانیه‌ای پاسخ‌گویی است.",
         nodes: [
-          { id: "u1", kind: "vocab", unitNum: 1, icon: "⭐", shift: 0,  title: "درس ۱: فعالیت‌های روزمره", enSub: "Everyday Activities" },
-          { id: "u2", kind: "qa",    unitNum: 2, icon: "🕒", shift: -1, title: "درس ۲: چه ساعتی؟",       enSub: "What do you do at...?" },
-          { id: "u3", kind: "qa",    unitNum: 3, icon: "🗓️", shift: -2, title: "درس ۳: هر روز؟ چه زمانی؟", enSub: "Do you...? / When...?" },
+          { id: "u1", kind: "vocab",   unitNum: 1, icon: "⭐", shift: 0,  title: "درس ۱: فعالیت‌های روزمره", enSub: "Everyday Activities" },
+          { id: "u2", kind: "qa",      unitNum: 2, icon: "🕒", shift: -1, title: "درس ۲: چه ساعتی؟",       enSub: "What do you do at...?" },
+          { id: "u3", kind: "qa",      unitNum: 3, icon: "🗓️", shift: -2, title: "درس ۳: هر روز؟ چه زمانی؟", enSub: "Do you...? / When...?" },
           { id: "u4", kind: "qa",      unitNum: 4, icon: "📍", shift: -1, title: "درس ۴: کجا انجام می‌دهی؟", enSub: "Where do you...?" },
-          { id: "r1", kind: "reading",             icon: "📖", shift: 0,  title: "ریدینگ ۱: یک روز معمولی", enSub: "A Typical Day • What / When / Where" },
-          { id: "u5", kind: "qa",      unitNum: 5, icon: "⚡", shift: 0,  title: "درس ۵: چطور انجام می‌دهی؟", enSub: "How do you...?" },
-          { id: "u6", kind: "qa",      unitNum: 6, icon: "💡", shift: 1,  title: "درس ۶: چرا انجام می‌دهی؟", enSub: "Why do you...?" },
-          { id: "u7", kind: "qa",      unitNum: 7, icon: "🎬", shift: 2,  title: "درس ۷: الان چه کار می‌کند؟", enSub: "What is he doing now?" },
-          { id: "u8", kind: "qa",      unitNum: 8, icon: "🏆", shift: 0,  title: "درس ۸: الان یا هر روز؟",   enSub: "Are you ...ing? / Do you...?" }
+          { id: "r1", kind: "reading",             icon: "📖", shift: 0,  tag: "ریدینگ", title: "درس ۵: یک روز معمولی", enSub: "A Typical Day • What / When / Where" },
+          { id: "u6", kind: "qa",      unitNum: 5, icon: "⚡", shift: 0,  title: "درس ۶: چطور انجام می‌دهی؟", enSub: "How do you...?" },
+          { id: "u7", kind: "qa",      unitNum: 6, icon: "💡", shift: 1,  title: "درس ۷: چرا انجام می‌دهی؟", enSub: "Why do you...?" },
+          { id: "u8", kind: "qa",      unitNum: 7, icon: "🎬", shift: 2,  title: "درس ۸: الان چه کار می‌کند؟", enSub: "What is he doing now?" },
+          { id: "u9", kind: "qa",      unitNum: 8, icon: "🏆", shift: 0,  title: "درس ۹: الان یا هر روز؟",   enSub: "Are you ...ing? / Do you...?" }
         ]
       },
       {
         optional: true,
-        kicker: "بخش تکمیلی • پس از اتمام ۸ درس",
+        kicker: "بخش تکمیلی • پس از اتمام ۹ درس",
         title: "ریدینگ کوتاه و کتاب‌داستان ساده",
         desc: "تثبیت همان ساختارهای حال ساده و استمراری در قالب متن و داستان همراه با سوال و جواب",
         nodes: [
@@ -1173,6 +1204,16 @@
     const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
 
     const isNodeLocked = n => n.kind === "book" || (n.unitNum && n.unitNum > 5);
+    const RATE_OPTIONS = [0.8, 0.9, 1];
+    const RATE_STORAGE_KEY = "en_v2_playback_rate";
+
+    function loadSavedRate() {
+      try {
+        const val = Number(localStorage.getItem(RATE_STORAGE_KEY));
+        if (RATE_OPTIONS.includes(val)) return val;
+      } catch {}
+      return 0.9;
+    }
 
     const app = {
       node: null,
@@ -1183,7 +1224,7 @@
       subIdx: 0,
       revealed: false,
       showFa: false,
-      readingRate: 0.9,
+      playbackRate: loadSavedRate(),
       intervalId: null,
       chainTimeoutId: null
     };
@@ -1203,7 +1244,32 @@
     let currentAudio = null;
 
     function getActiveRate() {
-      return app.node?.kind === "reading" ? app.readingRate : 1;
+      return app.playbackRate;
+    }
+
+    function buildSpeedBarHtml() {
+      return `
+        <div class="speed-bar" aria-label="سرعت پخش صدا">
+          <span class="speed-label">سرعت صدا:</span>
+          ${RATE_OPTIONS.map(r => `<button type="button" class="speed-btn ${app.playbackRate === r ? 'active' : ''}" data-rate="${r}">${r}x</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function setGlobalPlaybackRate(rate) {
+      if (!RATE_OPTIONS.includes(rate)) return;
+      app.playbackRate = rate;
+      try { localStorage.setItem(RATE_STORAGE_KEY, String(rate)); } catch {}
+      document.querySelectorAll("[data-rate]").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-rate")) === rate);
+      });
+      if (currentAudio) currentAudio.playbackRate = rate;
+    }
+
+    function bindSpeedButtons(rootEl) {
+      rootEl.querySelectorAll("[data-rate]").forEach(b => {
+        b.onclick = () => setGlobalPlaybackRate(Number(b.getAttribute("data-rate")));
+      });
     }
 
     function audioFileSlug(text) {
@@ -1287,7 +1353,9 @@
     }
 
     function renderRoadmap() {
-      roadmapRoot.innerHTML = SECTIONS.map(sec => `
+      roadmapRoot.innerHTML = `
+        <div class="roadmap-speed-wrap">${buildSpeedBarHtml()}</div>
+      ` + SECTIONS.map(sec => `
         <section>
           <div class="unit-banner ${sec.optional ? 'optional-banner' : ''}">
             <div class="unit-banner-kicker">${sec.kicker}</div>
@@ -1307,6 +1375,7 @@
                   <div class="stone-caption ${locked ? 'is-locked' : ''}">
                     <strong>${n.title}</strong>
                     <span class="en" dir="ltr">${n.enSub}</span>
+                    ${n.tag ? `<span class="node-tag-badge">${n.tag}</span>` : ""}
                     ${locked ? `<span class="lock-badge">به زودی</span>` : ""}
                   </div>
                   ${i < sec.nodes.length - 1 ? `<div class="stone-trail" aria-hidden="true"></div>` : ""}
@@ -1317,6 +1386,7 @@
         </section>
       `).join("");
 
+      bindSpeedButtons(roadmapRoot);
       roadmapRoot.querySelectorAll("[data-open]").forEach(btn => {
         btn.onclick = () => {
           const found = ALL_NODES.find(x => x.id === btn.dataset.open);
@@ -1341,6 +1411,16 @@
         app.pushedHistory = true;
       }
       document.getElementById("lessonScreenTitle").textContent = node.title;
+      const tagEl = document.getElementById("lessonScreenTag");
+      if (tagEl) {
+        if (node.tag) {
+          tagEl.textContent = node.tag;
+          tagEl.hidden = false;
+        } else {
+          tagEl.textContent = "";
+          tagEl.hidden = true;
+        }
+      }
       document.getElementById("exitLessonBtn").style.display = isDirect ? "none" : "";
       if (!screenEl.open) screenEl.showModal();
       syncCard(true);
@@ -1439,6 +1519,8 @@
         </div>
       `;
 
+      const speedHtml = buildSpeedBarHtml();
+
       if (n.kind === "vocab") {
         const item = ACTIVITIES[app.idx];
         stageEl.innerHTML = `
@@ -1449,6 +1531,7 @@
             </div>
           </div>
           <div class="vocab-word">${item.base}</div>
+          ${speedHtml}
           <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
           ${app.showFa ? `<div class="fa-meaning-box">${item.fa}</div>` : ""}
           ${navHtml}
@@ -1510,6 +1593,7 @@
                 `}
               </div>
 
+              ${speedHtml}
               <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
               ${app.showFa ? `<div class="fa-meaning-box">${cur.qFa}${app.revealed ? ` — <strong>${cur.aFa}</strong>` : ""}</div>` : ""}
               ${navHtml}
@@ -1520,12 +1604,6 @@
       } else {
         const step = BOOKS_DATA[n.id][app.idx];
         const partHtml = step.part ? `<div class="reading-badge">${step.part}</div>` : "";
-        const speedHtml = n.kind === "reading" ? `
-          <div class="speed-bar" aria-label="سرعت پخش صدا">
-            <span class="speed-label">سرعت صدا:</span>
-            ${[0.8, 0.9, 1].map(r => `<button type="button" class="speed-btn ${app.readingRate === r ? 'active' : ''}" data-rate="${r}">${r}x</button>`).join("")}
-          </div>
-        ` : "";
         if (step.type === "text") {
           stageEl.innerHTML = `
             ${partHtml}
@@ -1580,15 +1658,7 @@
       stageEl.querySelectorAll("[data-speak]").forEach(b => {
         b.onclick = () => speak(b.getAttribute("data-speak"));
       });
-      stageEl.querySelectorAll("[data-rate]").forEach(b => {
-        b.onclick = () => {
-          app.readingRate = Number(b.getAttribute("data-rate"));
-          stageEl.querySelectorAll("[data-rate]").forEach(x => {
-            x.classList.toggle("active", Number(x.getAttribute("data-rate")) === app.readingRate);
-          });
-          if (currentAudio) currentAudio.playbackRate = app.readingRate;
-        };
-      });
+      bindSpeedButtons(stageEl);
       stageEl.querySelectorAll("[data-sub]").forEach(dot => {
         dot.onclick = () => {
           app.subIdx = Number(dot.getAttribute("data-sub"));
