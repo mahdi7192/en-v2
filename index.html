@@ -932,23 +932,24 @@
       {
         optional: false,
         kicker: "مسیر اصلی مکالمه • ۴۰ فعالیت ثابت",
-        title: "تسلط پله‌پله بر حال ساده و استمراری (۹ درس)",
+        title: "تسلط پله‌پله بر حال ساده و استمراری (۱۰ درس)",
         desc: "روی هر درس کلیک کنید؛ هر درس شامل ۴۰ کارت متمرکز با مکث ۳ ثانیه‌ای پاسخ‌گویی است.",
         nodes: [
-          { id: "u1", kind: "vocab",   unitNum: 1, icon: "⭐", shift: 0,  title: "درس ۱: فعالیت‌های روزمره", enSub: "Everyday Activities" },
-          { id: "u2", kind: "qa",      unitNum: 2, icon: "🕒", shift: -1, title: "درس ۲: چه ساعتی؟",       enSub: "What do you do at...?" },
-          { id: "u3", kind: "qa",      unitNum: 3, icon: "🗓️", shift: -2, title: "درس ۳: هر روز؟ چه زمانی؟", enSub: "Do you...? / When...?" },
-          { id: "u4", kind: "qa",      unitNum: 4, icon: "📍", shift: -1, title: "درس ۴: کجا انجام می‌دهی؟", enSub: "Where do you...?" },
-          { id: "r1", kind: "reading",             icon: "📖", shift: 0,  tag: "ریدینگ", title: "درس ۵: یک روز معمولی", enSub: "A Typical Day • What / When / Where" },
-          { id: "u6", kind: "qa",      unitNum: 5, icon: "⚡", shift: 0,  title: "درس ۶: چطور انجام می‌دهی؟", enSub: "How do you...?" },
-          { id: "u7", kind: "qa",      unitNum: 6, icon: "💡", shift: 1,  title: "درس ۷: چرا انجام می‌دهی؟", enSub: "Why do you...?" },
-          { id: "u8", kind: "qa",      unitNum: 7, icon: "🎬", shift: 2,  title: "درس ۸: الان چه کار می‌کند؟", enSub: "What is he doing now?" },
-          { id: "u9", kind: "qa",      unitNum: 8, icon: "🏆", shift: 0,  title: "درس ۹: الان یا هر روز؟",   enSub: "Are you ...ing? / Do you...?" }
+          { id: "u1",  kind: "vocab",   unitNum: 1, icon: "⭐", shift: 0,  title: "درس ۱: فعالیت‌های روزمره", enSub: "Everyday Activities" },
+          { id: "u2",  kind: "qa",      unitNum: 2, icon: "🕒", shift: -1, title: "درس ۲: چه ساعتی؟",       enSub: "What do you do at...?" },
+          { id: "u3",  kind: "qa",      unitNum: 3, icon: "🗓️", shift: -2, title: "درس ۳: هر روز؟ چه زمانی؟", enSub: "Do you...? / When...?" },
+          { id: "u4",  kind: "qa",      unitNum: 4, icon: "📍", shift: -1, title: "درس ۴: کجا انجام می‌دهی؟", enSub: "Where do you...?" },
+          { id: "r1",  kind: "reading",             icon: "📖", shift: 0,  tag: "ریدینگ", title: "درس ۵: یک روز معمولی", enSub: "A Typical Day • What / When / Where" },
+          { id: "u6",  kind: "qa",      unitNum: 5, icon: "⚡", shift: 0,  title: "درس ۶: چطور انجام می‌دهی؟", enSub: "How do you...?" },
+          { id: "u7",  kind: "qa",      unitNum: 6, icon: "💡", shift: 1,  title: "درس ۷: چرا انجام می‌دهی؟", enSub: "Why do you...?" },
+          { id: "r2",  kind: "reading",             icon: "📖", shift: 0,  tag: "ریدینگ", title: "درس ۸: اردوی مدرسه ما", enSub: "Our School Trip • How / Why" },
+          { id: "u9",  kind: "qa",      unitNum: 7, icon: "🎬", shift: 2,  title: "درس ۹: الان چه کار می‌کند؟", enSub: "What is he doing now?" },
+          { id: "u10", kind: "qa",      unitNum: 8, icon: "🏆", shift: 0,  title: "درس ۱۰: الان یا هر روز؟",   enSub: "Are you ...ing? / Do you...?" }
         ]
       },
       {
         optional: true,
-        kicker: "بخش تکمیلی • پس از اتمام ۹ درس",
+        kicker: "بخش تکمیلی • پس از اتمام ۱۰ درس",
         title: "ریدینگ کوتاه و کتاب‌داستان ساده",
         desc: "تثبیت همان ساختارهای حال ساده و استمراری در قالب متن و داستان همراه با سوال و جواب",
         nodes: [
@@ -1070,6 +1071,119 @@
           qFa: "ساعت ۱۰:۰۰ کجا شام می‌خورید؟",
           a: "We eat dinner in the kitchen.",
           aFa: "در آشپزخانه شام می‌خوریم."
+        }
+      ],
+      r2: [
+        {
+          type: "text",
+          part: "بخش ۱ از ۳ • شروع سفر و حرکت",
+          img: "r2_school_bus.jpg",
+          en: "Every year, our school has a trip in spring in April. We go to a nice place near the mountains with a river and trees. The place is two hours from our city, so we leave early. All students are happy. We travel by bus and meet at school at seven. I wake up early and eat breakfast very fast. Then, I get dressed and go to school happily. I usually sit next to my friend because we want to speak together.",
+          fa: "هر سال مدرسه‌مان در بهار و در ماه آوریل اردو دارد. به جای قشنگی نزدیک کوه‌ها با رودخانه و درخت‌ها می‌رویم. این مکان دو ساعت با شهر ما فاصله دارد، بنابراین زود حرکت می‌کنیم. همه دانش‌آموزان خوشحال هستند. با اتوبوس سفر می‌کنیم و ساعت ۷ در مدرسه همدیگر را می‌بینیم. من زود بیدار می‌شوم و خیلی سریع صبحانه می‌خورم. سپس لباس می‌پوشم و با خوشحالی به مدرسه می‌روم. معمولاً کنار دوستم می‌نشینم چون می‌خواهیم با هم صحبت کنیم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۱ • سوال Where",
+          img: "r2_mountain_valley.jpg",
+          time: "",
+          q: "Where do you go for your school trip?",
+          qFa: "برای اردوی مدرسه به کجا می‌روید؟",
+          a: "We go to a nice place near the mountains.",
+          aFa: "به جای قشنگی نزدیک کوه‌ها می‌رویم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۱ • سوال How",
+          img: "05_Eat_breakfast.jpg",
+          time: "",
+          q: "How do you eat breakfast?",
+          qFa: "چطور صبحانه می‌خوری؟",
+          a: "I eat breakfast very fast.",
+          aFa: "خیلی سریع صبحانه می‌خورم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۱ • سوال Why",
+          img: "r2_bus_friends.jpg",
+          time: "",
+          q: "Why do you usually sit next to your friend?",
+          qFa: "چرا معمولاً کنار دوستت می‌نشینی؟",
+          a: "I usually sit next to my friend because we want to speak together.",
+          aFa: "معمولاً کنار دوستم می‌نشینم چون می‌خواهیم با هم صحبت کنیم."
+        },
+        {
+          type: "text",
+          part: "بخش ۲ از ۳ • اردوگاه، رودخانه و ناهار",
+          img: "r2_setup_tent.jpg",
+          en: "When we arrive, we walk to the camp and see our tents. I help my friend carefully set up our tent. After that, we go to the river because we want to swim. Some students swim noisily, and we all laugh together. For lunch, we usually make a fire and cook rice and vegetables. We eat happily and talk together. The food tastes good because we cook it outside. We also make tea and share it with everyone.",
+          fa: "وقتی می‌رسیم، پیاده به اردوگاه می‌رویم و چادرهایمان را می‌بینیم. من با دقت به دوستم کمک می‌کنم چادرمان را برپا کنیم. بعد از آن به رودخانه می‌رویم چون می‌خواهیم شنا کنیم. بعضی دانش‌آموزان با سر و صدا شنا می‌کنند و همه با هم می‌خندیم. برای ناهار معمولاً آتش روشن می‌کنیم و برنج و سبزیجات می‌پزیم. با خوشحالی غذا می‌خوریم و با هم صحبت می‌کنیم. غذا خوشمزه است چون آن را در فضای باز می‌پزیم. همچنین چای دم می‌کنیم و با همه شریک می‌شویم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۲ • سوال How",
+          img: "r2_setup_tent.jpg",
+          time: "",
+          q: "How do you help your friend set up your tent?",
+          qFa: "چطور به دوستت در برپا کردن چادر کمک می‌کنی؟",
+          a: "I help my friend carefully set up our tent.",
+          aFa: "با دقت به دوستم در برپا کردن چادرمان کمک می‌کنم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۲ • سوال Why",
+          img: "r2_river_swim.jpg",
+          time: "",
+          q: "Why do you go to the river?",
+          qFa: "چرا به رودخانه می‌روید؟",
+          a: "We go to the river because we want to swim.",
+          aFa: "به رودخانه می‌رویم چون می‌خواهیم شنا کنیم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۲ • سوال What",
+          img: "r2_camp_lunch.jpg",
+          time: "",
+          q: "What do you cook for lunch?",
+          qFa: "برای ناهار چه چیزی می‌پزید؟",
+          a: "We make a fire and cook rice and vegetables.",
+          aFa: "آتش روشن می‌کنیم و برنج و سبزیجات می‌پزیم."
+        },
+        {
+          type: "text",
+          part: "بخش ۳ از ۳ • کوهستان، شب و بازگشت",
+          img: "r2_mountain_walk.jpg",
+          en: "In the afternoon, we walk in the mountains and see beautiful views. I think nature is important, so we must take care of it. At night, students sit by the fire and sing songs loudly. Sometimes I call my mother and speak to her. The next morning, we clean the camp and go home by bus. We feel tired, but very happy. On the way home, we speak and laugh, but some students sleep. At 7:00, we arrive at school and go home.",
+          fa: "بعدازظهر در کوهستان پیاده‌روی می‌کنیم و مناظر زیبایی می‌بینیم. به نظرم طبیعت مهم است، بنابراین باید از آن مراقبت کنیم. شب، دانش‌آموزان کنار آتش می‌نشینند و با صدای بلند آواز می‌خوانند. گاهی به مادرم زنگ می‌زنم و با او صحبت می‌کنم. صبح روز بعد، اردوگاه را تمیز می‌کنیم و با اتوبوس به خانه برمی‌گردیم. احساس خستگی می‌کنیم، اما خیلی خوشحالیم. در راه خانه صحبت می‌کنیم و می‌خندیم، اما بعضی دانش‌آموزان می‌خوابند. ساعت ۷:۰۰ به مدرسه می‌رسیم و به خانه می‌رویم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۳ • سوال What",
+          img: "r2_mountain_walk.jpg",
+          time: "",
+          q: "What do you do in the afternoon?",
+          qFa: "بعدازظهر چه کار می‌کنید؟",
+          a: "We walk in the mountains and see beautiful views.",
+          aFa: "در کوهستان پیاده‌روی می‌کنیم و مناظر زیبایی می‌بینیم."
+        },
+        {
+          type: "qa",
+          part: "بخش ۳ • سوال How",
+          img: "r2_campfire_night.jpg",
+          time: "",
+          q: "How do students sing songs at night?",
+          qFa: "دانش‌آموزان شب چطور آواز می‌خوانند؟",
+          a: "They sing songs loudly.",
+          aFa: "آن‌ها با صدای بلند آواز می‌خوانند."
+        },
+        {
+          type: "qa",
+          part: "بخش ۳ • سوال When",
+          img: "r2_school_bus.jpg",
+          time: "7:00",
+          q: "When do you arrive at school and go home?",
+          qFa: "چه ساعتی به مدرسه می‌رسید و به خانه می‌روید؟",
+          a: "We arrive at school and go home at 7:00.",
+          aFa: "ساعت ۷:۰۰ به مدرسه می‌رسیم و به خانه می‌رویم."
         }
       ],
       b1: [
@@ -1200,7 +1314,7 @@
 
     const ALL_NODES = SECTIONS.flatMap(s => s.nodes);
     const WAIT_SECONDS = 3;
-    const MEDIA_VER = "20261120-1";
+    const MEDIA_VER = "20261209-1";
     const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
 
     const isNodeLocked = n => n.kind === "book" || (n.unitNum && n.unitNum > 6);
@@ -1783,6 +1897,7 @@
         ordered.push(ACTIVITIES[(startIdx + i) % ACTIVITIES.length].img);
       }
       BOOKS_DATA.r1.forEach(s => { if (s.img) ordered.push(s.img); });
+      BOOKS_DATA.r2.forEach(s => { if (s.img) ordered.push(s.img); });
       ordered.slice(0, 4).forEach(warmImage);
       let cursor = 4;
       function nextBatch() {
