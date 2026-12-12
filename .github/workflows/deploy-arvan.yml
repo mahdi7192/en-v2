@@ -1,0 +1,81 @@
+name: Deploy to ArvanCloud Object Storage
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "sw.js"
+      - "audio/**"
+      - "images/**"
+      - ".github/workflows/deploy-arvan.yml"
+  workflow_dispatch:
+    inputs:
+      force_sync_media:
+        description: "Force re-upload all audio and image files (ignore size-only check)"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: deploy-arvan-en-razavi
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      ARVAN_ENDPOINT: https://s3.ir-central1.arvanstorage.ir
+      ARVAN_BUCKET: en-razavi
+      AWS_DEFAULT_REGION: ir-central1
+      AWS_ACCESS_KEY_ID: ${{ secrets.ARVAN_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.ARVAN_SECRET_ACCESS_KEY }}
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+
+    steps:
+      - name: Verify ArvanCloud secrets
+        run: |
+          if [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::error::Missing ARVAN_ACCESS_KEY_ID or ARVAN_SECRET_ACCESS_KEY repository secrets."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure S3 path-style addressing for ArvanCloud
+        run: |
+          aws configure set default.s3.addressing_style path
+
+      - name: Sync audio and images to ArvanCloud
+        run: |
+          SYNC_FLAGS="--acl public-read --delete --only-show-errors"
+          if [ "${{ inputs.force_sync_media }}" != "true" ]; then
+            SYNC_FLAGS="$SYNC_FLAGS --size-only"
+          fi
+
+          aws s3 sync ./audio "s3://${ARVAN_BUCKET}/audio" \
+            --endpoint-url "${ARVAN_ENDPOINT}" \
+            --cache-control "public, max-age=31536000, immutable" \
+            $SYNC_FLAGS
+
+          aws s3 sync ./images "s3://${ARVAN_BUCKET}/images" \
+            --endpoint-url "${ARVAN_ENDPOINT}" \
+            --cache-control "public, max-age=31536000, immutable" \
+            $SYNC_FLAGS
+
+      - name: Upload sw.js and index.html (no-cache)
+        run: |
+          aws s3 cp ./sw.js "s3://${ARVAN_BUCKET}/sw.js" \
+            --endpoint-url "${ARVAN_ENDPOINT}" \
+            --acl public-read \
+            --content-type "application/javascript; charset=utf-8" \
+            --cache-control "no-cache, no-store, must-revalidate"
+
+          aws s3 cp ./index.html "s3://${ARVAN_BUCKET}/index.html" \
+            --endpoint-url "${ARVAN_ENDPOINT}" \
+            --acl public-read \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache, no-store, must-revalidate"
