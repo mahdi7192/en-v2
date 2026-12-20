@@ -882,7 +882,7 @@
       direction: rtl;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       pointer-events: none;
-      transform: translate(-50%, -100%);
+      transform: translate(-50%, 0);
       white-space: nowrap;
       opacity: 0;
       transition: opacity 0.14s ease;
@@ -894,10 +894,10 @@
       content: "";
       position: absolute;
       left: 50%;
-      top: 100%;
+      bottom: 100%;
       transform: translateX(-50%);
       border: 6px solid transparent;
-      border-top-color: #38bdf8;
+      border-bottom-color: #38bdf8;
     }
 
     @media (max-width: 920px) {
@@ -1464,7 +1464,7 @@
       wordTooltipEl.textContent = mean;
       const rect = el.getBoundingClientRect();
       const left = Math.max(60, Math.min(window.innerWidth - 60, rect.left + rect.width / 2));
-      const top = Math.max(48, rect.top - 8);
+      const top = Math.min(window.innerHeight - 52, rect.bottom + 8);
       wordTooltipEl.style.left = `${left}px`;
       wordTooltipEl.style.top = `${top}px`;
       wordTooltipEl.classList.add("visible");
