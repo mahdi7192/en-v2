@@ -1485,6 +1485,7 @@
       wordTooltipEl.style.left = `${left}px`;
       wordTooltipEl.style.top = `${top}px`;
       wordTooltipEl.classList.add("visible");
+      speak(el.textContent.trim());
     }
     document.addEventListener("click", e => {
       const wEl = e.target.closest(".w-tap");
