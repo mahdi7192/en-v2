@@ -854,6 +854,52 @@
       color: #bae6fd;
     }
 
+    .w-tap {
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 0 2px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .w-tap:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+    .w-tap.is-active {
+      background: rgba(28, 176, 246, 0.42);
+      color: #ffffff;
+    }
+
+    .word-tooltip {
+      position: fixed;
+      z-index: 99999;
+      background: #0f294a;
+      color: #ffffff;
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-family: var(--font-fa);
+      font-size: 0.92rem;
+      font-weight: 700;
+      direction: rtl;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      transform: translate(-50%, -100%);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+    .word-tooltip.visible {
+      opacity: 1;
+    }
+    .word-tooltip::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #38bdf8;
+    }
+
     @media (max-width: 920px) {
       .fs-stage { justify-content: flex-start; padding-top: 12px; }
       .stage-layout { flex-direction: column; gap: 18px; }
@@ -1319,6 +1365,120 @@
     const MEDIA_VER = "20261209-1";
     const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
 
+    const WORD_DICT = {
+      a: "یک", ablution: "وضو", about: "درباره", activities: "فعالیت‌ها", adverbs: "قیدها",
+      after: "بعد از", afternoon: "بعدازظهر", air: "هوا", an: "یک", and: "و",
+      answer: "پاسخ دادن", answering: "در حال پاسخ دادن", are: "هستید / هستند", ask: "پرسیدن",
+      at: "در / ساعت", back: "عقب / برگشت", bathroom: "حمام", be: "بودن", because: "چون / زیرا",
+      bed: "تخت / رختخواب", bicycle: "دوچرخه", big: "بزرگ", book: "کتاب", bread: "نان",
+      breakfast: "صبحانه", brush: "مسواک زدن", brushing: "در حال مسواک زدن", buy: "خریدن",
+      buying: "در حال خریدن", call: "تماس گرفتن", calling: "در حال تماس گرفتن", car: "ماشین",
+      carefully: "با دقت", children: "بچه‌ها", city: "شهر", class: "کلاس", clean: "تمیز / تمیز کردن",
+      cleaning: "در حال تمیز کردن", clock: "ساعت", come: "آمدن", common: "رایج", cook: "پختن",
+      cooking: "در حال آشپزی", day: "روز", dinner: "شام", dirty: "کثیف", do: "انجام دادن",
+      doing: "در حال انجام دادن", "don't": "نمی‌...", door: "در", dressed: "لباس پوشیده",
+      drink: "نوشیدن", drinking: "در حال نوشیدن", drive: "رانندگی کردن", driving: "در حال رانندگی",
+      earn: "کسب کردن", easily: "به راحتی", eat: "خوردن", eating: "در حال خوردن",
+      english: "انگلیسی", every: "هر", everyday: "روزمره", exam: "امتحان",
+      exercise: "ورزش کردن", exercising: "در حال ورزش", face: "صورت", family: "خانواده",
+      fast: "سریع", father: "پدر", feel: "احساس کردن", finish: "تمام کردن", fluently: "روان",
+      food: "غذا", for: "برای", fresh: "تازه", friend: "دوست", friends: "دوستان", fruit: "میوه",
+      fun: "سرگرمی / شاد", get: "گرفتن / شدن", getting: "در حال گرفتن / شدن", go: "رفتن",
+      god: "خدا", going: "در حال رفتن", grandpa: "پدربزرگ", happily: "با خوشحالی", happy: "خوشحال",
+      hard: "سخت / جدی", have: "داشتن", he: "او (مرد)", healthy: "سالم", help: "کمک کردن",
+      helping: "در حال کمک کردن", him: "او را", his: "او / مال او", home: "خانه", hot: "گرم / داغ",
+      hour: "ساعت", house: "خانه", how: "چطور", hungry: "گرسنه", i: "من", if: "اگر",
+      imam: "امام", in: "در", is: "است", it: "آن", keep: "نگه داشتن", kitchen: "آشپزخانه",
+      knocking: "در زدن", learn: "یاد گرفتن", learning: "در حال یادگیری", letter: "نامه",
+      life: "زندگی", like: "دوست داشتن", listen: "گوش دادن", listening: "در حال گوش دادن",
+      look: "نگاه کردن", love: "عاشق بودن / دوست داشتن", lunch: "ناهار", make: "ساختن / درست کردن",
+      making: "در حال درست کردن", market: "بازار", me: "من / به من", meet: "ملاقات کردن",
+      meeting: "در حال ملاقات", messy: "به‌هم‌ریخته", minute: "دقیقه", money: "پول", morning: "صبح",
+      music: "موسیقی", my: "مال من", nap: "چرت / استراحت کوتاه", need: "نیاز داشتن",
+      neighborhood: "محله", new: "جدید", news: "خبر", newspapers: "روزنامه‌ها", next: "بعدی",
+      nicer: "قشنگ‌تر / بهتر", no: "نه", now: "الان", office: "دفتر کار", open: "باز کردن",
+      opening: "در حال باز کردن", or: "یا", our: "مال ما", out: "بیرون", paint: "نقاشی کردن",
+      painting: "در حال نقاشی", park: "پارک", pass: "قبول شدن", perform: "انجام دادن",
+      performing: "در حال انجام دادن", phone: "تلفن", pilgrimage: "زیارت", places: "مکان‌ها",
+      plan: "برنامه", play: "بازی کردن", politely: "مؤدبانه", pool: "استخر",
+      practice: "تمرین کردن", practicing: "در حال تمرین", pray: "نماز خواندن / دعا کردن",
+      praying: "در حال نماز خواندن", quickly: "سریع", quietly: "به آرامی", read: "خواندن",
+      reading: "در حال خواندن", reasons: "دلایل", relax: "استراحت کردن", respectfully: "با احترام",
+      return: "برگشتن", reza: "رضا", ride: "راندن / سوار شدن", riding: "در حال راندن",
+      room: "اتاق", school: "مدرسه", see: "دیدن", share: "به اشتراک گذاشتن", shopping: "خرید",
+      short: "کوتاه", shower: "دوش", shrine: "حرم", simple: "ساده", sleep: "خوابیدن",
+      sleeping: "در حال خوابیدن", slice: "برش", slowly: "آهسته", so: "بنابراین / خیلی",
+      some: "مقداری / چند", someone: "کسی", something: "چیزی", sometimes: "گاهی اوقات",
+      speak: "صحبت کردن", speaking: "در حال صحبت", stay: "ماندن", storybook: "کتاب داستان",
+      students: "دانش‌آموزان", study: "مطالعه کردن", studying: "در حال مطالعه", swim: "شنا کردن",
+      swimming: "در حال شنا", take: "گرفتن / بردن", taking: "در حال گرفتن", tea: "چای",
+      teach: "آموزش دادن", teacher: "معلم", teachers: "معلم‌ها", teeth: "دندان‌ها",
+      television: "تلویزیون", tell: "گفتن", thank: "تشکر کردن", that: "آن / که", the: "آن (حرف تعریف)",
+      them: "آن‌ها را", then: "سپس / بعد", think: "فکر کردن", thinking: "در حال فکر کردن",
+      thirsty: "تشنه", tired: "خسته", to: "به / تا", trip: "سفر / اردو", tv: "تلویزیون",
+      typical: "معمولی", up: "بالا", usually: "معمولاً", vacuum: "جاروبرقی کشیدن",
+      vacuuming: "در حال جاروبرقی", visit: "سر زدن / دیدن", visiting: "در حال دیدار",
+      want: "خواستن", wash: "شستن", washing: "در حال شستن", watch: "تماشا کردن",
+      watching: "در حال تماشا", we: "ما", well: "خوب / به خوبی", what: "چه / چه چیزی",
+      when: "چه زمانی / کی", where: "کجا", with: "با", work: "کار کردن", working: "در حال کار",
+      write: "نوشتن", writing: "در حال نوشتن", yes: "بله", you: "تو / شما", your: "مال تو / شما",
+      am: "هستم", not: "نیست / نه"
+    };
+
+    function linkWords(text) {
+      if (!text) return "";
+      return String(text).replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, word => {
+        const key = word.toLowerCase();
+        const mean = WORD_DICT[key];
+        if (!mean) return word;
+        return `<span class="w-tap" data-w="${key}">${word}</span>`;
+      });
+    }
+
+    let wordTooltipEl = null;
+    let activeWordEl = null;
+    function hideWordTooltip() {
+      if (wordTooltipEl) wordTooltipEl.classList.remove("visible");
+      if (activeWordEl) {
+        activeWordEl.classList.remove("is-active");
+        activeWordEl = null;
+      }
+    }
+    function showWordTooltip(el) {
+      const key = el.dataset.w;
+      const mean = WORD_DICT[key];
+      if (!mean) return;
+      if (activeWordEl === el && wordTooltipEl?.classList.contains("visible")) {
+        hideWordTooltip();
+        return;
+      }
+      if (activeWordEl) activeWordEl.classList.remove("is-active");
+      activeWordEl = el;
+      el.classList.add("is-active");
+      if (!wordTooltipEl) {
+        wordTooltipEl = document.createElement("div");
+        wordTooltipEl.className = "word-tooltip";
+        document.body.appendChild(wordTooltipEl);
+      }
+      wordTooltipEl.textContent = mean;
+      const rect = el.getBoundingClientRect();
+      const left = Math.max(60, Math.min(window.innerWidth - 60, rect.left + rect.width / 2));
+      const top = Math.max(48, rect.top - 8);
+      wordTooltipEl.style.left = `${left}px`;
+      wordTooltipEl.style.top = `${top}px`;
+      wordTooltipEl.classList.add("visible");
+    }
+    document.addEventListener("click", e => {
+      const wEl = e.target.closest(".w-tap");
+      if (wEl) {
+        e.stopPropagation();
+        showWordTooltip(wEl);
+      } else {
+        hideWordTooltip();
+      }
+    });
+    window.addEventListener("scroll", hideWordTooltip, true);
+
     const isNodeLocked = n => n.kind === "book" || (n.unitNum && n.unitNum > 8);
     const RATE_OPTIONS = [0.6, 0.7, 0.8, 0.9, 1];
     const RATE_STORAGE_KEY = "en_v2_playback_rate";
@@ -1646,7 +1806,7 @@
               <button type="button" class="photo-audio-btn" data-speak="${esc(item.base)}" aria-label="پخش تلفظ">${SPEAKER_SVG}</button>
             </div>
           </div>
-          <div class="vocab-word">${item.base}</div>
+          <div class="vocab-word">${linkWords(item.base)}</div>
           ${speedHtml}
           <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
           ${app.showFa ? `<div class="fa-meaning-box">${item.fa}</div>` : ""}
@@ -1694,7 +1854,7 @@
                     ${pairs.map((_, i) => `<button type="button" class="q-step-dot ${i === app.subIdx ? 'active' : ''}" data-sub="${i}" aria-label="سوال ${i + 1}"></button>`).join("")}
                   </div>
                 ` : ""}
-                <div class="question-line">${cur.q}</div>
+                <div class="question-line">${linkWords(cur.q)}</div>
 
                 ${!app.revealed ? `
                   <div class="wait-bar-wrap" id="skipWaitBox" title="کلیک برای نمایش فوری پاسخ">
@@ -1703,7 +1863,7 @@
                   </div>
                 ` : `
                   <div class="answer-line">
-                    <span>${cur.a}</span>
+                    <span>${linkWords(cur.a)}</span>
                     <button type="button" class="mini-audio-inline" data-speak="${esc(cur.a)}" aria-label="پخش پاسخ">🔊</button>
                   </div>
                 `}
@@ -1729,7 +1889,7 @@
                 <button type="button" class="photo-audio-btn" data-speak="${esc(step.en)}" aria-label="پخش متن">${SPEAKER_SVG}</button>
               </div>
             </div>
-            <div class="story-paragraph">${step.en}</div>
+            <div class="story-paragraph">${linkWords(step.en)}</div>
             ${speedHtml}
             <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
             ${app.showFa ? `<div class="fa-meaning-box">${step.fa}</div>` : ""}
@@ -1746,7 +1906,7 @@
               </div>
             </div>
             <div class="qa-focus-wrap">
-              <div class="question-line">${step.q}</div>
+              <div class="question-line">${linkWords(step.q)}</div>
               ${!app.revealed ? `
                 <div class="wait-bar-wrap" id="skipWaitBox" title="کلیک برای نمایش فوری پاسخ">
                   <div class="wait-caption" id="waitCaptionText">${faDigits(getCurrentWaitSeconds())} ثانیه تا نمایش پاسخ...</div>
@@ -1754,7 +1914,7 @@
                 </div>
               ` : `
                 <div class="answer-line">
-                  <span>${step.a}</span>
+                  <span>${linkWords(step.a)}</span>
                   <button type="button" class="mini-audio-inline" data-speak="${esc(step.a)}" aria-label="پخش پاسخ">🔊</button>
                 </div>
               `}
