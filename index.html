@@ -1458,8 +1458,9 @@
       if (!wordTooltipEl) {
         wordTooltipEl = document.createElement("div");
         wordTooltipEl.className = "word-tooltip";
-        document.body.appendChild(wordTooltipEl);
       }
+      const hostEl = screenEl.open ? screenEl : document.body;
+      if (wordTooltipEl.parentNode !== hostEl) hostEl.appendChild(wordTooltipEl);
       wordTooltipEl.textContent = mean;
       const rect = el.getBoundingClientRect();
       const left = Math.max(60, Math.min(window.innerWidth - 60, rect.left + rect.width / 2));
