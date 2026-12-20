@@ -1319,7 +1319,19 @@
     const MEDIA_VER = "20261209-1";
     const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
 
-    const isNodeLocked = n => n.kind === "book" || (n.unitNum && n.unitNum > 7);
+    const isNodeLocked = n => n.kind === "book" || (n.unitNum && n.unitNum > 8);
+    const LESSON_ACCESS_KEYS = {
+      "24ae60bb5a0f": "u1",
+      "43bb3d0147a3": "u2",
+      "ddca9e58446e": "u3",
+      "9baec2f64b87": "u4",
+      "d2c8a55372e2": "r1",
+      "4bd973b9d83c": "u6",
+      "143dd706b7af": "u7",
+      "048569d788d3": "r2",
+      "4d9c50511eb3": "u9",
+      "d93085403598": "u10"
+    };
     const RATE_OPTIONS = [0.8, 0.9, 1];
     const RATE_STORAGE_KEY = "en_v2_playback_rate";
 
@@ -1924,21 +1936,31 @@
 
     function getDirectLessonTarget() {
       const params = new URLSearchParams(window.location.search);
-      const raw = params.get("lesson") || window.location.hash.replace(/^#(?:lesson=)?/, "");
+      const raw = (params.get("lesson") || window.location.hash.replace(/^#(?:lesson=)?/, "")).trim();
       if (!raw) return null;
-      const target = ALL_NODES.find(x => x.id === raw);
+      const mappedId = LESSON_ACCESS_KEYS[raw];
+      if (!mappedId) return null;
+      const target = ALL_NODES.find(x => x.id === mappedId);
       return target && !isNodeLocked(target) ? target : null;
     }
 
     const directTarget = getDirectLessonTarget();
+    document.querySelector(".top-bar")?.setAttribute("hidden", "");
     if (directTarget) {
-      document.querySelector(".top-bar")?.setAttribute("hidden", "");
       roadmapRoot.setAttribute("hidden", "");
       preloadUpcomingAndAll(0);
       openLesson(directTarget, true, true);
     } else {
-      renderRoadmap();
-      preloadUpcomingAndAll(0);
+      roadmapRoot.innerHTML = `
+        <div style="max-width:460px;margin:14vh auto;padding:32px 24px;text-align:center;background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);">
+          <div style="font-size:2.4rem;margin-bottom:12px;">🔒</div>
+          <h2 style="margin:0 0 10px;font-size:1.25rem;color:var(--text);">دسترسی فقط با لینک اختصاصی</h2>
+          <p style="margin:0;color:var(--muted);line-height:1.9;font-size:0.95rem;">
+            هر درس فقط با لینک مخصوص خودش باز می‌شود.<br />
+            لطفاً از لینک اختصاصی درسی که برایتان ارسال شده استفاده کنید.
+          </p>
+        </div>
+      `;
     }
   </script>
 </body>
