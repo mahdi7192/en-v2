@@ -1633,8 +1633,8 @@
       // When answers using days/frequency/time phrases
       const whenRe = /\b(?:every|always|usually|often|sometimes|never|morning|afternoon|evening|night|weekend|day|week|today|tomorrow|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|o'?clock|am|pm)\b/;
       if (whenRe.test(e) && whenRe.test(s) && em && sm && em[1] === sm[1]) return true;
-      // How answers using "by ..." / "on foot"
-      const howRe = /\b(?:by\s+[a-z]+|on foot|with\s+[a-z]+|well|good|fine|fast|slowly)\b/;
+      // How answers using "by ..." / "on foot" / adverbs ending in -ly (e.g. quickly vs carefully)
+      const howRe = /\b(?:by\s+[a-z]+|on foot|with\s+[a-z]+|well|good|fine|fast|slowly|[a-z]{3,}ly)\b/;
       if (howRe.test(e) && howRe.test(s) && s.split(" ").length >= 2) return true;
       return false;
     }
