@@ -1927,7 +1927,13 @@
             speakFallbackTTS(res.label, () => {});
           }
         };
-        rec.onerror = () => { if (activeRec === rec) activeRec = null; };
+        rec.onerror = ev => {
+          const cap = document.getElementById("waitCaptionText");
+          if (cap && ev && ev.error && ev.error !== "aborted" && ev.error !== "no-speech") {
+            cap.textContent = `خطای میکروفون: ${ev.error}`;
+          }
+          if (activeRec === rec) activeRec = null;
+        };
         rec.onend = () => { if (activeRec === rec) activeRec = null; };
         rec.start();
       } catch (_) {}
@@ -1955,30 +1961,41 @@
 
     function revealCurrentAnswer(pairsCount, answerToSpeak) {
       stopTimers();
-      if (activeRec) {
-        try { activeRec.stop(); } catch (_) {}
-        activeRec = null;
-      }
+      const recToStop = activeRec;
+      activeRec = null;
       const evalKey = currentEvalKey();
-      const evalRes = evalScores[evalKey];
-      app.revealed = true;
-      renderStage();
-      const afterEval = () => {
-        speak(answerToSpeak, () => {
-          if (app.subIdx + 1 < pairsCount) {
-            app.chainTimeoutId = setTimeout(() => {
-              app.subIdx++;
-              app.revealed = false;
-              syncCard(true);
-            }, 1000);
-          }
-        });
+      const finishReveal = () => {
+        const evalRes = evalScores[evalKey];
+        app.revealed = true;
+        renderStage();
+        const afterEval = () => {
+          speak(answerToSpeak, () => {
+            if (app.subIdx + 1 < pairsCount) {
+              app.chainTimeoutId = setTimeout(() => {
+                app.subIdx++;
+                app.revealed = false;
+                syncCard(true);
+              }, 1000);
+            }
+          });
+        };
+        if (evalRes && evalRes.label) {
+          evalScores[evalKey].announced = true;
+          speakFallbackTTS(evalRes.label, afterEval);
+        } else {
+          afterEval();
+        }
       };
-      if (evalRes && evalRes.label) {
-        evalScores[evalKey].announced = true;
-        speakFallbackTTS(evalRes.label, afterEval);
+      if (recToStop && !evalScores[evalKey]) {
+        let done = false;
+        const go = () => { if (!done) { done = true; finishReveal(); } };
+        const prevEnd = recToStop.onend;
+        recToStop.onend = () => { if (prevEnd) prevEnd(); go(); };
+        try { recToStop.stop(); } catch (_) { go(); }
+        setTimeout(go, 900);
       } else {
-        afterEval();
+        if (recToStop) { try { recToStop.stop(); } catch (_) {} }
+        finishReveal();
       }
     }
 
