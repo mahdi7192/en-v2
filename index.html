@@ -2108,6 +2108,7 @@
                 ${!app.revealed ? `
                   <div class="wait-bar-wrap" id="skipWaitBox" title="کلیک برای نمایش فوری پاسخ">
                     <div class="wait-caption" id="waitCaptionText">${faDigits(WAIT_SECONDS)} ثانیه تا نمایش پاسخ...</div>
+                    <div style="text-align:center;margin-top:8px;"><button type="button" class="mic-eval-btn is-listening" id="waitMicBtn" style="font-size:0.82rem;padding:6px 14px;">🎙️ در حال گوش دادن به پاسخ شما...</button></div>
                     <div class="wait-track"><div class="wait-fill" id="waitFillBar" style="width:0%"></div></div>
                   </div>
                 ` : `
@@ -2160,6 +2161,7 @@
               ${!app.revealed ? `
                 <div class="wait-bar-wrap" id="skipWaitBox" title="کلیک برای نمایش فوری پاسخ">
                   <div class="wait-caption" id="waitCaptionText">${faDigits(getCurrentWaitSeconds())} ثانیه تا نمایش پاسخ...</div>
+                  <div style="text-align:center;margin-top:8px;"><button type="button" class="mic-eval-btn is-listening" id="waitMicBtn" style="font-size:0.82rem;padding:6px 14px;">🎙️ در حال گوش دادن به پاسخ شما...</button></div>
                   <div class="wait-track"><div class="wait-fill" id="waitFillBar" style="width:0%"></div></div>
                 </div>
               ` : `
