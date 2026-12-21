@@ -900,36 +900,6 @@
       border-bottom-color: #38bdf8;
     }
 
-    .eval-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 12px auto 4px;
-      max-width: 440px;
-    }
-    .eval-btn {
-      font-family: var(--font-en);
-      font-size: 0.85rem;
-      font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      color: #ffffff;
-      text-transform: capitalize;
-      transition: transform 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
-    }
-    .eval-btn:hover { transform: translateY(-1px); opacity: 0.94; }
-    .eval-btn.excellent { background: #16a34a; }
-    .eval-btn.good { background: #2563eb; }
-    .eval-btn.not-bad { background: #d97706; }
-    .eval-btn.wrong { background: #dc2626; }
-    .eval-btn.is-selected {
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95);
-      transform: scale(1.06);
-    }
-
     @media (max-width: 920px) {
       .fs-stage { justify-content: flex-start; padding-top: 12px; }
       .stage-layout { flex-direction: column; gap: 18px; }
@@ -1529,32 +1499,6 @@
     });
     window.addEventListener("scroll", hideWordTooltip, true);
 
-    const evalScores = {};
-    function renderEvalBar(key) {
-      const sel = evalScores[key] || "";
-      const opts = [
-        ["excellent", "excellent"],
-        ["good", "good"],
-        ["not-bad", "not bad"],
-        ["wrong", "wrong"]
-      ];
-      return `<div class="eval-bar" data-eval-key="${key}">` +
-        opts.map(([cls, label]) =>
-          `<button type="button" class="eval-btn ${cls} ${sel === cls ? "is-selected" : ""}" data-eval-val="${cls}">${label}</button>`
-        ).join("") +
-        `</div>`;
-    }
-    document.addEventListener("click", e => {
-      const btn = e.target.closest(".eval-btn");
-      if (!btn) return;
-      const bar = btn.closest(".eval-bar");
-      if (!bar) return;
-      const key = bar.dataset.evalKey;
-      const val = btn.dataset.evalVal;
-      evalScores[key] = val;
-      bar.querySelectorAll(".eval-btn").forEach(b => b.classList.toggle("is-selected", b === btn));
-    });
-
     const isNodeLocked = n => n.kind === "book" || (n.unitNum && n.unitNum > 8);
     const RATE_OPTIONS = [0.6, 0.7, 0.8, 0.9, 1];
     const RATE_STORAGE_KEY = "en_v2_playback_rate";
@@ -1942,7 +1886,6 @@
                     <span>${linkWords(cur.a)}</span>
                     <button type="button" class="mini-audio-inline" data-speak="${esc(cur.a)}" aria-label="پخش پاسخ">🔊</button>
                   </div>
-                  ${renderEvalBar(`${n.id}:${app.idx}:${app.subIdx}`)}
                 `}
               </div>
 
@@ -1994,7 +1937,6 @@
                   <span>${linkWords(step.a)}</span>
                   <button type="button" class="mini-audio-inline" data-speak="${esc(step.a)}" aria-label="پخش پاسخ">🔊</button>
                 </div>
-                ${renderEvalBar(`${n.id}:${app.idx}`)}
               `}
             </div>
             ${speedHtml}
