@@ -1878,25 +1878,54 @@
       return n.kind === "qa" ? `${n.id}:${app.idx}:${app.subIdx}` : `${n.id}:${app.idx}`;
     }
 
+    function updateEvalBarDOM(evalKey, res, spoken) {
+      const bar = document.querySelector(`.eval-bar[data-eval-key="${evalKey}"]`);
+      if (!bar) return;
+      bar.querySelectorAll(".eval-result, .eval-heard").forEach(el => el.remove());
+      const rDiv = document.createElement("div");
+      rDiv.className = `eval-result ${res.cls}`;
+      rDiv.textContent = res.label;
+      const hDiv = document.createElement("div");
+      hDiv.className = "eval-heard";
+      hDiv.textContent = `شنیده شد: «${spoken}»`;
+      bar.appendChild(rDiv);
+      bar.appendChild(hDiv);
+    }
+
     function startAutoListen(evalKey, expectedAnswer) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR || !evalKey || !expectedAnswer) return;
       if (activeRec) {
-        try { activeRec.stop(); } catch (_) {}
+        try { activeRec.abort(); } catch (_) {}
         activeRec = null;
       }
       try {
         const rec = new SR();
         activeRec = rec;
         rec.lang = "en-US";
-        rec.interimResults = false;
+        rec.interimResults = true;
         rec.maxAlternatives = 1;
         rec.onresult = ev => {
-          const alt = ev.results?.[0]?.[0];
-          const spoken = alt?.transcript || "";
-          const conf = alt?.confidence || 0;
-          const res = evaluateSpoken(expectedAnswer, spoken, conf);
-          evalScores[evalKey] = { ...res, heard: spoken };
+          let bestText = "";
+          let bestConf = 0;
+          let isFinal = false;
+          for (let i = 0; i < ev.results.length; i++) {
+            const r = ev.results[i];
+            if (r[0]?.transcript) {
+              bestText += (bestText ? " " : "") + r[0].transcript;
+              if (r[0].confidence) bestConf = Math.max(bestConf, r[0].confidence);
+            }
+            if (r.isFinal) isFinal = true;
+          }
+          if (!bestText.trim()) return;
+          const res = evaluateSpoken(expectedAnswer, bestText, bestConf);
+          const alreadyAnnounced = evalScores[evalKey]?.announced;
+          evalScores[evalKey] = { ...res, heard: bestText, announced: alreadyAnnounced || false };
+          updateEvalBarDOM(evalKey, res, bestText);
+          if (isFinal && app.revealed && !alreadyAnnounced) {
+            evalScores[evalKey].announced = true;
+            speakFallbackTTS(res.label, () => {});
+          }
         };
         rec.onerror = () => { if (activeRec === rec) activeRec = null; };
         rec.onend = () => { if (activeRec === rec) activeRec = null; };
@@ -1946,6 +1975,7 @@
         });
       };
       if (evalRes && evalRes.label) {
+        evalScores[evalKey].announced = true;
         speakFallbackTTS(evalRes.label, afterEval);
       } else {
         afterEval();
