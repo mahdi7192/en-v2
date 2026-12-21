@@ -1614,12 +1614,10 @@
       if (howRe.test(e) && howRe.test(s) && s.split(" ").length >= 2) return true;
       return false;
     }
-    function evaluateSpoken(expected, spoken, confidence) {
+    function evaluateSpoken(expected, spoken) {
       let diff = wordDiffCount(expected, spoken);
       if (diff > 0 && isFlexibleValidAnswer(expected, spoken)) diff = 0;
-      const conf = typeof confidence === "number" && confidence > 0 ? confidence : 0.85;
-      if (diff === 0 && conf >= 0.82) return { cls: "excellent", label: "excellent" };
-      if (diff === 0) return { cls: "good", label: "good" };
+      if (diff === 0) return { cls: "excellent", label: "excellent" };
       if (diff === 1) return { cls: "not-bad", label: "not bad" };
       return { cls: "wrong", label: "wrong" };
     }
