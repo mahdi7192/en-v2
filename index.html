@@ -1615,16 +1615,7 @@
       rec.maxAlternatives = 1;
       btn.classList.add("is-listening");
       btn.textContent = "🎙️ در حال گوش دادن...";
-      let gotResult = false;
-      const showMsg = txt => {
-        bar.querySelectorAll(".eval-heard").forEach(el => el.remove());
-        const m = document.createElement("div");
-        m.className = "eval-heard";
-        m.textContent = txt;
-        bar.appendChild(m);
-      };
       rec.onresult = ev => {
-        gotResult = true;
         const alt = ev.results?.[0]?.[0];
         const spoken = alt?.transcript || "";
         const conf = alt?.confidence || 0;
@@ -1641,21 +1632,13 @@
         bar.appendChild(hDiv);
         speakFallbackTTS(res.label, () => {});
       };
-      rec.onerror = ev => {
+      rec.onerror = () => {
         btn.classList.remove("is-listening");
         btn.textContent = "🎤 پاسخ با صدا";
-        const code = ev?.error || "";
-        if (code === "no-speech") showMsg("صدایی شنیده نشد؛ لطفاً واضح‌تر بگویید.");
-        else if (code === "not-allowed" || code === "service-not-allowed") showMsg("اجازه میکروفون داده نشده است.");
-        else if (code === "network") showMsg("سرویس تشخیص صدا در دسترس نیست (اینترنت/فیلترشکن را بررسی کنید).");
-        else if (code) showMsg(`خطا در تشخیص صدا: ${code}`);
       };
       rec.onend = () => {
         btn.classList.remove("is-listening");
         btn.textContent = "🎤 پاسخ با صدا";
-        if (!gotResult && !bar.querySelector(".eval-heard")) {
-          showMsg("صدایی دریافت نشد؛ دوباره امتحان کنید.");
-        }
         if (activeRec === rec) activeRec = null;
       };
       rec.start();
@@ -1881,85 +1864,11 @@
       }
       document.getElementById("exitLessonBtn").style.display = isDirect ? "none" : "";
       if (!screenEl.open) screenEl.showModal();
-      if ((node.kind === "qa" || node.kind === "reading") && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        navigator.mediaDevices.getUserMedia({ audio: true })
-          .then(stream => { stream.getTracks().forEach(t => t.stop()); })
-          .catch(() => {});
-      }
       syncCard(true);
-    }
-
-    function currentEvalKey() {
-      const n = app.node;
-      if (!n) return "";
-      return n.kind === "qa" ? `${n.id}:${app.idx}:${app.subIdx}` : `${n.id}:${app.idx}`;
-    }
-
-    function updateEvalBarDOM(evalKey, res, spoken) {
-      const bar = document.querySelector(`.eval-bar[data-eval-key="${evalKey}"]`);
-      if (!bar) return;
-      bar.querySelectorAll(".eval-result, .eval-heard").forEach(el => el.remove());
-      const rDiv = document.createElement("div");
-      rDiv.className = `eval-result ${res.cls}`;
-      rDiv.textContent = res.label;
-      const hDiv = document.createElement("div");
-      hDiv.className = "eval-heard";
-      hDiv.textContent = `شنیده شد: «${spoken}»`;
-      bar.appendChild(rDiv);
-      bar.appendChild(hDiv);
-    }
-
-    function startAutoListen(evalKey, expectedAnswer) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR || !evalKey || !expectedAnswer) return;
-      if (activeRec) {
-        try { activeRec.abort(); } catch (_) {}
-        activeRec = null;
-      }
-      try {
-        const rec = new SR();
-        activeRec = rec;
-        rec.lang = "en-US";
-        rec.interimResults = true;
-        rec.maxAlternatives = 1;
-        rec.onresult = ev => {
-          let bestText = "";
-          let bestConf = 0;
-          let isFinal = false;
-          for (let i = 0; i < ev.results.length; i++) {
-            const r = ev.results[i];
-            if (r[0]?.transcript) {
-              bestText += (bestText ? " " : "") + r[0].transcript;
-              if (r[0].confidence) bestConf = Math.max(bestConf, r[0].confidence);
-            }
-            if (r.isFinal) isFinal = true;
-          }
-          if (!bestText.trim()) return;
-          const res = evaluateSpoken(expectedAnswer, bestText, bestConf);
-          const alreadyAnnounced = evalScores[evalKey]?.announced;
-          evalScores[evalKey] = { ...res, heard: bestText, announced: alreadyAnnounced || false };
-          updateEvalBarDOM(evalKey, res, bestText);
-          if (isFinal && app.revealed && !alreadyAnnounced) {
-            evalScores[evalKey].announced = true;
-            speakFallbackTTS(res.label, () => {});
-          }
-        };
-        rec.onerror = ev => {
-          const cap = document.getElementById("waitCaptionText");
-          if (cap && ev && ev.error && ev.error !== "aborted" && ev.error !== "no-speech") {
-            cap.textContent = `خطای میکروفون: ${ev.error}`;
-          }
-          if (activeRec === rec) activeRec = null;
-        };
-        rec.onend = () => { if (activeRec === rec) activeRec = null; };
-        rec.start();
-      } catch (_) {}
     }
 
     function startWaitTimer(pairsCount, answerToSpeak) {
       stopTimers();
-      const evalKey = currentEvalKey();
-      startAutoListen(evalKey, answerToSpeak);
       const durationMs = getCurrentWaitSeconds() * 1000;
       const startTime = performance.now();
       app.intervalId = setInterval(() => {
@@ -1969,7 +1878,7 @@
         const cap = document.getElementById("waitCaptionText");
         const secLeft = Math.max(1, Math.ceil(remainMs / 1000));
         if (fill) fill.style.width = `${Math.min(100, (elapsed / durationMs) * 100)}%`;
-        if (cap) cap.textContent = `${faDigits(secLeft)} ثانیه تا نمایش پاسخ... ${activeRec ? "🎙️" : ""}`;
+        if (cap) cap.textContent = `${faDigits(secLeft)} ثانیه تا نمایش پاسخ...`;
         if (elapsed >= durationMs) {
           revealCurrentAnswer(pairsCount, answerToSpeak);
         }
@@ -1978,42 +1887,17 @@
 
     function revealCurrentAnswer(pairsCount, answerToSpeak) {
       stopTimers();
-      const recToStop = activeRec;
-      activeRec = null;
-      const evalKey = currentEvalKey();
-      const finishReveal = () => {
-        const evalRes = evalScores[evalKey];
-        app.revealed = true;
-        renderStage();
-        const afterEval = () => {
-          speak(answerToSpeak, () => {
-            if (app.subIdx + 1 < pairsCount) {
-              app.chainTimeoutId = setTimeout(() => {
-                app.subIdx++;
-                app.revealed = false;
-                syncCard(true);
-              }, 1000);
-            }
-          });
-        };
-        if (evalRes && evalRes.label) {
-          evalScores[evalKey].announced = true;
-          speakFallbackTTS(evalRes.label, afterEval);
-        } else {
-          afterEval();
+      app.revealed = true;
+      renderStage();
+      speak(answerToSpeak, () => {
+        if (app.subIdx + 1 < pairsCount) {
+          app.chainTimeoutId = setTimeout(() => {
+            app.subIdx++;
+            app.revealed = false;
+            syncCard(true);
+          }, 1000);
         }
-      };
-      if (recToStop && !evalScores[evalKey]) {
-        let done = false;
-        const go = () => { if (!done) { done = true; finishReveal(); } };
-        const prevEnd = recToStop.onend;
-        recToStop.onend = () => { if (prevEnd) prevEnd(); go(); };
-        try { recToStop.stop(); } catch (_) { go(); }
-        setTimeout(go, 900);
-      } else {
-        if (recToStop) { try { recToStop.stop(); } catch (_) {} }
-        finishReveal();
-      }
+      });
     }
 
     function syncCard(autoSpeak) {
