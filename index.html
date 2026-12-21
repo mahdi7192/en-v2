@@ -1864,6 +1864,11 @@
       }
       document.getElementById("exitLessonBtn").style.display = isDirect ? "none" : "";
       if (!screenEl.open) screenEl.showModal();
+      if ((node.kind === "qa" || node.kind === "reading") && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ audio: true })
+          .then(stream => { stream.getTracks().forEach(t => t.stop()); })
+          .catch(() => {});
+      }
       syncCard(true);
     }
 
@@ -1912,7 +1917,7 @@
         const cap = document.getElementById("waitCaptionText");
         const secLeft = Math.max(1, Math.ceil(remainMs / 1000));
         if (fill) fill.style.width = `${Math.min(100, (elapsed / durationMs) * 100)}%`;
-        if (cap) cap.textContent = `${faDigits(secLeft)} ثانیه تا نمایش پاسخ...`;
+        if (cap) cap.textContent = `${faDigits(secLeft)} ثانیه تا نمایش پاسخ... ${activeRec ? "🎙️" : ""}`;
         if (elapsed >= durationMs) {
           revealCurrentAnswer(pairsCount, answerToSpeak);
         }
