@@ -1972,6 +1972,7 @@
             </div>
           </div>
           <div class="vocab-word">${linkWords(item.base)}</div>
+          ${n.id === "u1" ? renderEvalBar(`${n.id}:${app.idx}`, item.base) : ""}
           ${speedHtml}
           <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
           ${app.showFa ? `<div class="fa-meaning-box">${item.fa}</div>` : ""}
