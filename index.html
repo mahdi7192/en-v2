@@ -1615,7 +1615,16 @@
       rec.maxAlternatives = 1;
       btn.classList.add("is-listening");
       btn.textContent = "🎙️ در حال گوش دادن...";
+      let gotResult = false;
+      const showMsg = txt => {
+        bar.querySelectorAll(".eval-heard").forEach(el => el.remove());
+        const m = document.createElement("div");
+        m.className = "eval-heard";
+        m.textContent = txt;
+        bar.appendChild(m);
+      };
       rec.onresult = ev => {
+        gotResult = true;
         const alt = ev.results?.[0]?.[0];
         const spoken = alt?.transcript || "";
         const conf = alt?.confidence || 0;
@@ -1632,13 +1641,21 @@
         bar.appendChild(hDiv);
         speakFallbackTTS(res.label, () => {});
       };
-      rec.onerror = () => {
+      rec.onerror = ev => {
         btn.classList.remove("is-listening");
         btn.textContent = "🎤 پاسخ با صدا";
+        const code = ev?.error || "";
+        if (code === "no-speech") showMsg("صدایی شنیده نشد؛ لطفاً واضح‌تر بگویید.");
+        else if (code === "not-allowed" || code === "service-not-allowed") showMsg("اجازه میکروفون داده نشده است.");
+        else if (code === "network") showMsg("سرویس تشخیص صدا در دسترس نیست (اینترنت/فیلترشکن را بررسی کنید).");
+        else if (code) showMsg(`خطا در تشخیص صدا: ${code}`);
       };
       rec.onend = () => {
         btn.classList.remove("is-listening");
         btn.textContent = "🎤 پاسخ با صدا";
+        if (!gotResult && !bar.querySelector(".eval-heard")) {
+          showMsg("صدایی دریافت نشد؛ دوباره امتحان کنید.");
+        }
         if (activeRec === rec) activeRec = null;
       };
       rec.start();
