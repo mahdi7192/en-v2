@@ -1873,7 +1873,7 @@
     }
 
     function currentEvalKey() {
-      const n = currentNode();
+      const n = app.node;
       if (!n) return "";
       return n.kind === "qa" ? `${n.id}:${app.idx}:${app.subIdx}` : `${n.id}:${app.idx}`;
     }
