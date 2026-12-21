@@ -1593,8 +1593,30 @@
       }
       return dp[a.length][b.length];
     }
+    function isFlexibleValidAnswer(expected, spoken) {
+      const e = String(expected || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim();
+      const s = String(spoken || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim();
+      if (!e || !s || s.split(" ").length < 2) return false;
+      // Same subject + verb stem before preposition (Where/When/How answers)
+      // e.g. "i work in an office" vs "i work at home"
+      const prepRe = /^(.*?\b(?:i|you|we|they|he|she|it)\s+[a-z']+)\s+(?:in|at|on|to|near|by|with|for|from|every|because)\b/;
+      const em = e.match(prepRe);
+      const sm = s.match(prepRe);
+      if (em && sm && em[1] === sm[1]) return true;
+      // Why answers starting with "because ..." or containing "because" / "to "
+      if (/\bbecause\b/.test(e) && /\bbecause\b/.test(s) && s.split(" ").length >= 3) return true;
+      if (/\bto\s+[a-z]+/.test(e) && /\b(?:because|to)\s+[a-z]+/.test(s) && s.split(" ").length >= 3) return true;
+      // When answers using days/frequency/time phrases
+      const whenRe = /\b(?:every|always|usually|often|sometimes|never|morning|afternoon|evening|night|weekend|day|week|today|tomorrow|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|o'?clock|am|pm)\b/;
+      if (whenRe.test(e) && whenRe.test(s) && em && sm && em[1] === sm[1]) return true;
+      // How answers using "by ..." / "on foot"
+      const howRe = /\b(?:by\s+[a-z]+|on foot|with\s+[a-z]+|well|good|fine|fast|slowly)\b/;
+      if (howRe.test(e) && howRe.test(s) && s.split(" ").length >= 2) return true;
+      return false;
+    }
     function evaluateSpoken(expected, spoken, confidence) {
-      const diff = wordDiffCount(expected, spoken);
+      let diff = wordDiffCount(expected, spoken);
+      if (diff > 0 && isFlexibleValidAnswer(expected, spoken)) diff = 0;
       const conf = typeof confidence === "number" && confidence > 0 ? confidence : 0.85;
       if (diff === 0 && conf >= 0.82) return { cls: "excellent", label: "excellent" };
       if (diff === 0) return { cls: "good", label: "good" };
