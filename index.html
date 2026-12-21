@@ -1554,12 +1554,32 @@
 
     const evalScores = {};
     let activeRec = null;
+    function normalizeForEval(s) {
+      let t = String(s || "").toLowerCase()
+        .replace(/a\.?\s*m\.?/g, " am ")
+        .replace(/p\.?\s*m\.?/g, " pm ")
+        .replace(/o'\s*clock/g, " oclock ")
+        .replace(/[^a-z0-9\s:]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const numMap = {
+        one:"1", two:"2", three:"3", four:"4", five:"5", six:"6",
+        seven:"7", eight:"8", nine:"9", ten:"10", eleven:"11", twelve:"12",
+        thirteen:"13", fourteen:"14", fifteen:"15", sixteen:"16", seventeen:"17",
+        eighteen:"18", nineteen:"19", twenty:"20", thirty:"30", forty:"40", fifty:"50",
+        oh:"0", zero:"0"
+      };
+      t = t.split(" ").map(w => numMap[w] || w).join(" ");
+      // Treat any valid time expression (e.g. "6 am", "6 oclock", "7 30 pm", "at 8") as equivalent <TIME>
+      t = t.replace(/\b(?:1[0-2]|0?[1-9])(?:\s*[:\s]\s*[0-5]\d)?\s*(?:am|pm|oclock)?\b/g, " TIME ");
+      return t.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+    }
     function normalizeWords(s) {
       return String(s || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
     }
     function wordDiffCount(expected, spoken) {
-      const a = normalizeWords(expected);
-      const b = normalizeWords(spoken);
+      const a = normalizeForEval(expected);
+      const b = normalizeForEval(spoken);
       if (!a.length) return b.length;
       if (!b.length) return a.length;
       const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
