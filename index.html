@@ -1849,6 +1849,10 @@
         return;
       }
       stopAudio();
+      if (app.node && app.node.id === "b2") {
+        speakFallbackTTS(text, onDone);
+        return;
+      }
       const audio = new Audio(`./audio/${audioFileSlug(text)}?v=${MEDIA_VER}`);
       audio.preservesPitch = true;
       audio.playbackRate = getActiveRate();
