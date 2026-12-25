@@ -1716,7 +1716,7 @@
       rec.start();
     });
 
-    const isNodeLocked = n => (n.kind === "book" && n.id !== "b1") || (n.unitNum && n.unitNum > 8);
+    const isNodeLocked = n => Boolean(n.unitNum && n.unitNum > 8);
     const RATE_OPTIONS = [0.6, 0.7, 0.8, 0.9, 1];
     const RATE_STORAGE_KEY = "en_v2_playback_rate";
 
