@@ -1857,6 +1857,7 @@
       };
       u.onend = doneOnce;
       u.onerror = doneOnce;
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
       window.speechSynthesis.speak(u);
       // Safety timeout in case speechSynthesis is blocked or stalls
       setTimeout(doneOnce, Math.max(1800, (text.length * 85) / rate));
@@ -2081,7 +2082,8 @@
         const done = () => { if (!finished) { finished = true; if (onDone) onDone(); } };
         u.onend = done;
         u.onerror = done;
-        window.speechSynthesis.speak(u);
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      window.speechSynthesis.speak(u);
         setTimeout(done, 1200);
       } catch (_) {
         if (onDone) onDone();
@@ -2577,7 +2579,12 @@
       const sp = new URLSearchParams(window.location.search);
       if (sp.get("story") === "last-photo-1") {
         const b2Node = ALL_NODES.find(x => x.id === "b2");
-        if (b2Node) setTimeout(() => startNode(b2Node), 80);
+        if (b2Node) {
+          directMode = true;
+          const exitBtn = document.getElementById("exitLessonBtn");
+          if (exitBtn) exitBtn.style.display = "none";
+          setTimeout(() => startNode(b2Node), 30);
+        }
       }
     } catch (_) {}
 
