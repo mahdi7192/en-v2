@@ -2069,6 +2069,7 @@
     }
 
     let autoListenTimer = null;
+    let autoListenRunId = 0;
     function startAutoListen(evalKey, expectedAnswer) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR || !evalKey || !expectedAnswer) return;
@@ -2080,11 +2081,11 @@
         try { activeRec.abort(); } catch (_) {}
         activeRec = null;
       }
-      const startToken = audioToken;
+      const myRunId = ++autoListenRunId;
       // Short silence guard (350ms) so the mic never hears the end of the question audio
       autoListenTimer = setTimeout(() => {
         autoListenTimer = null;
-        if (audioToken !== startToken) return;
+        if (myRunId !== autoListenRunId || app.revealed) return;
         try {
           if (window.speechSynthesis && window.speechSynthesis.speaking) {
             window.speechSynthesis.cancel();
