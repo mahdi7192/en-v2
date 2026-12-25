@@ -1660,6 +1660,7 @@
         : "";
       return `<div class="eval-bar" data-eval-key="${key}" data-expected="${esc(expectedAnswer || "")}">
         <button type="button" class="mic-eval-btn">🎤 پاسخ با صدا</button>
+        <button type="button" class="mic-eval-btn retry-eval-btn" data-retry-eval="1" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#e2e8f0;">🔁 تکرار</button>
         ${resultHtml}
       </div>`;
     }
@@ -1670,6 +1671,13 @@
       if (!bar) return;
       const key = bar.dataset.evalKey;
       const expected = bar.dataset.expected || "";
+      if (btn.dataset.retryEval === "1") {
+        delete evalScores[key];
+        const oldRes = bar.querySelector(".eval-result");
+        if (oldRes) oldRes.remove();
+        const oldHeard = bar.querySelector(".eval-heard");
+        if (oldHeard) oldHeard.remove();
+      }
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         alert("مرورگر شما از تشخیص صدا پشتیبانی نمی‌کند. لطفاً از Chrome یا Edge استفاده کنید.");
@@ -2060,45 +2068,59 @@
       bar.appendChild(hDiv);
     }
 
+    let autoListenTimer = null;
     function startAutoListen(evalKey, expectedAnswer) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR || !evalKey || !expectedAnswer) return;
+      if (autoListenTimer) {
+        clearTimeout(autoListenTimer);
+        autoListenTimer = null;
+      }
       if (activeRec) {
         try { activeRec.abort(); } catch (_) {}
         activeRec = null;
       }
-      try {
-        const rec = new SR();
-        activeRec = rec;
-        rec.lang = "en-US";
-        rec.interimResults = true;
-        rec.maxAlternatives = 1;
-        rec.onresult = ev => {
-          let bestText = "";
-          let bestConf = 0;
-          let isFinal = false;
-          for (let i = 0; i < ev.results.length; i++) {
-            const r = ev.results[i];
-            if (r[0]?.transcript) {
-              bestText += (bestText ? " " : "") + r[0].transcript;
-              if (r[0].confidence) bestConf = Math.max(bestConf, r[0].confidence);
-            }
-            if (r.isFinal) isFinal = true;
+      const startToken = audioToken;
+      // Short silence guard (350ms) so the mic never hears the end of the question audio
+      autoListenTimer = setTimeout(() => {
+        autoListenTimer = null;
+        if (audioToken !== startToken) return;
+        try {
+          if (window.speechSynthesis && window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
           }
-          if (!bestText.trim()) return;
-          const res = evaluateSpoken(expectedAnswer, bestText, bestConf);
-          const alreadyAnnounced = evalScores[evalKey]?.announced;
-          evalScores[evalKey] = { ...res, heard: bestText, announced: alreadyAnnounced || false };
-          updateEvalBarDOM(evalKey, res, bestText);
-          if (isFinal && app.revealed && !alreadyAnnounced) {
-            evalScores[evalKey].announced = true;
+          const rec = new SR();
+          activeRec = rec;
+          rec.lang = "en-US";
+          rec.interimResults = true;
+          rec.maxAlternatives = 1;
+          rec.onresult = ev => {
+            let bestText = "";
+            let bestConf = 0;
+            let isFinal = false;
+            for (let i = 0; i < ev.results.length; i++) {
+              const r = ev.results[i];
+              if (r[0]?.transcript) {
+                bestText += (bestText ? " " : "") + r[0].transcript;
+                if (r[0].confidence) bestConf = Math.max(bestConf, r[0].confidence);
+              }
+              if (r.isFinal) isFinal = true;
+            }
+            if (!bestText.trim()) return;
+            const res = evaluateSpoken(expectedAnswer, bestText, bestConf);
+            const alreadyAnnounced = evalScores[evalKey]?.announced;
+            evalScores[evalKey] = { ...res, heard: bestText, announced: alreadyAnnounced || false };
+            updateEvalBarDOM(evalKey, res, bestText);
+            if (isFinal && app.revealed && !alreadyAnnounced) {
+              evalScores[evalKey].announced = true;
             playEvalFeedback(res.cls, res.label, () => {});
           }
         };
         rec.onerror = () => { if (activeRec === rec) activeRec = null; };
         rec.onend = () => { if (activeRec === rec) activeRec = null; };
         rec.start();
-      } catch (_) {}
+        } catch (_) {}
+      }, 350);
     }
 
     function startWaitTimer(pairsCount, answerToSpeak) {
