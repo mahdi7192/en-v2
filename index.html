@@ -2575,19 +2575,6 @@
       setTimeout(nextBatch, 120);
     }
 
-    try {
-      const sp = new URLSearchParams(window.location.search);
-      if (sp.get("story") === "last-photo-1") {
-        const b2Node = ALL_NODES.find(x => x.id === "b2");
-        if (b2Node) {
-          directMode = true;
-          const exitBtn = document.getElementById("exitLessonBtn");
-          if (exitBtn) exitBtn.style.display = "none";
-          setTimeout(() => startNode(b2Node), 30);
-        }
-      }
-    } catch (_) {}
-
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations()
         .then(regs => Promise.all(regs.map(reg => reg.unregister())))
@@ -2601,6 +2588,9 @@
 
     function getDirectLessonTarget() {
       const params = new URLSearchParams(window.location.search);
+      if (params.get("story") === "last-photo-1") {
+        return ALL_NODES.find(x => x.id === "b2") || null;
+      }
       const raw = params.get("lesson") || window.location.hash.replace(/^#(?:lesson=)?/, "");
       if (!raw) return null;
       const target = ALL_NODES.find(x => x.id === raw);
