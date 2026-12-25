@@ -1053,7 +1053,7 @@
         desc: "تثبیت همان ساختارهای حال ساده و استمراری در قالب متن و داستان همراه با سوال و جواب",
         nodes: [
           { id: "b1", kind: "book", icon: "📖", shift: -1, title: "ریدینگ کوتاه: صبح زود علی", enSub: "Short Reading + Q&A" },
-          { id: "b2", kind: "book", icon: "📚", shift: 0,  title: "کتاب‌داستان: آخرین عکس (The Last Photo)", enSub: "Page 1 • Story + 4 Q&A" }
+          { id: "b2", kind: "book", icon: "📚", shift: 0,  title: "داستان آخرین عکس — قسمت ۱ (صفحه ۱ تا ۵)", enSub: "The Last Photo • Part 1 (20 Q&A)" }
         ]
       }
     ];
@@ -1291,11 +1291,36 @@
         { type: "qa", img: "05_Eat_breakfast.jpg", time: "8:00", q: "Where does he eat breakfast?", qFa: "او کجا صبحانه می‌خورد؟", a: "He eats breakfast in the kitchen.", aFa: "او در آشپزخانه صبحانه می‌خورد." }
       ],
       b2: [
+        // --- Page 1 ---
         { type: "text", img: "last_photo_p1.jpg", en: "It is Saturday afternoon. Martin and his sister Pam are in Cambridge for the day. They are looking at the beautiful old buildings of this University City. Pam has a camera with her. She likes taking photos and sometimes they are very good. But sometimes they are not very good and Martin laughs at them.", fa: "عصر شنبه است. مارتین و خواهرش پَم برای یک روز به کمبریج آمده‌اند. آن‌ها دارند به ساختمان‌های قدیمی و زیبای این شهر دانشگاهی نگاه می‌کنند. پم یک دوربین همراهش دارد. او عکس گرفتن را دوست دارد و گاهی عکس‌هایش خیلی خوب می‌شوند. اما گاهی خیلی خوب نمی‌شوند و مارتین به آن‌ها می‌خندد." },
         { type: "qa", img: "last_photo_p1.jpg", time: "", q: "What day is it?", qFa: "چه روزی است؟", a: "It is Saturday afternoon.", aFa: "عصر شنبه است." },
         { type: "qa", img: "last_photo_p1.jpg", time: "", q: "Where are Martin and Pam?", qFa: "مارتین و پم کجا هستند؟", a: "They are in Cambridge.", aFa: "آن‌ها در کمبریج هستند." },
         { type: "qa", img: "last_photo_p1.jpg", time: "", q: "What does Pam have with her?", qFa: "پم چه چیزی همراهش دارد؟", a: "She has a camera with her.", aFa: "او یک دوربین همراهش دارد." },
-        { type: "qa", img: "last_photo_p1.jpg", time: "", q: "What does Martin do when the photos are not very good?", qFa: "وقتی عکس‌ها خیلی خوب نیستند، مارتین چه کار می‌کند؟", a: "Martin laughs at them.", aFa: "مارتین به آن‌ها می‌خندد." }
+        { type: "qa", img: "last_photo_p1.jpg", time: "", q: "What does Martin do when the photos are not very good?", qFa: "وقتی عکس‌ها خیلی خوب نیستند، مارتین چه کار می‌کند؟", a: "Martin laughs at them.", aFa: "مارتین به آن‌ها می‌خندد." },
+        // --- Page 2 ---
+        { type: "text", img: "last_photo_p2.jpg", en: "It is five o’clock. Pam and Martin are going home now. They are tired after their long day. They are in the garden near the bus station. 'Let’s have a last photo of you,' says Pam. 'Oh no, not again,' says Martin. 'Come on,' says Pam. 'It’s the last one. I want to finish the film in my camera.'", fa: "ساعت پنج است. پم و مارتین الان دارند به خانه برمی‌گردند. آن‌ها بعد از یک روز طولانی خسته شده‌اند. آن‌ها در باغ کنار ایستگاه اتوبوس هستند. پم می‌گوید: «بیا یک عکس آخر از تو بگیرم.» مارتین می‌گوید: «اوه نه، دوباره نه!» پم می‌گوید: «یالا دیگه، آخریش است. می‌خواهم فیلم دوربینم را تمام کنم.»" },
+        { type: "qa", img: "last_photo_p2.jpg", time: "", q: "What time is it?", qFa: "ساعت چند است؟", a: "It is five o’clock.", aFa: "ساعت پنج است." },
+        { type: "qa", img: "last_photo_p2.jpg", time: "", q: "Where are Pam and Martin now?", qFa: "پم و مارتین الان کجا هستند؟", a: "They are in the garden near the bus station.", aFa: "آن‌ها در باغ کنار ایستگاه اتوبوس هستند." },
+        { type: "qa", img: "last_photo_p2.jpg", time: "", q: "How do they feel after their long day?", qFa: "آن‌ها بعد از روز طولانی‌شان چه احساسی دارند؟", a: "They are tired.", aFa: "آن‌ها خسته هستند." },
+        { type: "qa", img: "last_photo_p2.jpg", time: "", q: "Why does Pam want to take one more photo?", qFa: "چرا پم می‌خواهد یک عکس دیگر بگیرد؟", a: "She wants to finish the film in her camera.", aFa: "او می‌خواهد فیلم دوربینش را تمام کند." },
+        // --- Page 3 ---
+        { type: "text", img: "last_photo_p3.jpg", en: "'Oh, all right,' says Martin. He stands in front of the flowers. 'Look at me,' says Pam and takes a photo. A man with a big rucksack on his back walks between Pam and Martin. 'Oh no,' says Pam. 'Now I’ve got a picture of that man, not of you, Martin.'", fa: "مارتین می‌گوید: «باشه، قبول.» او جلوی گل‌ها می‌ایستد. پم می‌گوید: «به من نگاه کن» و عکس می‌گیرد. مردی با یک کوله‌پشتی بزرگ روی دوشش از بین پم و مارتین رد می‌شود. پم می‌گوید: «اوه نه! الان به جای تو عکس آن مرد را گرفتم، مارتین.»" },
+        { type: "qa", img: "last_photo_p3.jpg", time: "", q: "Where does Martin stand?", qFa: "مارتین کجا می‌ایستد؟", a: "He stands in front of the flowers.", aFa: "او جلوی گل‌ها می‌ایستد." },
+        { type: "qa", img: "last_photo_p3.jpg", time: "", q: "Who walks between Pam and Martin?", qFa: "چه کسی از بین پم و مارتین رد می‌شود؟", a: "A man with a big rucksack walks between them.", aFa: "مردی با یک کوله‌پشتی بزرگ از بین آن‌ها رد می‌شود." },
+        { type: "qa", img: "last_photo_p3.jpg", time: "", q: "What does Pam say to Martin before taking the photo?", qFa: "پم قبل از گرفتن عکس به مارتین چه می‌گوید؟", a: "She says, 'Look at me.'", aFa: "او می‌گوید «به من نگاه کن»." },
+        { type: "qa", img: "last_photo_p3.jpg", time: "", q: "Whose picture does Pam get?", qFa: "پم عکس چه کسی را می‌گیرد؟", a: "She gets a picture of the man.", aFa: "او عکس آن مرد را می‌گیرد." },
+        // --- Page 4 ---
+        { type: "text", img: "last_photo_p4.jpg", en: "The man looks at Pam. He is angry. He goes across the road without a word. 'That man isn’t very nice, is he?' says Martin. 'No,' says Pam. 'And that was the last picture on the film, too.' The man with the rucksack on his back goes into the bus station. He has got sunglasses and a blue hat.", fa: "آن مرد به پم نگاه می‌کند. او عصبانی است. بدون هیچ حرفی از خیابان رد می‌شود. مارتین می‌گوید: «آن مرد خیلی مهربان نیست، درسته؟» پم می‌گوید: «نه، و آن آخرین عکس روی فیلم هم بود.» مرد کوله‌پشتی‌به‌دوش وارد ایستگاه اتوبوس می‌شود. او عینک آفتابی و یک کلاه آبی دارد." },
+        { type: "qa", img: "last_photo_p4.jpg", time: "", q: "How does the man feel?", qFa: "احساس آن مرد چیست؟", a: "He is angry.", aFa: "او عصبانی است." },
+        { type: "qa", img: "last_photo_p4.jpg", time: "", q: "Where does the man go?", qFa: "آن مرد به کجا می‌رود؟", a: "He goes into the bus station.", aFa: "او وارد ایستگاه اتوبوس می‌شود." },
+        { type: "qa", img: "last_photo_p4.jpg", time: "", q: "What is the man wearing on his head and eyes?", qFa: "آن مرد روی سر و چشم‌هایش چه دارد؟", a: "He has got sunglasses and a blue hat.", aFa: "او عینک آفتابی و یک کلاه آبی دارد." },
+        { type: "qa", img: "last_photo_p4.jpg", time: "", q: "Does the man say anything to Pam?", qFa: "آیا آن مرد چیزی به پم می‌گوید؟", a: "No, he goes across the road without a word.", aFa: "نه، او بدون هیچ حرفی از خیابان رد می‌شود." },
+        // --- Page 5 ---
+        { type: "text", img: "last_photo_p5.jpg", en: "'Come on,' says Martin. 'Let’s find our bus.' They go into the bus station. 'Look,' says Martin. 'There’s that man again. He’s getting into that bus. He’s going to Aberdeen. That’s in Scotland.' 'Good,' says Pam. 'Far from here and far from me!' She is angry with the man.", fa: "مارتین می‌گوید: «بیا برویم اتوبوس‌مان را پیدا کنیم.» آن‌ها وارد ایستگاه اتوبوس می‌شوند. مارتین می‌گوید: «نگاه کن! آن مرد دوباره آنجاست. دارد سوار آن اتوبوس می‌شود. او دارد می‌رود اِبردین، که در اسکاتلند است.» پم می‌گوید: «خوبه! دور از اینجا و دور از من!» او از آن مرد عصبانی است." },
+        { type: "qa", img: "last_photo_p5.jpg", time: "", q: "Where do Martin and Pam go to find their bus?", qFa: "مارتین و پم برای پیدا کردن اتوبوسشان به کجا می‌روند؟", a: "They go into the bus station.", aFa: "آن‌ها وارد ایستگاه اتوبوس می‌شوند." },
+        { type: "qa", img: "last_photo_p5.jpg", time: "", q: "Where is the man going?", qFa: "آن مرد به کجا می‌رود؟", a: "He is going to Aberdeen.", aFa: "او به ابردین می‌رود." },
+        { type: "qa", img: "last_photo_p5.jpg", time: "", q: "Where is Aberdeen?", qFa: "ابردین کجاست؟", a: "It is in Scotland.", aFa: "در اسکاتلند است." },
+        { type: "qa", img: "last_photo_p5.jpg", time: "", q: "How does Pam feel about the man?", qFa: "احساس پم نسبت به آن مرد چیست؟", a: "She is angry with the man.", aFa: "او از آن مرد عصبانی است." }
       ]
     };
 
@@ -2529,6 +2554,14 @@
       }
       setTimeout(nextBatch, 120);
     }
+
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get("story") === "last-photo-1") {
+        const b2Node = ALL_NODES.find(x => x.id === "b2");
+        if (b2Node) setTimeout(() => startNode(b2Node), 80);
+      }
+    } catch (_) {}
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations()
