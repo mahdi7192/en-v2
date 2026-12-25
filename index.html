@@ -1646,6 +1646,11 @@
       const e = String(expected || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim();
       const s = String(spoken || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim();
       if (!e || !s || s.split(" ").length < 2) return false;
+      // Allow short natural answers that drop leading subject+verb (e.g. "Saturday afternoon", "in Cambridge", "angry", "a camera")
+      const stripLead = t => t.replace(/^(?:it is|they are|he is|she is|we are|i am|yes|no|because|she has got|he has got|she has|he has|she wants|he wants|she says|he says|they go|he goes|she gets|he gets)\s+/, "").trim();
+      const sCore = stripLead(s);
+      const eCore = stripLead(e);
+      if (sCore && eCore && (sCore === eCore || eCore.startsWith(sCore) || sCore.startsWith(eCore))) return true;
       // Allow verb-only answers without the object, e.g. "he is driving" for "he is driving his car"
       // or "he is eating" for "he is eating lunch"
       const sWords = s.split(" ");
@@ -2111,10 +2116,12 @@
         activeRec = null;
       }
       const myRunId = ++autoListenRunId;
-      // Short silence guard (350ms) so the mic never hears the end of the question audio
+      // Silence guard (500ms) so the mic never hears the end of the question audio
       autoListenTimer = setTimeout(() => {
         autoListenTimer = null;
         if (myRunId !== autoListenRunId || app.revealed) return;
+        const bar = document.querySelector(`.eval-bar[data-eval-key="${evalKey}"]`);
+        const micBtn = bar?.querySelector(".mic-eval-btn:not([data-retry-eval])");
         try {
           if (window.speechSynthesis && window.speechSynthesis.speaking) {
             window.speechSynthesis.cancel();
@@ -2124,6 +2131,9 @@
           rec.lang = "en-US";
           rec.interimResults = true;
           rec.maxAlternatives = 1;
+          rec.onstart = () => {
+            if (micBtn) micBtn.textContent = "🎙 در حال گوش دادن...";
+          };
           rec.onresult = ev => {
             let bestText = "";
             let bestConf = 0;
@@ -2146,11 +2156,19 @@
             playEvalFeedback(res.cls, res.label, () => {});
           }
         };
-        rec.onerror = () => { if (activeRec === rec) activeRec = null; };
-        rec.onend = () => { if (activeRec === rec) activeRec = null; };
-        rec.start();
-        } catch (_) {}
-      }, 350);
+          rec.onerror = () => {
+            if (activeRec === rec) activeRec = null;
+            if (micBtn) micBtn.textContent = "🎤 پاسخ با صدا";
+          };
+          rec.onend = () => {
+            if (activeRec === rec) activeRec = null;
+            if (micBtn) micBtn.textContent = "🎤 پاسخ با صدا";
+          };
+          rec.start();
+        } catch (_) {
+          if (micBtn) micBtn.textContent = "🎤 پاسخ با صدا";
+        }
+      }, 500);
     }
 
     function startWaitTimer(pairsCount, answerToSpeak) {
