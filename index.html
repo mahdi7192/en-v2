@@ -1676,7 +1676,30 @@
       if (howRe.test(e) && howRe.test(s) && s.split(" ").length >= 2) return true;
       return false;
     }
+    function hasMissingProperNoun(expected, spoken) {
+      const kind = app.node && app.node.kind;
+      if (kind !== "reading" && kind !== "book") return false;
+      const cleanExpected = String(expected || "").replace(/[^A-Za-z0-9'\s]/g, " ").trim();
+      const words = cleanExpected.split(/\s+/).filter(Boolean);
+      const knownProper = new Set(["martin","pam","ali","cambridge","aberdeen","scotland","saturday","sunday","monday","tuesday","wednesday","thursday","friday"]);
+      const required = [];
+      words.forEach((w, idx) => {
+        const lower = w.toLowerCase();
+        if (lower === "i") return;
+        if (knownProper.has(lower) || (idx > 0 && /^[A-Z]/.test(w))) {
+          if (!required.includes(lower)) required.push(lower);
+        }
+      });
+      if (!required.length) return false;
+      const sTokens = new Set(
+        String(spoken || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).filter(Boolean)
+      );
+      return required.some(name => !sTokens.has(name));
+    }
     function evaluateSpoken(expected, spoken) {
+      if (hasMissingProperNoun(expected, spoken)) {
+        return { cls: "wrong", label: "wrong" };
+      }
       let diff = wordDiffCount(expected, spoken);
       if (diff > 0 && isFlexibleValidAnswer(expected, spoken)) diff = 0;
       if (diff === 0) return { cls: "excellent", label: "excellent" };
