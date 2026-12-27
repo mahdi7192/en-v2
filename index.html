@@ -1889,6 +1889,7 @@
     }
 
     let currentAudio = null;
+    let activeTtsState = null;
 
     function getActiveRate() {
       return app.playbackRate;
@@ -1911,6 +1912,13 @@
         btn.classList.toggle("active", Number(btn.getAttribute("data-rate")) === rate);
       });
       if (currentAudio) currentAudio.playbackRate = rate;
+      if (activeTtsState && ("speechSynthesis" in window) && window.speechSynthesis.speaking) {
+        const st = activeTtsState;
+        const remaining = st.text.slice(st.charIdx || 0).trim();
+        if (remaining) {
+          speakFallbackTTS(remaining, st.onDone);
+        }
+      }
     }
 
     function bindSpeedButtons(rootEl) {
@@ -1936,10 +1944,25 @@
         return;
       }
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const state = { text: String(text || ""), charIdx: 0, onDone };
+      activeTtsState = state;
+      const u = new SpeechSynthesisUtterance(state.text);
       u.lang = "en-US";
       const rate = getActiveRate();
       u.rate = 0.94 * rate;
+      u.onboundary = e => {
+        if (activeTtsState === state && typeof e.charIndex === "number") {
+          state.charIdx = e.charIndex;
+        }
+      };
+      u.onend = () => {
+        if (activeTtsState === state) activeTtsState = null;
+        if (onDone) onDone();
+      };
+      u.onerror = () => {
+        if (activeTtsState === state) activeTtsState = null;
+        if (onDone) onDone();
+      };
       const voices = window.speechSynthesis.getVoices();
       const preferred = voices.find(v => v.name.includes("Google US English"))
         || voices.find(v => v.lang === "en-US" && (v.name.includes("Natural") || v.name.includes("Premium") || v.name.includes("Enhanced") || v.name.includes("Ava")))
