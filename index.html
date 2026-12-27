@@ -1325,7 +1325,7 @@
       ],
       b3: [
         // --- Intro Cover Page ---
-        { type: "text", img: "last_photo_cover.jpg", en: "The Last Photo — Part 2 (Pages 6–10)", fa: "درس ۱۲: داستان آخرین عکس — قسمت ۲. به دقت به صوت هر صفحه با سرعت مناسب گوش داده و متن را چند بار بخوانید، سپس به سوالات در فرصت داده شده پاسخ دهید. در صورتی که پاسخ شما صحیح نبود کلید تکرار را بزنید و پاسخ صحیح را بدهید. شما می‌توانید با کلیک روی هر لغت معنی آن لغت را دیده و تلفظ آن را بشنوید." },
+        { type: "text", isIntro: true, img: "last_photo_cover.jpg", en: "The Last Photo — Part 2 (Pages 6–10)", fa: "درس ۱۲: داستان آخرین عکس — قسمت ۲<br>به دقت به صوت هر صفحه با سرعت مناسب گوش داده و متن را چند بار بخوانید، سپس به سوالات در فرصت داده شده پاسخ دهید. در صورتی که پاسخ شما صحیح نبود کلید تکرار را بزنید و پاسخ صحیح را بدهید. شما می‌توانید با کلیک روی هر لغت معنی آن لغت را دیده و تلفظ آن را بشنوید." },
         // --- Page 6 ---
         { type: "text", img: "last_photo_p6.jpg", en: "Three days later, on Tuesday, Pam has got her photos from the shop. 'Look at these,' she says to Martin. 'They’re the photos of us in Cambridge.' 'Oh, these are all very good,' says Martin. 'But not this last one,' says Pam. 'Look, it’s that man with the rucksack.'", fa: "سه روز بعد، روز سه‌شنبه، پَم عکس‌هایش را از عکاسی می‌گیرد. به مارتین می‌گوید: «به این‌ها نگاه کن. این‌ها عکس‌های ما در کمبریج هستند.» مارتین می‌گوید: «اوه، این‌ها همه خیلی خوب هستند.» پم می‌گوید: «اما نه این آخری. نگاه کن، آن مرد کوله‌پشتی‌به‌دوش است.»" },
         { type: "qa", img: "last_photo_p6.jpg", time: "", q: "What day does Pam get her photos from the shop?", qFa: "پم چه روزی عکس‌هایش را از عکاسی می‌گیرد؟", a: "She gets them on Tuesday.", aFa: "او آن‌ها را روز سه‌شنبه می‌گیرد." },
@@ -2509,9 +2509,9 @@
               </div>
             </div>
             <div class="story-paragraph">${linkWords(step.en)}</div>
-            ${speedHtml}
+            ${step.isIntro ? `<div class="fa-meaning-box" style="text-align:right; line-height:1.85; font-size:0.95rem;">${step.fa}</div>` : `${speedHtml}
             <button type="button" class="fa-pill-btn" id="faToggleBtn">مشاهده معنی فارسی &nbsp;文A</button>
-            ${app.showFa ? `<div class="fa-meaning-box">${step.fa}</div>` : ""}
+            ${app.showFa ? `<div class="fa-meaning-box">${step.fa}</div>` : ""}`}
             ${navHtml}
           `;
         } else {
