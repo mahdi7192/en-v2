@@ -1053,7 +1053,8 @@
         desc: "تثبیت همان ساختارهای حال ساده و استمراری در قالب متن و داستان همراه با سوال و جواب",
         nodes: [
           { id: "b1", kind: "book", icon: "📖", shift: -1, title: "ریدینگ کوتاه: صبح زود علی", enSub: "Short Reading + Q&A" },
-          { id: "b2", kind: "book", icon: "📚", shift: 0,  title: "داستان آخرین عکس — قسمت ۱ (صفحه ۱ تا ۵)", enSub: "The Last Photo • Part 1 (20 Q&A)" }
+          { id: "b2", kind: "book", icon: "📚", shift: 0,  title: "داستان آخرین عکس — قسمت ۱ (صفحه ۱ تا ۵)", enSub: "The Last Photo • Part 1 (20 Q&A)" },
+          { id: "b3", kind: "book", icon: "📚", shift: 1,  title: "داستان آخرین عکس — قسمت ۲ (صفحه ۶ تا ۱۰)", enSub: "The Last Photo • Part 2 (20 Q&A)" }
         ]
       }
     ];
@@ -1321,6 +1322,38 @@
         { type: "qa", img: "last_photo_p5.jpg", time: "", q: "Where is the man going?", qFa: "آن مرد به کجا می‌رود؟", a: "He is going to Aberdeen.", aFa: "او به ابردین می‌رود." },
         { type: "qa", img: "last_photo_p5.jpg", time: "", q: "Where is Aberdeen?", qFa: "ابردین کجاست؟", a: "It is in Scotland.", aFa: "در اسکاتلند است." },
         { type: "qa", img: "last_photo_p5.jpg", time: "", q: "How does Pam feel about the man?", qFa: "احساس پم نسبت به آن مرد چیست؟", a: "She is angry with the man.", aFa: "او از آن مرد عصبانی است." }
+      ],
+      b3: [
+        // --- Page 6 ---
+        { type: "text", img: "last_photo_p6.jpg", en: "Three days later, on Tuesday, Pam has got her photos from the shop. 'Look at these,' she says to Martin. 'They’re the photos of us in Cambridge.' 'Oh, these are all very good,' says Martin. 'But not this last one,' says Pam. 'Look, it’s that man with the rucksack.'", fa: "سه روز بعد، روز سه‌شنبه، پَم عکس‌هایش را از عکاسی می‌گیرد. به مارتین می‌گوید: «به این‌ها نگاه کن. این‌ها عکس‌های ما در کمبریج هستند.» مارتین می‌گوید: «اوه، این‌ها همه خیلی خوب هستند.» پم می‌گوید: «اما نه این آخری. نگاه کن، آن مرد کوله‌پشتی‌به‌دوش است.»" },
+        { type: "qa", img: "last_photo_p6.jpg", time: "", q: "What day does Pam get her photos from the shop?", qFa: "پم چه روزی عکس‌هایش را از عکاسی می‌گیرد؟", a: "She gets them on Tuesday.", aFa: "او آن‌ها را روز سه‌شنبه می‌گیرد." },
+        { type: "qa", img: "last_photo_p6.jpg", time: "", q: "Where are the photos from?", qFa: "عکس‌ها مربوط به کجا هستند؟", a: "They are photos of Pam and Martin in Cambridge.", aFa: "آن‌ها عکس‌های پم و مارتین در کمبریج هستند." },
+        { type: "qa", img: "last_photo_p6.jpg", time: "", q: "What does Martin think about most of the photos?", qFa: "نظر مارتین درباره بیشتر عکس‌ها چیست؟", a: "He thinks they are all very good.", aFa: "او فکر می‌کند همه آن‌ها خیلی خوب هستند." },
+        { type: "qa", img: "last_photo_p6.jpg", time: "", q: "Who is in the last photo?", qFa: "چه کسی در آخرین عکس است؟", a: "That man with the rucksack is in the last photo.", aFa: "آن مرد کوله‌پشتی‌به‌دوش در آخرین عکس است." },
+        // --- Page 7 ---
+        { type: "text", img: "last_photo_p7.jpg", en: "In the photo the man is in front of Martin. You cannot see Martin behind the man’s rucksack. 'Wait a minute,' says Martin. 'I know that face. It’s in the newspaper. Have you got it?' 'Today’s newspaper?' says Pam. 'Yes, it’s here. Why?' 'Yes, here he is. Look at this picture,' says Martin. Pam looks at the photo in the newspaper.", fa: "در عکس، آن مرد جلوی مارتین است. شما نمی‌توانید مارتین را پشت کوله‌پشتی آن مرد ببینید. مارتین می‌گوید: «یک لحظه صبر کن. من آن چهره را می‌شناسم. در روزنامه است. روزنامه را داری؟» پم می‌گوید: «روزنامه امروز؟ بله، اینجاست. چرا؟» مارتین می‌گوید: «بله، اینجاست. به این تصویر نگاه کن.» پم به عکس داخل روزنامه نگاه می‌کند." },
+        { type: "qa", img: "last_photo_p7.jpg", time: "", q: "Where is the man in the photo?", qFa: "آن مرد در عکس کجاست؟", a: "He is in front of Martin.", aFa: "او جلوی مارتین است." },
+        { type: "qa", img: "last_photo_p7.jpg", time: "", q: "Why can you not see Martin in the photo?", qFa: "چرا نمی‌توان مارتین را در عکس دید؟", a: "Because he is behind the man’s rucksack.", aFa: "چون او پشت کوله‌پشتی آن مرد است." },
+        { type: "qa", img: "last_photo_p7.jpg", time: "", q: "Where does Martin know the man’s face from?", qFa: "مارتین چهره آن مرد را از کجا می‌شناسد؟", a: "He knows it from the newspaper.", aFa: "او آن را از روزنامه می‌شناسد." },
+        { type: "qa", img: "last_photo_p7.jpg", time: "", q: "What does Pam look at?", qFa: "پم به چه چیزی نگاه می‌کند؟", a: "She looks at the photo in the newspaper.", aFa: "او به عکس داخل روزنامه نگاه می‌کند." },
+        // --- Page 8 ---
+        { type: "text", img: "last_photo_p8.jpg", en: "'Who’s that?' she asks. 'It says in the paper his name’s Alan Rook,' says Martin. 'And he works in a bank in London. But on Monday morning – yesterday morning – no Alan Rook! The people at the bank don’t know where he is. And they say he’s got a hundred thousand pounds with him. The police are looking for him, too.'", fa: "او می‌پرسد: «آن کیست؟» مارتین می‌گوید: «در روزنامه نوشته اسمش آلن روک است. و او در یک بانک در لندن کار می‌کند. اما صبح دوشنبه – صبح دیروز – هیچ خبری از آلن روک نبود! افراد داخل بانک نمی‌دانند او کجاست. و آن‌ها می‌گویند او صد هزار پوند همراهش دارد. پلیس هم دنبالش می‌گردد.»" },
+        { type: "qa", img: "last_photo_p8.jpg", time: "", q: "What is the man’s name in the newspaper?", qFa: "نام آن مرد در روزنامه چیست؟", a: "His name is Alan Rook.", aFa: "نام او آلن روک است." },
+        { type: "qa", img: "last_photo_p8.jpg", time: "", q: "Where does Alan Rook work?", qFa: "آلن روک کجا کار می‌کند؟", a: "He works in a bank in London.", aFa: "او در یک بانک در لندن کار می‌کند." },
+        { type: "qa", img: "last_photo_p8.jpg", time: "", q: "How much money has he got with him?", qFa: "او چقدر پول همراهش دارد؟", a: "He has got a hundred thousand pounds with him.", aFa: "او صد هزار پوند همراهش دارد." },
+        { type: "qa", img: "last_photo_p8.jpg", time: "", q: "Who is looking for him?", qFa: "چه کسانی دنبال او می‌گردند؟", a: "The police are looking for him.", aFa: "پلیس دنبال او می‌گردد." },
+        // --- Page 9 ---
+        { type: "text", img: "last_photo_p9.jpg", en: "'But is that the man in my photo?' asks Pam. 'He hasn’t got a beard and he hasn’t any hair.' 'Look at his ears. Look at his nose,' says Martin. 'It’s him. I know it is.' Martin has an idea. He takes a pencil and starts to draw on the newspaper. 'What are you doing?' asks Pam.", fa: "پم می‌پرسد: «اما آیا این همان مرد در عکس من است؟ او نه ریش دارد و نه مو.» مارتین می‌گوید: «به گوش‌هایش نگاه کن. به بینی‌اش نگاه کن. خودش است. مطمئنم خودش است.» مارتین یک فکر به سرش می‌زند. یک مداد برمی‌دارد و شروع به کشیدن روی روزنامه می‌کند. پم می‌پرسد: «داری چیکار می‌کنی؟»" },
+        { type: "qa", img: "last_photo_p9.jpg", time: "", q: "Why is Pam not sure it is the same man?", qFa: "چرا پم مطمئن نیست که این همان مرد است؟", a: "Because he has not got a beard and he has not any hair.", aFa: "چون او ریش و مو ندارد." },
+        { type: "qa", img: "last_photo_p9.jpg", time: "", q: "What does Martin tell Pam to look at?", qFa: "مارتین به پم می‌گوید به چه چیزهایی نگاه کند؟", a: "He tells her to look at his ears and his nose.", aFa: "او به او می‌گوید به گوش‌ها و بینی‌اش نگاه کند." },
+        { type: "qa", img: "last_photo_p9.jpg", time: "", q: "What does Martin take?", qFa: "مارتین چه چیزی برمی‌دارد؟", a: "He takes a pencil.", aFa: "او یک مداد برمی‌دارد." },
+        { type: "qa", img: "last_photo_p9.jpg", time: "", q: "What does Martin start to do with the pencil?", qFa: "مارتین با مداد شروع به چه کاری می‌کند؟", a: "He starts to draw on the newspaper.", aFa: "او شروع به کشیدن روی روزنامه می‌کند." },
+        // --- Page 10 ---
+        { type: "text", img: "last_photo_p10.jpg", en: "'Look,' says Martin. 'I’m putting dark glasses and a two-day beard on the man in this photo. Now I’m drawing a hat on his head. See? Now look at the two pictures.' 'You’re right,' says Pam. 'It’s him. It’s Alan Rook.' 'Come on,' says Martin. 'Let’s take these pictures to the police.'", fa: "مارتین می‌گوید: «نگاه کن. دارم روی عکس این مرد عینک تیره و ریش دوروزه می‌گذارم. حالا دارم یک کلاه روی سرش می‌کشم. می‌بینی؟ حالا به این دو تصویر نگاه کن.» پم می‌گوید: «حق با توست. خودش است. آلن روک است.» مارتین می‌گوید: «بیا برویم، این عکس‌ها را پیش پلیس ببریم.»" },
+        { type: "qa", img: "last_photo_p10.jpg", time: "", q: "What does Martin put on the man in the photo?", qFa: "مارتین روی عکس مرد چه چیزهایی می‌گذارد؟", a: "He puts dark glasses and a two-day beard on him.", aFa: "او عینک تیره و ریش دوروزه روی او می‌گذارد." },
+        { type: "qa", img: "last_photo_p10.jpg", time: "", q: "What does Martin draw on the man’s head?", qFa: "مارتین روی سر مرد چه می‌کشد؟", a: "He draws a hat on his head.", aFa: "او یک کلاه روی سرش می‌کشد." },
+        { type: "qa", img: "last_photo_p10.jpg", time: "", q: "Does Pam agree that it is Alan Rook?", qFa: "آیا پم موافق است که او آلن روک است؟", a: "Yes, she says it is Alan Rook.", aFa: "بله، او می‌گوید که آلن روک است." },
+        { type: "qa", img: "last_photo_p10.jpg", time: "", q: "Where do Martin and Pam want to take the pictures?", qFa: "مارتین و پم می‌خواهند عکس‌ها را به کجا ببرند؟", a: "They want to take them to the police.", aFa: "آن‌ها می‌خواهند آن‌ها را پیش پلیس ببرند." }
       ]
     };
 
@@ -1903,7 +1936,7 @@
         return;
       }
       stopAudio();
-      if (app.node && app.node.id === "b2") {
+      if (app.node && (app.node.id === "b2" || app.node.id === "b3")) {
         speakFallbackTTS(text, onDone);
         return;
       }
@@ -2613,6 +2646,9 @@
       const params = new URLSearchParams(window.location.search);
       if (params.get("story") === "last-photo-1") {
         return ALL_NODES.find(x => x.id === "b2") || null;
+      }
+      if (params.get("story") === "last-photo-2") {
+        return ALL_NODES.find(x => x.id === "b3") || null;
       }
       const raw = params.get("lesson") || window.location.hash.replace(/^#(?:lesson=)?/, "");
       if (!raw) return null;
