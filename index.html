@@ -1550,13 +1550,40 @@
       they: "آن‌ها", together: "با هم", travel: "سفر کردن", trees: "درختان", two: "دو",
       vegetables: "سبزیجات", very: "خیلی", views: "مناظر", visits: "دیدار می‌کند",
       wake: "بیدار شدن", walk: "قدم زدن", washes: "می‌شوید", way: "راه / روش",
-      why: "چرا", year: "سال"
+      why: "چرا", year: "سال",
+      agree: "موافق بودن", alan: "آلن", any: "هیچ / هر", asks: "می‌پرسد",
+      bank: "بانک", beard: "ریش", behind: "پشت", cambridge: "کمبریج",
+      can: "می‌تواند", cannot: "نمی‌تواند", dark: "تیره", days: "روزها",
+      draw: "کشیدن (نقاشی)", drawing: "در حال کشیدن", draws: "می‌کشد",
+      ears: "گوش‌ها", front: "جلو", glasses: "عینک", got: "گرفت / دارد",
+      hair: "مو", "hasn't": "ندارد", hat: "کلاه", "he's": "او ... است / دارد",
+      head: "سر", here: "اینجا", hundred: "صد", "i'm": "من هستم",
+      idea: "ایده / فکر", "it's": "آن ... است", know: "دانستن / شناختن",
+      knows: "می‌داند / می‌شناسد", last: "آخرین", later: "بعدتر",
+      "let's": "بیا / بیایید", london: "لندن", looking: "در حال نگاه / جستجو",
+      looks: "نگاه می‌کند", man: "مرد", "man's": "مال آن مرد",
+      martin: "مارتین", monday: "دوشنبه", most: "بیشتر", much: "چقدر / زیاد",
+      name: "نام / اسم", "name's": "اسمش ... است", newspaper: "روزنامه",
+      nose: "بینی", oh: "اوه", one: "یک / یکی", pam: "پَم",
+      paper: "کاغذ / روزنامه", pencil: "مداد", people: "مردم / افراد",
+      photo: "عکس", photos: "عکس‌ها", picture: "تصویر / عکس",
+      pictures: "تصاویر / عکس‌ها", police: "پلیس", pounds: "پوند (واحد پول)",
+      put: "گذاشتن", puts: "می‌گذارد", putting: "در حال گذاشتن",
+      rook: "روک", rucksack: "کوله‌پشتی", same: "همان / یکسان",
+      say: "گفتن", says: "می‌گوید", she: "او (زن)", shop: "مغازه / عکاسی",
+      start: "شروع کردن", starts: "شروع می‌کند", sure: "مطمئن",
+      takes: "برمی‌دارد / می‌گیرد", tells: "می‌گوید", these: "این‌ها",
+      "they're": "آن‌ها هستند", thinks: "فکر می‌کند", this: "این",
+      thousand: "هزار", three: "سه", "today's": "مال امروز",
+      too: "هم / همچنین", tuesday: "سه‌شنبه", us: "ما",
+      wait: "صبر کردن", who: "چه کسی", "who's": "چه کسی است",
+      works: "کار می‌کند", yesterday: "دیروز", "you're": "تو هستی / شما هستید"
     };
 
     function linkWords(text) {
       if (!text) return "";
-      return String(text).replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, word => {
-        const key = word.toLowerCase();
+      return String(text).replace(/[A-Za-z]+(?:['’][A-Za-z]+)?/g, word => {
+        const key = word.toLowerCase().replace(/’/g, "'");
         const mean = WORD_DICT[key];
         if (!mean) return word;
         return `<span class="w-tap" data-w="${key}">${word}</span>`;
@@ -2103,25 +2130,21 @@
               osc.stop(now + start + dur + 0.02);
             }
           } else {
-            // Soft regretful "oh..." descending sigh
-            const osc = evalAudioCtx.createOscillator();
-            const filter = evalAudioCtx.createBiquadFilter();
-            const gain = evalAudioCtx.createGain();
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(300, now);
-            osc.frequency.exponentialRampToValueAtTime(165, now + 0.55);
-            filter.type = "bandpass";
-            filter.frequency.setValueAtTime(520, now);
-            filter.frequency.exponentialRampToValueAtTime(340, now + 0.55);
-            filter.Q.value = 3.2;
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.18, now + 0.05);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-            osc.connect(filter);
-            filter.connect(gain);
-            gain.connect(evalAudioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.6);
+            // Clean, gentle two-tone descending chime for wrong answer (replaces muddy sawtooth sigh)
+            const notes = [[330.0, 0, 0.11], [261.63, 0.11, 0.15]];
+            for (const [freq, start, dur] of notes) {
+              const osc = evalAudioCtx.createOscillator();
+              const gain = evalAudioCtx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now + start);
+              gain.gain.setValueAtTime(0.001, now + start);
+              gain.gain.exponentialRampToValueAtTime(0.11, now + start + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+              osc.connect(gain);
+              gain.connect(evalAudioCtx.destination);
+              osc.start(now + start);
+              osc.stop(now + start + dur + 0.02);
+            }
           }
         }
       } catch (_) {}
