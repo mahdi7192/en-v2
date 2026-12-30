@@ -1054,7 +1054,8 @@
         nodes: [
           { id: "b1", kind: "book", icon: "📖", shift: -1, title: "ریدینگ کوتاه: صبح زود علی", enSub: "Short Reading + Q&A" },
           { id: "b2", kind: "book", icon: "📚", shift: 0,  title: "داستان آخرین عکس — قسمت ۱ (صفحه ۱ تا ۵)", enSub: "The Last Photo • Part 1 (20 Q&A)" },
-          { id: "b3", kind: "book", icon: "📚", shift: 1,  title: "داستان آخرین عکس — قسمت ۲ (صفحه ۶ تا ۱۰)", enSub: "The Last Photo • Part 2 (20 Q&A)" }
+          { id: "b3", kind: "book", icon: "📚", shift: 1,  title: "داستان آخرین عکس — قسمت ۲ (صفحه ۶ تا ۱۰)", enSub: "The Last Photo • Part 2 (20 Q&A)" },
+          { id: "b4", kind: "book", icon: "📚", shift: 0,  title: "داستان آخرین عکس — قسمت ۳ (صفحه ۱۱ تا ۱۵)", enSub: "The Last Photo • Part 3 (20 Q&A)" }
         ]
       }
     ];
@@ -1356,6 +1357,40 @@
         { type: "qa", img: "last_photo_p10.jpg", time: "", q: "What does Martin draw on the man’s head?", qFa: "مارتین روی سر مرد چه می‌کشد؟", a: "He draws a hat on his head.", aFa: "او یک کلاه روی سرش می‌کشد." },
         { type: "qa", img: "last_photo_p10.jpg", time: "", q: "Does Pam agree that it is Alan Rook?", qFa: "آیا پم موافق است که او آلن روک است؟", a: "Yes, she says it is Alan Rook.", aFa: "بله، او می‌گوید که آلن روک است." },
         { type: "qa", img: "last_photo_p10.jpg", time: "", q: "Where do Martin and Pam want to take the pictures?", qFa: "مارتین و پم می‌خواهند عکس‌ها را به کجا ببرند؟", a: "They want to take them to the police.", aFa: "آن‌ها می‌خواهند آن‌ها را پیش پلیس ببرند." }
+      ],
+      b4: [
+        // --- Intro Cover Page ---
+        { type: "text", isIntro: true, img: "last_photo_cover.jpg", en: "The Last Photo — Part 3 (Pages 11–15)", fa: "داستان آخرین عکس — قسمت ۳ (پایانی)<br>به دقت به صوت هر صفحه با سرعت مناسب گوش داده و متن را چند بار بخوانید، سپس به سوالات در فرصت داده شده پاسخ دهید. در صورتی که پاسخ شما صحیح نبود کلید تکرار را بزنید و پاسخ صحیح را بدهید. شما می‌توانید با کلیک روی هر لغت معنی آن لغت را دیده و تلفظ آن را بشنوید." },
+        // --- Page 11 ---
+        { type: "text", img: "last_photo_p11.jpg", en: "At the police station Pam and Martin speak to a policeman. They put Pam’s photo and the newspaper on the table and they tell their story. 'That’s Alan Rook,' says the policeman. 'In Cambridge at 5 o’clock on Saturday. The big question is – where is he now?'", fa: "در اداره پلیس پم و مارتین با یک مأمور پلیس صحبت می‌کنند. آن‌ها عکس پم و روزنامه را روی میز می‌گذارند و ماجرایشان را تعریف می‌کنند. مأمور پلیس می‌گوید: «این آلن روک است. روز شنبه ساعت ۵ در کمبریج. سؤال بزرگ این است که او الان کجاست؟»" },
+        { type: "qa", img: "last_photo_p11.jpg", time: "", q: "Where do Pam and Martin speak to a policeman?", qFa: "پم و مارتین کجا با مأمور پلیس صحبت می‌کنند؟", a: "At the police station.", aFa: "در اداره پلیس." },
+        { type: "qa", img: "last_photo_p11.jpg", time: "", q: "What do they put on the table?", qFa: "آن‌ها چه چیزهایی روی میز می‌گذارند؟", a: "Pam's photo and the newspaper.", aFa: "عکس پم و روزنامه." },
+        { type: "qa", img: "last_photo_p11.jpg", time: "", q: "Who is the man in the photo?", qFa: "مرد توی عکس کیست؟", a: "He is Alan Rook.", aFa: "او آلن روک است." },
+        { type: "qa", img: "last_photo_p11.jpg", time: "", q: "What is the policeman's big question?", qFa: "سؤال بزرگ مأمور پلیس چیست؟", a: "Where is Alan Rook now?", aFa: "آلن روک الان کجاست؟" },
+        // --- Page 12 ---
+        { type: "text", img: "last_photo_p12.jpg", en: "'We think we know. He’s in Scotland, in Aberdeen,' says Pam. 'Or he’s near there.' They tell the policeman about the man and the bus to Aberdeen. 'He’s got a rucksack and a tent on his back in the photo,' says the policeman. 'He isn’t living in a hotel. He’s camping. If we’re lucky, he’s still in Scotland. I must make a telephone call.'", fa: "پم می‌گوید: «فکر می‌کنیم می‌دانیم. او در اسکاتلند، در ابردین است. یا نزدیک آنجا.» آن‌ها درباره آن مرد و اتوبوس ابردین به مأمور پلیس می‌گویند. مأمور پلیس می‌گوید: «او در عکس یک کوله‌پشتی و یک چادر روی دوشش دارد. او در هتل زندگی نمی‌کند. دارد کمپ می‌زند. اگر خوش‌شانس باشیم، هنوز در اسکاتلند است. باید یک تماس تلفنی بگیرم.»" },
+        { type: "qa", img: "last_photo_p12.jpg", time: "", q: "Where does Pam think Alan Rook is?", qFa: "پم فکر می‌کند آلن روک کجاست؟", a: "In Scotland, in Aberdeen.", aFa: "در اسکاتلند، در ابردین." },
+        { type: "qa", img: "last_photo_p12.jpg", time: "", q: "What has Alan Rook got on his back in the photo?", qFa: "آلن روک در عکس چه چیزی روی دوشش دارد؟", a: "A rucksack and a tent.", aFa: "یک کوله‌پشتی و یک چادر." },
+        { type: "qa", img: "last_photo_p12.jpg", time: "", q: "Is Alan Rook living in a hotel?", qFa: "آیا آلن روک در هتل زندگی می‌کند؟", a: "No, he is camping.", aFa: "نه، او دارد کمپ می‌زند." },
+        { type: "qa", img: "last_photo_p12.jpg", time: "", q: "What must the policeman do now?", qFa: "مأمور پلیس الان باید چه کار کند؟", a: "He must make a telephone call.", aFa: "او باید یک تماس تلفنی بگیرد." },
+        // --- Page 13 ---
+        { type: "text", img: "last_photo_p13.jpg", en: "The policeman telephones the police station in Aberdeen. 'Alan Rook’s in Scotland,' he says. 'We think he’s camping near Aberdeen. He’s got a short beard now.' The next day the police in Aberdeen find Alan Rook in a tent in the mountains near Aberdeen. The money from the bank is in his rucksack.", fa: "مأمور پلیس به اداره پلیس در ابردین زنگ می‌زند. او می‌گوید: «آلن روک در اسکاتلند است. فکر می‌کنیم نزدیک ابردین کمپ زده است. او الان ریش کوتاه دارد.» روز بعد پلیس ابردین آلن روک را در یک چادر در کوهستان نزدیک ابردین پیدا می‌کند. پول بانک داخل کوله‌پشتی اوست." },
+        { type: "qa", img: "last_photo_p13.jpg", time: "", q: "Who does the policeman telephone?", qFa: "مأمور پلیس به کجا زنگ می‌زند؟", a: "The police station in Aberdeen.", aFa: "اداره پلیس در ابردین." },
+        { type: "qa", img: "last_photo_p13.jpg", time: "", q: "What does Alan Rook look like now?", qFa: "ظاهر آلن روک الان چطور است؟", a: "He has got a short beard now.", aFa: "او الان ریش کوتاه دارد." },
+        { type: "qa", img: "last_photo_p13.jpg", time: "", q: "Where do the police find Alan Rook the next day?", qFa: "پلیس روز بعد آلن روک را کجا پیدا می‌کند؟", a: "In a tent in the mountains near Aberdeen.", aFa: "در یک چادر در کوهستان نزدیک ابردین." },
+        { type: "qa", img: "last_photo_p13.jpg", time: "", q: "Where is the money from the bank?", qFa: "پول بانک کجاست؟", a: "In his rucksack.", aFa: "داخل کوله‌پشتی او." },
+        // --- Page 14 ---
+        { type: "text", img: "last_photo_p14.jpg", en: "The next morning Pam and Martin’s story is in all the newspapers. There is Pam’s photo of Alan Rook at the bus station. There is a picture of Martin and Pam, too. In the newspaper it says: CAMERA GIRL GETS PHOTO OF ROOK. POLICE IN ABERDEEN FIND BANK MONEY.", fa: "صبح روز بعد داستان پم و مارتین در همه روزنامه‌ها چاپ می‌شود. عکس پم از آلن روک در ایستگاه اتوبوس هم آنجا هست. عکسی از مارتین و پم هم هست. در روزنامه نوشته: دختر دوربین‌به‌دست از روک عکس گرفت. پلیس ابردین پول بانک را پیدا کرد." },
+        { type: "qa", img: "last_photo_p14.jpg", time: "", q: "Where is Pam and Martin's story the next morning?", qFa: "صبح روز بعد داستان پم و مارتین کجاست؟", a: "In all the newspapers.", aFa: "در همه روزنامه‌ها." },
+        { type: "qa", img: "last_photo_p14.jpg", time: "", q: "Whose photo is in the newspaper?", qFa: "عکس چه کسانی در روزنامه است؟", a: "Alan Rook, Martin and Pam.", aFa: "آلن روک، مارتین و پم." },
+        { type: "qa", img: "last_photo_p14.jpg", time: "", q: "What does the first headline say?", qFa: "تیتر اول روزنامه چه می‌گوید؟", a: "Camera girl gets photo of Rook.", aFa: "دختر دوربین‌به‌دست از روک عکس گرفت." },
+        { type: "qa", img: "last_photo_p14.jpg", time: "", q: "What does the second headline say?", qFa: "تیتر دوم روزنامه چه می‌گوید؟", a: "Police in Aberdeen find bank money.", aFa: "پلیس ابردین پول بانک را پیدا کرد." },
+        // --- Page 15 ---
+        { type: "text", img: "last_photo_p15.jpg", en: "The people at the bank are very happy. They give Pam and Martin a thousand pounds. 'My last photo’s a good one after all,' laughs Pam. 'Now I can buy a very good new camera.'", fa: "کارکنان بانک خیلی خوشحال می‌شوند. آن‌ها به پم و مارتین هزار پوند جایزه می‌دهند. پم می‌خندد و می‌گوید: «آخر سر عکس آخرم عکس خوبی از آب درآمد! حالا می‌توانم یک دوربین جدید خیلی خوب بخرم.»" },
+        { type: "qa", img: "last_photo_p15.jpg", time: "", q: "How do the people at the bank feel?", qFa: "کارکنان بانک چه احساسی دارند؟", a: "They are very happy.", aFa: "آن‌ها خیلی خوشحال هستند." },
+        { type: "qa", img: "last_photo_p15.jpg", time: "", q: "What do they give Pam and Martin?", qFa: "آن‌ها به پم و مارتین چه می‌دهند؟", a: "A thousand pounds.", aFa: "هزار پوند." },
+        { type: "qa", img: "last_photo_p15.jpg", time: "", q: "What does Pam say about her last photo?", qFa: "پم درباره آخرین عکسش چه می‌گوید؟", a: "It is a good one after all.", aFa: "آخر سر عکس خوبی از آب درآمد." },
+        { type: "qa", img: "last_photo_p15.jpg", time: "", q: "What can Pam buy now?", qFa: "پم الان چه می‌تواند بخرد؟", a: "A very good new camera.", aFa: "یک دوربین جدید خیلی خوب." }
       ]
     };
 
@@ -1592,7 +1627,14 @@
       "that's": "آن ... است", their: "مال آن‌ها", "there's": "آنجا هست",
       time: "زمان / ساعت", university: "دانشگاه", walks: "قدم می‌زند",
       wants: "می‌خواهد", was: "بود", wearing: "پوشیده", whose: "مال چه کسی",
-      without: "بدون", word: "کلمه / حرف"
+      without: "بدون", word: "کلمه / حرف",
+      camping: "کمپ زدن", first: "اول", girl: "دختر", give: "دادن",
+      headline: "تیتر روزنامه", hotel: "هتل", living: "زندگی کردن", lucky: "خوش‌شانس",
+      "martin's": "مال مارتین", pages: "صفحات", "pam's": "مال پم", part: "قسمت",
+      "photo's": "عکس است", policeman: "مأمور پلیس", "policeman's": "مال مأمور پلیس",
+      question: "سؤال", "rook's": "روک است", second: "دوم", still: "هنوز",
+      story: "داستان", table: "میز", telephone: "تلفن / تماس تلفنی",
+      telephones: "تلفن می‌زند", there: "آنجا", "we're": "ما هستیم"
     };
 
     function linkWords(text) {
@@ -2001,7 +2043,7 @@
         return;
       }
       stopAudio();
-      if (app.node && (app.node.id === "b2" || app.node.id === "b3")) {
+      if (app.node && (app.node.id === "b2" || app.node.id === "b3" || app.node.id === "b4")) {
         speakFallbackTTS(text, onDone);
         return;
       }
@@ -2710,6 +2752,9 @@
       }
       if (params.get("story") === "last-photo-2") {
         return ALL_NODES.find(x => x.id === "b3") || null;
+      }
+      if (params.get("story") === "last-photo-3") {
+        return ALL_NODES.find(x => x.id === "b4") || null;
       }
       const raw = params.get("lesson") || window.location.hash.replace(/^#(?:lesson=)?/, "");
       if (!raw) return null;
