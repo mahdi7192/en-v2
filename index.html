@@ -2575,9 +2575,9 @@
         } else {
           stageEl.innerHTML = `
             ${partHtml}
-            <div class="card-photo-box">
+            <div class="card-photo-box"${step.img.startsWith("after_") ? ' style="width:min(94vw, 500px); aspect-ratio: 3 / 1;"' : ""}>
               <div class="card-photo-inner">
-                <img src="./images/${step.img}?v=${MEDIA_VER}" alt="" width="300" height="400" decoding="async" fetchpriority="high" />
+                <img src="./images/${step.img}?v=${MEDIA_VER}" alt="" width="300" height="400"${step.img.startsWith("after_") ? ' style="object-fit:contain; background:#f8fafc;"' : ""} decoding="async" fetchpriority="high" />
                 ${step.time ? `<span class="photo-clock-tag">🕒 ${step.time}</span>` : ""}
                 <button type="button" class="photo-audio-btn" data-speak="${esc(step.q)}" aria-label="پخش سوال">${SPEAKER_SVG}</button>
               </div>
