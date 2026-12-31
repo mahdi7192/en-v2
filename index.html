@@ -1058,6 +1058,15 @@
           { id: "b3", kind: "book", icon: "📚", shift: 1,  title: "داستان آخرین عکس — قسمت ۲ (صفحه ۶ تا ۱۰)", enSub: "The Last Photo • Part 2 (20 Q&A)" },
           { id: "b4", kind: "book", icon: "📚", shift: 0,  title: "داستان آخرین عکس — قسمت ۳ (صفحه ۱۱ تا ۱۵)", enSub: "The Last Photo • Part 3 (20 Q&A)" }
         ]
+      },
+      {
+        optional: true,
+        kicker: "بخش جدید • سمعی و بصری",
+        title: "میان‌برهای طلایی گرامر انگلیسی",
+        desc: "آموزش سریع و کاربردی نکات مهم گرامر با نمایش تایپی هم‌زمان با صدا و تمرین تعاملی",
+        nodes: [
+          { id: "g1", kind: "grammar", icon: "✨", shift: 0, title: "درس ۱: تشخیص معلوم و مجهول", enSub: "Active vs Passive Shortcut" }
+        ]
       }
     ];
 
@@ -2443,8 +2452,181 @@
       }
     }
 
+    const GRAMMAR_DATA = {
+      g1: {
+        title: "درس ۱: تشخیص معلوم و مجهول با یک قانون طلایی",
+        slides: [
+          { type: "fa", text: "یکی از مباحث مهم و سخت گرامر انگلیسی که معمولاً زبان‌آموزان را دچار چالش می‌کند، بحث معلوم و مجهول است." },
+          { type: "fa", text: "در حالی که برای خواندن و درک متون انگلیسی با یک قانون ساده طلایی به‌راحتی می‌توان جملات معلوم را از جملات مجهول تشخیص داد." },
+          { type: "rule", text: "قانون طلایی: اگر بعد از فعل کمکی “be” و مشتقات آن (am, is, are, was, were, been, be, being) فعل اصلی “ing” گرفت، جمله معلوم است؛ اما اگر فعل اصلی بعد از “be” و مشتقاتش “ing” نگرفت، جمله مجهول است. در بیشتر مواردِ مجهول، فعل بعد از “be” به‌صورت “ed” (یا شکل سوم) می‌آید." },
+          { type: "en", text: "He is studying English.", note: "در این جمله بعد از “is” فعل اصلی “ing” گرفته است؛ پس جمله معلوم است، یعنی: او انگلیسی می‌خواند." },
+          { type: "en", text: "The door was closed and the music was cut.", note: "بعد از “was” فعل اصلی “ing” نگرفته است؛ پس جمله مجهول است، یعنی: در بسته شد و موسیقی قطع شد." }
+        ],
+        exercises: [
+          { en: "She is writing a letter.", ans: "active", exp: "بعد از «is» فعل «writing» با «ing» آمده است → معلوم." },
+          { en: "The window was broken yesterday.", ans: "passive", exp: "بعد از «was» فعل «broken» بدون «ing» آمده است → مجهول." },
+          { en: "They are watching TV now.", ans: "active", exp: "بعد از «are» فعل «watching» با «ing» آمده است → معلوم." },
+          { en: "English is spoken in many countries.", ans: "passive", exp: "بعد از «is» فعل «spoken» بدون «ing» آمده است → مجهول." },
+          { en: "The cake was made by my mother.", ans: "passive", exp: "بعد از «was» فعل «made» بدون «ing» آمده است → مجهول." }
+        ]
+      }
+    };
+
+    let grammarTwTimer = null;
+    function stopGrammarTw() {
+      if (grammarTwTimer) { clearTimeout(grammarTwTimer); grammarTwTimer = null; }
+      stopAudio();
+    }
+
+    function speakPersian(text, onDone) {
+      if (!("speechSynthesis" in window)) { if (onDone) onDone(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text || ""));
+      u.lang = "fa-IR";
+      u.rate = 0.96 * getActiveRate();
+      u.onend = () => { if (onDone) onDone(); };
+      u.onerror = () => { if (onDone) onDone(); };
+      const voices = window.speechSynthesis.getVoices();
+      const faVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith("fa"));
+      if (faVoice) u.voice = faVoice;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderGrammarLesson(n) {
+      const data = GRAMMAR_DATA[n.id];
+      document.getElementById("fsProgressFill").style.width = "100%";
+      stageEl.innerHTML = `
+        <div style="width:min(96vw,640px);margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(15,23,42,.06);">
+            <div style="font-weight:900;font-size:1.15rem;color:#0f172a;text-align:center;margin-bottom:6px;">✨ ${data.title}</div>
+            <div style="font-size:0.86rem;color:#64748b;text-align:center;margin-bottom:14px;">آموزش سمعی و بصری — متن هم‌زمان با صدا تایپ می‌شود</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
+              <button type="button" id="gwPlayBtn" class="fa-pill-btn" style="background:#2563eb;color:#fff;border-color:#2563eb;">▶️ پخش سمعی و بصری</button>
+              <button type="button" id="gwShowAllBtn" class="fa-pill-btn">⏭ نمایش کامل متن</button>
+              <button type="button" id="gwReplayBtn" class="fa-pill-btn">🔄 پخش مجدد</button>
+            </div>
+            <div id="gwBoard" style="display:flex;flex-direction:column;gap:10px;text-align:right;line-height:1.9;font-size:0.98rem;color:#1e293b;min-height:120px;"></div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(15,23,42,.06);">
+            <div style="font-weight:900;font-size:1.05rem;color:#0f172a;margin-bottom:12px;text-align:right;">📝 حالا با هم ۵ تمرین انجام می‌دهیم:</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              ${data.exercises.map((ex, i) => `
+                <div class="gw-ex-card" data-i="${i}" style="border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;background:#f8fafc;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;direction:ltr;margin-bottom:8px;">
+                    <span style="font-weight:800;font-size:1rem;color:#0f172a;">${i + 1}. ${ex.en}</span>
+                    <button type="button" class="mini-audio-inline" data-speak="${esc(ex.en)}" aria-label="پخش جمله">🔊</button>
+                  </div>
+                  <div style="display:flex;gap:8px;justify-content:flex-start;">
+                    <button type="button" class="gw-ans-btn fa-pill-btn" data-i="${i}" data-pick="active">معلوم (Active)</button>
+                    <button type="button" class="gw-ans-btn fa-pill-btn" data-i="${i}" data-pick="passive">مجهول (Passive)</button>
+                  </div>
+                  <div class="gw-fb" id="gwFb${i}" style="margin-top:8px;font-size:0.88rem;font-weight:700;display:none;"></div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const board = document.getElementById("gwBoard");
+      function buildSlideEl(s, fullText) {
+        const el = document.createElement("div");
+        if (s.type === "rule") {
+          el.style.cssText = "background:#fef9c3;border:1px solid #fde047;border-radius:12px;padding:12px 14px;font-weight:700;color:#713f12;";
+          el.textContent = fullText ? s.text : "";
+        } else if (s.type === "en") {
+          el.style.cssText = "background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;";
+          const enDiv = document.createElement("div");
+          enDiv.style.cssText = "direction:ltr;text-align:left;font-weight:900;font-size:1.08rem;color:#1d4ed8;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;";
+          enDiv.innerHTML = `<span class="gw-en-txt">${fullText ? s.text : ""}</span><button type="button" class="mini-audio-inline" data-speak="${esc(s.text)}">🔊</button>`;
+          const noteDiv = document.createElement("div");
+          noteDiv.className = "gw-note-txt";
+          noteDiv.style.cssText = "font-size:0.94rem;color:#1e293b;";
+          noteDiv.textContent = fullText ? s.note : "";
+          el.appendChild(enDiv);
+          el.appendChild(noteDiv);
+          enDiv.querySelector("[data-speak]").onclick = () => speak(s.text);
+        } else {
+          el.style.cssText = "padding:4px 2px;";
+          el.textContent = fullText ? s.text : "";
+        }
+        return el;
+      }
+
+      function showAll() {
+        stopGrammarTw();
+        board.innerHTML = "";
+        data.slides.forEach(s => board.appendChild(buildSlideEl(s, true)));
+      }
+
+      function runTypewriter(idx = 0) {
+        if (idx === 0) { stopGrammarTw(); board.innerHTML = ""; }
+        if (idx >= data.slides.length) return;
+        const s = data.slides[idx];
+        const el = buildSlideEl(s, false);
+        board.appendChild(el);
+        const target = s.type === "en" ? el.querySelector(".gw-en-txt") : el;
+        const full = s.text;
+        let ci = 0;
+        const typeStep = () => {
+          if (ci < full.length) {
+            target.textContent += full[ci++];
+            grammarTwTimer = setTimeout(typeStep, s.type === "en" ? 32 : 24);
+          } else if (s.type === "en" && s.note) {
+            const noteEl = el.querySelector(".gw-note-txt");
+            let ni = 0;
+            const noteStep = () => {
+              if (ni < s.note.length) {
+                noteEl.textContent += s.note[ni++];
+                grammarTwTimer = setTimeout(noteStep, 22);
+              }
+            };
+            noteStep();
+          }
+        };
+        typeStep();
+        if (s.type === "en") {
+          speakFallbackTTS(s.text, () => {
+            grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 650);
+          });
+        } else {
+          speakPersian(s.text, () => {
+            grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 500);
+          });
+        }
+      }
+
+      // Show full text initially so it's readable right away, ready for animated playback
+      showAll();
+      document.getElementById("gwPlayBtn").onclick = () => runTypewriter(0);
+      document.getElementById("gwReplayBtn").onclick = () => runTypewriter(0);
+      document.getElementById("gwShowAllBtn").onclick = showAll;
+
+      stageEl.querySelectorAll("[data-speak]").forEach(b => {
+        b.onclick = () => speakFallbackTTS(b.getAttribute("data-speak"));
+      });
+      stageEl.querySelectorAll(".gw-ans-btn").forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.getAttribute("data-i"));
+          const pick = btn.getAttribute("data-pick");
+          const ex = data.exercises[i];
+          const fb = document.getElementById("gwFb" + i);
+          const ok = pick === ex.ans;
+          fb.style.display = "block";
+          fb.style.color = ok ? "#15803d" : "#b91c1c";
+          fb.textContent = (ok ? "✅ آفرین! " : "❌ دقت کن! ") + ex.exp;
+          if (typeof playEvalSound === "function") playEvalSound(ok ? "ok" : "bad");
+        };
+      });
+    }
+
     function renderStage() {
       const n = app.node;
+      if (n.kind === "grammar") {
+        renderGrammarLesson(n);
+        return;
+      }
       const total = (n.kind === "book" || n.kind === "reading") ? BOOKS_DATA[n.id].length : ACTIVITIES.length;
       document.getElementById("fsProgressFill").style.width = `${((app.idx + 1) / total) * 100}%`;
 
@@ -2763,6 +2945,9 @@
 
     function getDirectLessonTarget() {
       const params = new URLSearchParams(window.location.search);
+      if (params.get("grammar") === "active-passive") {
+        return ALL_NODES.find(x => x.id === "g1") || null;
+      }
       if (params.get("story") === "last-photo-1") {
         return ALL_NODES.find(x => x.id === "b2") || null;
       }
