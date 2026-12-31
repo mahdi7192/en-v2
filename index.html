@@ -2605,18 +2605,31 @@
           const sp = makeSegSpan(seg, false);
           container.appendChild(sp);
           let ci = 0;
-          const speed = seg.lang === "en" ? 38 : 26;
+          const isEn = seg.lang === "en";
+          const speed = isEn ? 60 : 58;
+          let typeDone = false;
+          let voiceDone = false;
+          let moved = false;
+          function maybeNext() {
+            if (!moved && typeDone && voiceDone) {
+              moved = true;
+              grammarTwTimer = setTimeout(nextSeg, isEn ? 450 : 300);
+            }
+          }
           function typeChar() {
             if (ci < seg.text.length) {
               sp.textContent += seg.text[ci++];
               grammarTwTimer = setTimeout(typeChar, speed);
+            } else {
+              typeDone = true;
+              maybeNext();
             }
           }
           typeChar();
-          const speakFn = seg.lang === "en" ? speakFallbackTTS : speakPersian;
+          const speakFn = isEn ? speakFallbackTTS : speakPersian;
           speakFn(seg.text, () => {
-            sp.textContent = seg.text;
-            grammarTwTimer = setTimeout(nextSeg, 120);
+            voiceDone = true;
+            maybeNext();
           });
         }
         nextSeg();
@@ -2632,22 +2645,34 @@
           const enEl = el.querySelector(".gw-en-txt");
           const noteEl = el.querySelector(".gw-note-txt");
           let ci = 0;
+          let typeDone = false;
+          let voiceDone = false;
+          let moved = false;
+          function maybeNote() {
+            if (!moved && typeDone && voiceDone) {
+              moved = true;
+              playSegs(noteEl, s.noteSegs, () => {
+                grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 800);
+              });
+            }
+          }
           function typeEn() {
             if (ci < s.text.length) {
               enEl.textContent += s.text[ci++];
-              grammarTwTimer = setTimeout(typeEn, 36);
+              grammarTwTimer = setTimeout(typeEn, 60);
+            } else {
+              typeDone = true;
+              maybeNote();
             }
           }
           typeEn();
           speakFallbackTTS(s.text, () => {
-            enEl.textContent = s.text;
-            playSegs(noteEl, s.noteSegs, () => {
-              grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 600);
-            });
+            voiceDone = true;
+            maybeNote();
           });
         } else {
           playSegs(el, s.segs, () => {
-            grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 500);
+            grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 700);
           });
         }
       }
