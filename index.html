@@ -2456,11 +2456,39 @@
       g1: {
         title: "درس ۱: تشخیص معلوم و مجهول با یک قانون طلایی",
         slides: [
-          { type: "fa", text: "یکی از مباحث مهم و سخت گرامر انگلیسی که معمولاً زبان‌آموزان را دچار چالش می‌کند، بحث معلوم و مجهول است." },
-          { type: "fa", text: "در حالی که برای خواندن و درک متون انگلیسی با یک قانون ساده طلایی به‌راحتی می‌توان جملات معلوم را از جملات مجهول تشخیص داد." },
-          { type: "rule", text: "قانون طلایی: اگر بعد از فعل کمکی “be” و مشتقات آن (am, is, are, was, were, been, be, being) فعل اصلی “ing” گرفت، جمله معلوم است؛ اما اگر فعل اصلی بعد از “be” و مشتقاتش “ing” نگرفت، جمله مجهول است. در بیشتر مواردِ مجهول، فعل بعد از “be” به‌صورت “ed” (یا شکل سوم) می‌آید." },
-          { type: "en", text: "He is studying English.", note: "در این جمله بعد از “is” فعل اصلی “ing” گرفته است؛ پس جمله معلوم است، یعنی: او انگلیسی می‌خواند." },
-          { type: "en", text: "The door was closed and the music was cut.", note: "بعد از “was” فعل اصلی “ing” نگرفته است؛ پس جمله مجهول است، یعنی: در بسته شد و موسیقی قطع شد." }
+          { type: "fa", segs: [{ lang: "fa", text: "یکی از مباحث مهم و سخت گرامر انگلیسی که معمولاً زبان‌آموزان را دچار چالش می‌کند، بحث معلوم و مجهول است." }] },
+          { type: "fa", segs: [{ lang: "fa", text: "در حالی که برای خواندن و درک متون انگلیسی با یک قانون ساده طلایی به‌راحتی می‌توان جملات معلوم را از جملات مجهول تشخیص داد." }] },
+          { type: "rule", segs: [
+            { lang: "fa", text: "قانون طلایی: اگر بعد از فعل کمکی " },
+            { lang: "en", text: "be" },
+            { lang: "fa", text: " و مشتقات آن " },
+            { lang: "en", text: "am, is, are, was, were, been, be, being" },
+            { lang: "fa", text: " فعل اصلی " },
+            { lang: "en", text: "ing" },
+            { lang: "fa", text: " گرفت، جمله معلوم است؛ اما اگر فعل اصلی بعد از " },
+            { lang: "en", text: "be" },
+            { lang: "fa", text: " و مشتقاتش " },
+            { lang: "en", text: "ing" },
+            { lang: "fa", text: " نگرفت، جمله مجهول است. در بیشتر مواردِ مجهول، فعل بعد از " },
+            { lang: "en", text: "be" },
+            { lang: "fa", text: " به‌صورت " },
+            { lang: "en", text: "ed" },
+            { lang: "fa", text: " یا شکل سوم می‌آید." }
+          ] },
+          { type: "en", text: "He is studying English.", noteSegs: [
+            { lang: "fa", text: "در این جمله بعد از " },
+            { lang: "en", text: "is" },
+            { lang: "fa", text: " فعل اصلی " },
+            { lang: "en", text: "ing" },
+            { lang: "fa", text: " گرفته است؛ پس جمله معلوم است، یعنی: او انگلیسی می‌خواند." }
+          ] },
+          { type: "en", text: "The door was closed and the music was cut.", noteSegs: [
+            { lang: "fa", text: "بعد از " },
+            { lang: "en", text: "was" },
+            { lang: "fa", text: " فعل اصلی " },
+            { lang: "en", text: "ing" },
+            { lang: "fa", text: " نگرفته است؛ پس جمله مجهول است، یعنی: در بسته شد و موسیقی قطع شد." }
+          ] }
         ],
         exercises: [
           { en: "She is writing a letter.", ans: "active", exp: "بعد از «is» فعل «writing» با «ing» آمده است → معلوم." },
@@ -2530,11 +2558,20 @@
       `;
 
       const board = document.getElementById("gwBoard");
+      function makeSegSpan(seg, fullText) {
+        const sp = document.createElement("span");
+        if (seg.lang === "en") {
+          sp.style.cssText = "direction:ltr;unicode-bidi:embed;display:inline-block;background:#dbeafe;color:#1e40af;padding:0 6px;margin:0 2px;border-radius:6px;font-weight:800;";
+        }
+        sp.textContent = fullText ? seg.text : "";
+        return sp;
+      }
+
       function buildSlideEl(s, fullText) {
         const el = document.createElement("div");
         if (s.type === "rule") {
           el.style.cssText = "background:#fef9c3;border:1px solid #fde047;border-radius:12px;padding:12px 14px;font-weight:700;color:#713f12;";
-          el.textContent = fullText ? s.text : "";
+          if (fullText) s.segs.forEach(seg => el.appendChild(makeSegSpan(seg, true)));
         } else if (s.type === "en") {
           el.style.cssText = "background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;";
           const enDiv = document.createElement("div");
@@ -2543,13 +2580,13 @@
           const noteDiv = document.createElement("div");
           noteDiv.className = "gw-note-txt";
           noteDiv.style.cssText = "font-size:0.94rem;color:#1e293b;";
-          noteDiv.textContent = fullText ? s.note : "";
+          if (fullText) s.noteSegs.forEach(seg => noteDiv.appendChild(makeSegSpan(seg, true)));
           el.appendChild(enDiv);
           el.appendChild(noteDiv);
-          enDiv.querySelector("[data-speak]").onclick = () => speak(s.text);
+          enDiv.querySelector("[data-speak]").onclick = () => speakFallbackTTS(s.text);
         } else {
           el.style.cssText = "padding:4px 2px;";
-          el.textContent = fullText ? s.text : "";
+          if (fullText) s.segs.forEach(seg => el.appendChild(makeSegSpan(seg, true)));
         }
         return el;
       }
@@ -2560,38 +2597,56 @@
         data.slides.forEach(s => board.appendChild(buildSlideEl(s, true)));
       }
 
+      function playSegs(container, segs, onAllDone) {
+        let si = 0;
+        function nextSeg() {
+          if (si >= segs.length) { if (onAllDone) onAllDone(); return; }
+          const seg = segs[si++];
+          const sp = makeSegSpan(seg, false);
+          container.appendChild(sp);
+          let ci = 0;
+          const speed = seg.lang === "en" ? 38 : 26;
+          function typeChar() {
+            if (ci < seg.text.length) {
+              sp.textContent += seg.text[ci++];
+              grammarTwTimer = setTimeout(typeChar, speed);
+            }
+          }
+          typeChar();
+          const speakFn = seg.lang === "en" ? speakFallbackTTS : speakPersian;
+          speakFn(seg.text, () => {
+            sp.textContent = seg.text;
+            grammarTwTimer = setTimeout(nextSeg, 120);
+          });
+        }
+        nextSeg();
+      }
+
       function runTypewriter(idx = 0) {
         if (idx === 0) { stopGrammarTw(); board.innerHTML = ""; }
         if (idx >= data.slides.length) return;
         const s = data.slides[idx];
         const el = buildSlideEl(s, false);
         board.appendChild(el);
-        const target = s.type === "en" ? el.querySelector(".gw-en-txt") : el;
-        const full = s.text;
-        let ci = 0;
-        const typeStep = () => {
-          if (ci < full.length) {
-            target.textContent += full[ci++];
-            grammarTwTimer = setTimeout(typeStep, s.type === "en" ? 32 : 24);
-          } else if (s.type === "en" && s.note) {
-            const noteEl = el.querySelector(".gw-note-txt");
-            let ni = 0;
-            const noteStep = () => {
-              if (ni < s.note.length) {
-                noteEl.textContent += s.note[ni++];
-                grammarTwTimer = setTimeout(noteStep, 22);
-              }
-            };
-            noteStep();
-          }
-        };
-        typeStep();
         if (s.type === "en") {
+          const enEl = el.querySelector(".gw-en-txt");
+          const noteEl = el.querySelector(".gw-note-txt");
+          let ci = 0;
+          function typeEn() {
+            if (ci < s.text.length) {
+              enEl.textContent += s.text[ci++];
+              grammarTwTimer = setTimeout(typeEn, 36);
+            }
+          }
+          typeEn();
           speakFallbackTTS(s.text, () => {
-            grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 650);
+            enEl.textContent = s.text;
+            playSegs(noteEl, s.noteSegs, () => {
+              grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 600);
+            });
           });
         } else {
-          speakPersian(s.text, () => {
+          playSegs(el, s.segs, () => {
             grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 500);
           });
         }
