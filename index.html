@@ -1532,7 +1532,7 @@
     const WAIT_SECONDS = 3;
     const READING_WAIT_SECONDS = 5;
     const getCurrentWaitSeconds = () => (app.node?.kind === "reading" || app.node?.kind === "book" ? READING_WAIT_SECONDS : WAIT_SECONDS);
-    const MEDIA_VER = "20261231-1";
+    const MEDIA_VER = "20261231-2";
     const SPEAKER_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
 
     const WORD_DICT = {
@@ -2656,46 +2656,82 @@
         nextSeg();
       }
 
+      function typeSegsSmooth(container, segs, durationMs) {
+        const totalChars = segs.reduce((a, s) => a + s.text.length, 0) || 1;
+        const charDelay = Math.max(18, Math.min(75, Math.floor((durationMs * 0.92) / totalChars)));
+        let si = 0, ci = 0, sp = null;
+        function tick() {
+          if (si >= segs.length) return;
+          if (!sp) { sp = makeSegSpan(segs[si], false); container.appendChild(sp); }
+          if (ci < segs[si].text.length) {
+            sp.textContent += segs[si].text[ci++];
+            grammarTwTimer = setTimeout(tick, charDelay);
+          } else {
+            si++; ci = 0; sp = null;
+            grammarTwTimer = setTimeout(tick, charDelay);
+          }
+        }
+        tick();
+      }
+
       function runTypewriter(idx = 0) {
         if (idx === 0) { stopGrammarTw(); board.innerHTML = ""; }
         if (idx >= data.slides.length) return;
         const s = data.slides[idx];
         const el = buildSlideEl(s, false);
         board.appendChild(el);
-        if (s.type === "en") {
-          const enEl = el.querySelector(".gw-en-txt");
-          const noteEl = el.querySelector(".gw-note-txt");
-          let ci = 0;
-          let typeDone = false;
-          let voiceDone = false;
-          let moved = false;
-          function maybeNote() {
-            if (!moved && typeDone && voiceDone) {
-              moved = true;
-              playSegs(noteEl, s.noteSegs, idx, () => {
-                grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 650);
-              });
+        const url = `./audio/g1/g1_full_${idx}.mp3?v=${MEDIA_VER}`;
+        const a = new Audio(url);
+        a.playbackRate = getActiveRate();
+        grammarAudioEl = a;
+        let started = false;
+        const startTyping = () => {
+          if (started) return;
+          started = true;
+          const durMs = (a.duration && isFinite(a.duration) ? a.duration * 1000 : 4500) / (a.playbackRate || 1);
+          if (s.type === "en") {
+            const enEl = el.querySelector(".gw-en-txt");
+            const noteEl = el.querySelector(".gw-note-txt");
+            const combined = [{ lang: "en", text: s.text }, ...s.noteSegs];
+            let enDone = false;
+            const totalChars = combined.reduce((acc, g) => acc + g.text.length, 0) || 1;
+            const charDelay = Math.max(18, Math.min(75, Math.floor((durMs * 0.92) / totalChars)));
+            let ci = 0, si = 0, sp = null;
+            function tickEn() {
+              if (!enDone) {
+                if (ci < s.text.length) {
+                  enEl.textContent += s.text[ci++];
+                  grammarTwTimer = setTimeout(tickEn, charDelay);
+                  return;
+                }
+                enDone = true;
+              }
+              if (si >= s.noteSegs.length) return;
+              if (!sp) { sp = makeSegSpan(s.noteSegs[si], false); noteEl.appendChild(sp); ci = 0; }
+              if (ci < s.noteSegs[si].text.length) {
+                sp.textContent += s.noteSegs[si].text[ci++];
+                grammarTwTimer = setTimeout(tickEn, charDelay);
+              } else {
+                si++; sp = null;
+                grammarTwTimer = setTimeout(tickEn, charDelay);
+              }
             }
+            tickEn();
+          } else {
+            typeSegsSmooth(el, s.segs, durMs);
           }
-          function typeEn() {
-            if (ci < s.text.length) {
-              enEl.textContent += s.text[ci++];
-              grammarTwTimer = setTimeout(typeEn, 55);
-            } else {
-              typeDone = true;
-              maybeNote();
-            }
-          }
-          typeEn();
-          playGrammarMp3(`g1_s${idx}_en.mp3`, speakFallbackTTS, s.text, () => {
-            voiceDone = true;
-            maybeNote();
-          });
-        } else {
-          playSegs(el, s.segs, idx, () => {
-            grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 550);
-          });
-        }
+        };
+        a.onloadedmetadata = startTyping;
+        a.onended = () => {
+          if (grammarTwTimer) { clearTimeout(grammarTwTimer); grammarTwTimer = null; }
+          el.replaceWith(buildSlideEl(s, true));
+          grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 350);
+        };
+        a.onerror = () => {
+          startTyping();
+          grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 2500);
+        };
+        a.play().then(() => { if (!started) setTimeout(startTyping, 120); }).catch(() => startTyping());
       }
 
       // Show full text initially so it's readable right away, ready for animated playback
