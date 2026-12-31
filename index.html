@@ -2501,9 +2501,28 @@
     };
 
     let grammarTwTimer = null;
+    let grammarAudioEl = null;
     function stopGrammarTw() {
       if (grammarTwTimer) { clearTimeout(grammarTwTimer); grammarTwTimer = null; }
+      if (grammarAudioEl) { try { grammarAudioEl.pause(); grammarAudioEl.currentTime = 0; } catch (_) {} grammarAudioEl = null; }
       stopAudio();
+    }
+
+    function playGrammarMp3(fileName, fallbackFn, text, onDone) {
+      if (!fileName) { fallbackFn(text, onDone); return; }
+      const url = `./audio/g1/${fileName}?v=${MEDIA_VER}`;
+      try {
+        const a = new Audio(url);
+        a.playbackRate = getActiveRate();
+        grammarAudioEl = a;
+        let finished = false;
+        const done = () => { if (!finished) { finished = true; if (onDone) onDone(); } };
+        a.onended = done;
+        a.onerror = () => { if (!finished) { finished = true; fallbackFn(text, onDone); } };
+        a.play().catch(() => { if (!finished) { finished = true; fallbackFn(text, onDone); } });
+      } catch (_) {
+        fallbackFn(text, onDone);
+      }
     }
 
     function speakPersian(text, onDone) {
@@ -2597,23 +2616,24 @@
         data.slides.forEach(s => board.appendChild(buildSlideEl(s, true)));
       }
 
-      function playSegs(container, segs, onAllDone) {
+      function playSegs(container, segs, slideIdx, onAllDone) {
         let si = 0;
         function nextSeg() {
           if (si >= segs.length) { if (onAllDone) onAllDone(); return; }
+          const curIdx = si;
           const seg = segs[si++];
           const sp = makeSegSpan(seg, false);
           container.appendChild(sp);
           let ci = 0;
           const isEn = seg.lang === "en";
-          const speed = isEn ? 60 : 58;
+          const speed = isEn ? 60 : 52;
           let typeDone = false;
           let voiceDone = false;
           let moved = false;
           function maybeNext() {
             if (!moved && typeDone && voiceDone) {
               moved = true;
-              grammarTwTimer = setTimeout(nextSeg, isEn ? 450 : 300);
+              grammarTwTimer = setTimeout(nextSeg, isEn ? 320 : 180);
             }
           }
           function typeChar() {
@@ -2626,8 +2646,9 @@
             }
           }
           typeChar();
-          const speakFn = isEn ? speakFallbackTTS : speakPersian;
-          speakFn(seg.text, () => {
+          const mp3 = `g1_s${slideIdx}_${curIdx}.mp3`;
+          const fallbackFn = isEn ? speakFallbackTTS : speakPersian;
+          playGrammarMp3(mp3, fallbackFn, seg.text, () => {
             voiceDone = true;
             maybeNext();
           });
@@ -2651,28 +2672,28 @@
           function maybeNote() {
             if (!moved && typeDone && voiceDone) {
               moved = true;
-              playSegs(noteEl, s.noteSegs, () => {
-                grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 800);
+              playSegs(noteEl, s.noteSegs, idx, () => {
+                grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 650);
               });
             }
           }
           function typeEn() {
             if (ci < s.text.length) {
               enEl.textContent += s.text[ci++];
-              grammarTwTimer = setTimeout(typeEn, 60);
+              grammarTwTimer = setTimeout(typeEn, 55);
             } else {
               typeDone = true;
               maybeNote();
             }
           }
           typeEn();
-          speakFallbackTTS(s.text, () => {
+          playGrammarMp3(`g1_s${idx}_en.mp3`, speakFallbackTTS, s.text, () => {
             voiceDone = true;
             maybeNote();
           });
         } else {
-          playSegs(el, s.segs, () => {
-            grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 700);
+          playSegs(el, s.segs, idx, () => {
+            grammarTwTimer = setTimeout(() => runTypewriter(idx + 1), 550);
           });
         }
       }
